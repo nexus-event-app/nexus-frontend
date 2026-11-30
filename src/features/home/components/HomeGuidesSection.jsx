@@ -14,22 +14,16 @@ function onePerCategory(guides) {
   return GUIDE_CATEGORIES.map((category) => guides.find((guide) => guide.category === category.value)).filter(Boolean)
 }
 
-function AllGuidesCapsule() {
+function AllGuidesLink() {
   const { t } = useI18n()
   return (
-    <Link to={paths.guides} className="group block w-fit justify-self-start [perspective:800px] lg:justify-self-end">
-      <span className="block animate-float">
-        <span className="flex h-14 overflow-hidden rounded-full text-sm font-bold shadow-[0_18px_30px_-12px_rgba(46,36,119,0.55),0_4px_0_rgba(46,36,119,0.18)] ring-1 ring-[#e3defc] transition-transform duration-500 [transform:rotate(-6deg)_rotateY(14deg)] group-hover:[transform:rotate(0deg)_translateY(-3px)] dark:ring-white/10">
-          <span className="relative flex items-center bg-gradient-to-b from-white to-[#e4dffd] pl-6 pr-3 text-[#2e2477]">
-            <span className="absolute inset-x-5 top-1.5 h-2.5 rounded-full bg-white blur-[2px]" />
-            <span className="relative">{t('home.guides.capsuleStart')}</span>
-          </span>{' '}
-          <span className="relative flex items-center gap-2 bg-gradient-to-b from-[#6d4ef0] to-[#4c1dd6] pl-3 pr-4 text-white">
-            <span className="absolute inset-x-4 top-1.5 h-2.5 rounded-full bg-white/30 blur-[2px]" />
-            <span className="relative">{t('home.guides.capsuleEnd')}</span>
-            <Icon name="arrow-right" className="relative h-4 w-4 transition-transform group-hover:translate-x-0.5" />
-          </span>
-        </span>
+    <Link
+      to={paths.guides}
+      className="group inline-flex min-h-[3rem] items-center gap-3 justify-self-start rounded-full border border-slate-200 bg-surface py-1.5 pl-5 pr-1.5 font-medium text-ink shadow-card transition-all hover:-translate-y-0.5 hover:border-accent-line hover:shadow-pop lg:justify-self-end"
+    >
+      {t('home.guides.link')}
+      <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white transition-transform group-hover:translate-x-0.5">
+        <Icon name="arrow-right" className="h-5 w-5" />
       </span>
     </Link>
   )
@@ -141,7 +135,7 @@ export default function HomeGuidesSection() {
 
   return (
     <section aria-labelledby="home-guides" className="page-container py-14 sm:py-16">
-      <header className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+      <header className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <hgroup>
           <Eyebrow>{t('home.guides.eyebrow')}</Eyebrow>
           <h2 id="home-guides" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -149,7 +143,7 @@ export default function HomeGuidesSection() {
           </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ink-muted">{t('home.guides.description')}</p>
         </hgroup>
-        <AllGuidesCapsule />
+        <AllGuidesLink />
       </header>
 
       {request.error ? (

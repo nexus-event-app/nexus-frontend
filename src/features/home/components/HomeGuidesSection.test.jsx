@@ -34,7 +34,7 @@ describe('HomeGuidesSection', () => {
     guidesService.get.mockResolvedValue({ ...GUIDES[0], keywords: ['Vibe coding', 'Cursor'] })
     renderWithProviders(<HomeGuidesSection />)
 
-    const section = await screen.findByRole('region', { name: 'Píldoras para tu día a día' })
+    const section = await screen.findByRole('region', { name: 'Aprende algo nuevo cada día' })
     expect(within(section).getByRole('heading', { level: 3, name: GUIDES[0].title })).toBeInTheDocument()
     expect(within(section).getByRole('link', { name: GUIDES[0].title })).toHaveAttribute(
       'href',
@@ -42,7 +42,7 @@ describe('HomeGuidesSection', () => {
     )
     expect(await within(section).findByText('Vibe coding')).toBeInTheDocument()
 
-    const more = within(section).getByRole('list', { name: 'Más píldoras' })
+    const more = within(section).getByRole('list', { name: 'Más guías' })
     expect(
       within(more)
         .getAllByRole('link')
@@ -53,7 +53,7 @@ describe('HomeGuidesSection', () => {
       '/guias/sindrome-del-impostor',
     )
 
-    expect(within(section).getByRole('link', { name: 'Ver todas las píldoras' })).toHaveAttribute('href', '/guias')
+    expect(within(section).getByRole('link', { name: 'Ver todas' })).toHaveAttribute('href', '/guias')
   })
 
   it('no se muestra si todavía no hay píldoras', async () => {
