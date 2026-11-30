@@ -75,3 +75,39 @@ público. Fuera.
 el perfil «Me ofrezco como mentora/mentor» y tener una lista de personas de la comunidad dispuestas a ayudar.
 
 Estado: aparcado hasta que la web vaya a más.
+
+## 4. Voluntariado en proyectos y eventos
+
+**De dónde viene:** una persona de la comunidad lo propuso en LinkedIn tras recorrer la web: una sección de
+voluntariado, tanto de proyectos (ONG, código abierto, iniciativas sociales) como de eventos (meetups, conferencias,
+hackathons).
+
+**Planteamiento que salió:** empezar con una banda «¿Tu comunidad, ONG o empresa busca voluntariado?» debajo de
+Eventos en la portada, que lleve al formulario de Contacto con un motivo nuevo «Voluntariado». Si llegan propuestas,
+plantear después una sección con publicaciones de voluntariado (tipo, ciudad o en línea, enlace para apuntarse) o un
+filtro «Busca voluntariado» en Eventos.
+
+Estado: aparcado hasta tenerlo más claro.
+
+## 5. Ideas sacadas de Randstad (empleo)
+
+**Lo que tiene su app** (ficha oficial de la App Store): ofertas visibles sin registrarse, seguimiento de
+candidaturas, alertas de ofertas y vídeos formativos. randstad.es no se pudo abrir desde la sesión, así que falta
+revisarla con capturas.
+
+**Ideas para Primer Commit, de más a menos útil:**
+
+1. Alertas de empleo por email: guardar una búsqueda (por ejemplo, «Frontend · Remoto · Junior») y recibir las ofertas
+   nuevas que encajen. Viable ahora que los correos salen con Brevo.
+2. Seguimiento de candidaturas en «Ofertas guardadas»: estados Guardada, Me he apuntado, Entrevista, Descartada y
+   ¡Conseguido!
+3. Píldoras relacionadas en cada oferta (por ejemplo, «¿Te han llamado? Prepara tu entrevista técnica»).
+4. Píldora «Cómo hacer un CV tech junior que pase los filtros» (adaptar el CV a cada oferta, ATS, proyectos y GitHub).
+5. Decidir si las ofertas se ven sin cuenta (más visitas desde Google) o con cuenta (más registros), como ahora.
+
+**Ofertas de Randstad en la web:** no tiene una API pública conocida y copiar su web (scraping) no es recomendable.
+Opciones: comprobar si ya llegan ofertas de Randstad a través de Adzuna, añadir InfoJobs (tiene API para
+desarrolladores; hay que pedir acceso y revisar sus condiciones) o proponer a Randstad una colaboración con un fichero
+de ofertas.
+
+Estado: aparcado para otra ocasión.
