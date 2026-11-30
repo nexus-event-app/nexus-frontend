@@ -53,7 +53,6 @@ export default {
       menu: 'Menú de tu cuenta',
     },
     footer: {
-      contact: '¿Dudas, sugerencias o quieres colaborar?',
       contactLink: 'Contacta con nosotros',
       emailHelp: '¿No te llega el correo? Mira en la carpeta de spam o escríbenos a',
       description:
@@ -150,7 +149,6 @@ export default {
       menu: 'Menú del teu compte',
     },
     footer: {
-      contact: 'Dubtes, suggeriments o vols col·laborar?',
       contactLink: 'Contacta amb nosaltres',
       emailHelp: 'No et arriba el correu? Mira a la carpeta de correu brossa o escriu-nos a',
       description:
@@ -247,7 +245,6 @@ export default {
       menu: 'Your account menu',
     },
     footer: {
-      contact: 'Questions, suggestions or want to partner?',
       contactLink: 'Get in touch',
       emailHelp: 'Didn’t get the email? Check your spam folder or write to us at',
       description: 'Events, job offers, forum and learning paths for people taking their first step into tech.',

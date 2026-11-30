@@ -4,12 +4,9 @@ import { describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import SiteFooter from './SiteFooter'
 
-vi.mock('@/shared/config/legal', () => ({ legalConfig: { email: 'contacto@primercommit.test' } }))
-
 describe('SiteFooter', () => {
-  it('dice a dónde escribir con dudas, sugerencias o problemas', () => {
+  it('enlaza a la página de contacto', () => {
     renderWithProviders(<SiteFooter />)
-    expect(screen.getByText(/¿Dudas, sugerencias o quieres colaborar\?/)).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Contacta con nosotros' })).toHaveAttribute('href', '/contacto')
   })
 
@@ -28,7 +25,17 @@ describe('SiteFooter', () => {
       within(explore)
         .getAllByRole('link')
         .map((link) => link.textContent),
-    ).toEqual(['Eventos', 'Empleo', 'Foro', 'Rutas', 'Noticias', 'Testimonios', 'Sobre el proyecto', 'Píldoras'])
+    ).toEqual([
+      'Eventos',
+      'Empleo',
+      'Foro',
+      'Rutas',
+      'Noticias',
+      'Testimonios',
+      'Sobre el proyecto',
+      'Píldoras',
+      'Contacta con nosotros',
+    ])
     expect(screen.getByRole('link', { name: 'Privacidad' })).toHaveAttribute('href', '/privacidad')
     expect(screen.getByRole('link', { name: 'Crear cuenta' })).toBeInTheDocument()
   })

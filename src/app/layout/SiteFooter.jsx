@@ -73,22 +73,13 @@ export default function SiteFooter() {
         className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-[30rem] w-[30rem] animate-drift-slow rounded-full bg-brand-500/30 blur-3xl"
       />
 
-      <section aria-labelledby="footer-about" className="relative sm:col-span-2 lg:col-span-1 lg:pb-48 xl:pb-56">
+      <section aria-labelledby="footer-about" className="relative sm:col-span-2 lg:col-span-1">
         <h2 id="footer-about" className="sr-only">
           {siteConfig.name}
         </h2>
         <Logo inverse />
         <p className="mt-4 max-w-sm text-brand-100">
           {t('seo.tagline')}. {t('common.footer.description')}
-        </p>
-        <p className="mt-4 max-w-sm text-brand-100">
-          {t('common.footer.contact')}{' '}
-          <Link
-            to={paths.contact}
-            className="font-semibold text-white underline decoration-white/40 underline-offset-4 hover:decoration-white"
-          >
-            {t('common.footer.contactLink')}
-          </Link>
         </p>
         <Illustration
           {...illustrations.footer}
@@ -106,6 +97,9 @@ export default function SiteFooter() {
           ))}
           <li>
             <FooterLink to={paths.guides}>{t('common.nav.guides')}</FooterLink>
+          </li>
+          <li>
+            <FooterLink to={paths.contact}>{t('common.footer.contactLink')}</FooterLink>
           </li>
         </ul>
       </nav>
