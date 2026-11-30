@@ -60,11 +60,11 @@ export default {
       title: 'Píldoras para tu día a día',
       description:
         'Guías cortas y prácticas para completar tu ruta: Git, Docker, programar con IA, tu primera entrevista técnica y todo lo que necesitas para conseguir tu primer empleo tech como junior.',
-      link: 'Ver todas las píldoras',
       featured: 'Última píldora',
       read: 'Leer la píldora',
       more: 'Más píldoras',
-      topics: 'Explora las píldoras por tema',
+      capsuleStart: 'Ver todas',
+      capsuleEnd: 'las píldoras',
       error: 'No hemos podido cargar las píldoras',
     },
     news: {
@@ -176,11 +176,11 @@ export default {
       title: 'Píndoles per al teu dia a dia',
       description:
         'Guies curtes i pràctiques per completar la teva ruta: Git, Docker, programar amb IA, la teva primera entrevista tècnica i tot el que necessites per aconseguir la teva primera feina tech com a junior.',
-      link: 'Mostra totes les píndoles',
       featured: 'Última píndola',
       read: 'Llegeix la píndola',
       more: 'Més píndoles',
-      topics: 'Explora les píndoles per tema',
+      capsuleStart: 'Mostra totes',
+      capsuleEnd: 'les píndoles',
       error: 'No hem pogut carregar les píndoles',
     },
     news: {
@@ -292,11 +292,11 @@ export default {
       title: 'Tech bites for your everyday',
       description:
         'Short, practical guides to round out your path: Git, Docker, coding with AI, your first technical interview and everything you need to land your first junior tech job.',
-      link: 'See all tech bites',
       featured: 'Latest tech bite',
       read: 'Read the tech bite',
       more: 'More tech bites',
-      topics: 'Explore tech bites by topic',
+      capsuleStart: 'See all',
+      capsuleEnd: 'tech bites',
       error: "We couldn't load the tech bites",
     },
     news: {

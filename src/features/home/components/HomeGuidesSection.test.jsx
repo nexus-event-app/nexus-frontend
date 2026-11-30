@@ -29,7 +29,7 @@ const GUIDES = [
 ]
 
 describe('HomeGuidesSection', () => {
-  it('destaca la última píldora con sus palabras clave y enlaza las demás, los temas y el listado', async () => {
+  it('destaca la última píldora con sus palabras clave y una de cada tema, y la cápsula lleva al listado', async () => {
     guidesService.list.mockResolvedValue(GUIDES)
     guidesService.get.mockResolvedValue({ ...GUIDES[0], keywords: ['Vibe coding', 'Cursor'] })
     renderWithProviders(<HomeGuidesSection />)
@@ -53,8 +53,6 @@ describe('HomeGuidesSection', () => {
       '/guias/sindrome-del-impostor',
     )
 
-    const topics = within(section).getByRole('navigation', { name: 'Explora las píldoras por tema' })
-    expect(within(topics).getByRole('link', { name: 'Empleo' })).toHaveAttribute('href', '/guias?categoria=empleo')
     expect(within(section).getByRole('link', { name: 'Ver todas las píldoras' })).toHaveAttribute('href', '/guias')
   })
 

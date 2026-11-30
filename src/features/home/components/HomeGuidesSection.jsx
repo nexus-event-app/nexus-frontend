@@ -9,24 +9,29 @@ import { paths } from '@/shared/config/paths'
 import { useRequest } from '@/shared/hooks/useRequest'
 import { Link } from '@/shared/i18n/router'
 import { useI18n } from '@/shared/i18n/useI18n'
-import { cx } from '@/shared/utils/classNames'
 
 function onePerCategory(guides) {
   return GUIDE_CATEGORIES.map((category) => guides.find((guide) => guide.category === category.value)).filter(Boolean)
 }
 
-function Capsule({ className }) {
+function AllGuidesCapsule() {
+  const { t } = useI18n()
   return (
-    <span aria-hidden="true" className={cx('pointer-events-none absolute -z-10 block', className)}>
-      <span className="flex h-full w-full overflow-hidden rounded-full shadow-[0_40px_60px_-20px_rgba(0,0,0,0.6)]">
-        <span className="relative w-1/2 bg-gradient-to-b from-white to-[#d9d3fb]">
-          <span className="absolute inset-x-[18%] top-[14%] h-[18%] rounded-full bg-white/90 blur-[2px]" />
-        </span>
-        <span className="relative w-1/2 bg-[radial-gradient(circle_at_30%_25%,#c4b5fd_0%,#7c5cf6_40%,#4c1dd6_80%,#2e1a8a_100%)]">
-          <span className="absolute inset-x-[18%] top-[14%] h-[18%] rounded-full bg-white/40 blur-[2px]" />
+    <Link to={paths.guides} className="group block w-fit justify-self-start [perspective:800px] lg:justify-self-end">
+      <span className="block animate-float">
+        <span className="flex h-14 overflow-hidden rounded-full text-sm font-bold shadow-[0_18px_30px_-12px_rgba(46,36,119,0.55),0_4px_0_rgba(46,36,119,0.18)] ring-1 ring-[#e3defc] transition-transform duration-500 [transform:rotate(-6deg)_rotateY(14deg)] group-hover:[transform:rotate(0deg)_translateY(-3px)] dark:ring-white/10">
+          <span className="relative flex items-center bg-gradient-to-b from-white to-[#e4dffd] pl-6 pr-3 text-[#2e2477]">
+            <span className="absolute inset-x-5 top-1.5 h-2.5 rounded-full bg-white blur-[2px]" />
+            <span className="relative">{t('home.guides.capsuleStart')}</span>
+          </span>{' '}
+          <span className="relative flex items-center gap-2 bg-gradient-to-b from-[#6d4ef0] to-[#4c1dd6] pl-3 pr-4 text-white">
+            <span className="absolute inset-x-4 top-1.5 h-2.5 rounded-full bg-white/30 blur-[2px]" />
+            <span className="relative">{t('home.guides.capsuleEnd')}</span>
+            <Icon name="arrow-right" className="relative h-4 w-4 transition-transform group-hover:translate-x-0.5" />
+          </span>
         </span>
       </span>
-    </span>
+    </Link>
   )
 }
 
@@ -37,28 +42,31 @@ function FeaturedGuide({ guide }) {
   const category = categoryOf(guide.category)
 
   return (
-    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-[2rem] bg-surface shadow-[0_2px_0_rgba(255,255,255,0.15),0_30px_60px_-24px_rgba(0,0,0,0.7)] ring-1 ring-white/10 transition-transform duration-300 hover:-translate-y-1">
-      <header className="flex items-center gap-3 bg-gradient-to-r from-brand-600 via-brand-700 to-violet-700 px-6 py-3.5 text-white">
+    <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-pop">
+      <header className="flex items-center gap-2.5 bg-gradient-to-r from-brand-600 via-brand-700 to-violet-700 px-5 py-2.5 text-sm text-white">
         <span aria-hidden="true" className="hidden gap-1.5 sm:flex">
-          <span className="h-2.5 w-2.5 rounded-full bg-white/40" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/60" />
-          <span className="h-2.5 w-2.5 rounded-full bg-white/90" />
+          <span className="h-2 w-2 rounded-full bg-white/40" />
+          <span className="h-2 w-2 rounded-full bg-white/60" />
+          <span className="h-2 w-2 rounded-full bg-white/90" />
         </span>
-        <span className="inline-flex items-center gap-1.5 text-sm font-semibold tracking-wide">
+        <span className="inline-flex items-center gap-1.5 font-semibold">
           <Icon name={category.icon} className="h-4 w-4" />
           {t(`guides.categories.${category.value}`)}
         </span>
-        <span className="ml-auto whitespace-nowrap rounded-full bg-white/15 px-3 py-1 text-xs font-bold uppercase tracking-wider">
+        <span className="ml-auto whitespace-nowrap rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
           {t('home.guides.featured')}
         </span>
       </header>
-      <section className="grid flex-1 gap-6 p-6 sm:p-8 md:grid-cols-[minmax(0,1fr)_16rem] md:items-center">
+      <section className="grid flex-1 gap-4 p-5 md:grid-cols-[minmax(0,1fr)_11rem] md:items-center">
         <hgroup className="flex h-full flex-col">
-          <p className="flex items-center gap-2 text-sm text-ink-muted">
-            <span aria-hidden="true" className="h-2 w-2 rounded-full bg-gradient-to-br from-brand-500 to-violet-500" />
+          <p className="flex items-center gap-2 text-xs text-ink-muted">
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full bg-gradient-to-br from-brand-500 to-violet-500"
+            />
             <Time value={guide.publishedAt} />
           </p>
-          <h3 lang={guide.language} className="mt-3 text-2xl font-bold leading-tight text-ink sm:text-3xl">
+          <h3 lang={guide.language} className="mt-2 text-lg font-bold leading-snug text-ink">
             <Link
               to={paths.guideDetail(guide)}
               className="after:absolute after:inset-0 after:content-[''] group-hover:text-accent"
@@ -66,20 +74,22 @@ function FeaturedGuide({ guide }) {
               {guide.title}
             </Link>
           </h3>
-          <p lang={guide.language} className="mt-4 text-lg leading-relaxed text-ink-muted">
+          <p lang={guide.language} className="mt-2 line-clamp-3 text-sm leading-relaxed text-ink-muted">
             {guide.description}
           </p>
           <span
             aria-hidden="true"
-            className="pointer-events-none mt-auto inline-flex w-fit items-center gap-3 rounded-full bg-brand-600 py-1.5 pl-5 pr-1.5 font-semibold text-white shadow-[0_4px_0_#312e81] transition-transform group-hover:-translate-y-0.5"
+            className="pointer-events-none mt-auto inline-flex items-center gap-2 pt-4 text-sm font-semibold text-accent"
           >
             {t('home.guides.read')}
-            <span className="flex h-8 w-8 items-center justify-center rounded-full bg-white/20 transition-transform group-hover:translate-x-1">
-              <Icon name="arrow-right" className="h-4 w-4" />
+            <span className="flex h-7 w-7 items-center justify-center rounded-full bg-accent-soft transition-all duration-300 group-hover:translate-x-1 group-hover:bg-brand-600 group-hover:text-white">
+              <Icon name="arrow-right" className="h-3.5 w-3.5" />
             </span>
           </span>
         </hgroup>
-        {keywords.length > 0 && <GuideKeywordBoard keywords={keywords} className="hidden md:block" />}
+        {keywords.length > 0 && (
+          <GuideKeywordBoard keywords={keywords.slice(0, 6)} className="hidden [zoom:0.62] md:block" />
+        )}
       </section>
     </article>
   )
@@ -91,23 +101,23 @@ function GuideCapsule({ guide, delay }) {
   return (
     <article
       style={{ animationDelay: `${delay}ms` }}
-      className="group relative flex animate-rise-in items-center gap-4 rounded-full bg-white/[0.07] py-2 pl-2 pr-5 ring-1 ring-white/15 transition-all duration-300 hover:translate-x-1 hover:bg-white/[0.12] hover:ring-brand-300/60"
+      className="group relative flex animate-rise-in items-center gap-3 rounded-full border border-slate-200 bg-surface py-1.5 pl-1.5 pr-4 shadow-card transition-all duration-300 hover:translate-x-1 hover:border-accent-line hover:shadow-pop"
     >
       <span
         aria-hidden="true"
-        className="relative flex h-14 w-14 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#c4b5fd_0%,#7c5cf6_38%,#4c1dd6_78%,#2e1a8a_100%)] text-white shadow-[0_10px_18px_-6px_rgba(124,92,246,0.8),inset_0_-3px_6px_rgba(0,0,0,0.25)]"
+        className="relative flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-[radial-gradient(circle_at_32%_28%,#c4b5fd_0%,#7c5cf6_38%,#4c1dd6_78%,#2e1a8a_100%)] text-white shadow-[0_6px_12px_-4px_rgba(124,92,246,0.7),inset_0_-2px_4px_rgba(0,0,0,0.25)]"
       >
-        <span className="absolute left-2.5 top-2 h-3 w-4 rounded-full bg-white/50 blur-[2px]" />
-        <Icon name={category.icon} className="relative h-6 w-6" />
+        <span className="absolute left-2 top-1.5 h-2 w-3 rounded-full bg-white/50 blur-[2px]" />
+        <Icon name={category.icon} className="relative h-5 w-5" />
       </span>
       <hgroup className="min-w-0 flex-1">
-        <p className="text-xs font-semibold uppercase tracking-wider text-brand-200">
+        <p className="text-[0.7rem] font-semibold uppercase tracking-wider text-accent">
           {t(`guides.categories.${category.value}`)}
         </p>
-        <h3 lang={guide.language} className="mt-0.5 font-bold leading-snug text-white">
+        <h3 lang={guide.language} className="line-clamp-2 text-sm font-bold leading-snug text-ink">
           <Link
             to={paths.guideDetail(guide)}
-            className="after:absolute after:inset-0 after:rounded-full after:content-[''] group-hover:text-brand-100"
+            className="after:absolute after:inset-0 after:rounded-full after:content-[''] group-hover:text-accent"
           >
             {guide.title.split(':')[0]}
           </Link>
@@ -115,7 +125,7 @@ function GuideCapsule({ guide, delay }) {
       </hgroup>
       <Icon
         name="arrow-right"
-        className="pointer-events-none h-5 w-5 shrink-0 text-brand-200 transition-transform group-hover:translate-x-1"
+        className="pointer-events-none h-4 w-4 shrink-0 text-accent transition-transform group-hover:translate-x-1"
       />
     </article>
   )
@@ -125,82 +135,45 @@ export default function HomeGuidesSection() {
   const { t, lang } = useI18n()
   const request = useRequest(`guides:list:${lang}`, ({ signal }) => guidesService.list({ signal }))
   const [featured, ...others] = request.data ?? []
+  const byCategory = onePerCategory(others)
 
   if (!request.error && !featured) return null
 
   return (
-    <section
-      aria-labelledby="home-guides"
-      className="page-gutter page-section relative isolate overflow-hidden bg-[#1b1446] text-white dark:bg-[#130e35]"
-    >
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[radial-gradient(60rem_30rem_at_85%_0%,rgba(124,92,246,0.45),transparent_70%),radial-gradient(40rem_24rem_at_0%_100%,rgba(76,29,214,0.5),transparent_70%)]"
-      />
-      <span
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-0 -z-20 bg-[linear-gradient(rgba(255,255,255,0.05)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.05)_1px,transparent_1px)] bg-[size:48px_48px] [mask-image:linear-gradient(to_bottom,black,transparent)]"
-      />
-      <Capsule className="-right-10 top-16 hidden h-28 w-64 rotate-[-28deg] animate-drift lg:block xl:right-[4%]" />
-
-      <header className="mb-10 lg:pr-72 xl:pr-80">
+    <section aria-labelledby="home-guides" className="page-container py-14 sm:py-16">
+      <header className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
         <hgroup>
-          <Eyebrow tone="dark">{t('home.guides.eyebrow')}</Eyebrow>
-          <h2 id="home-guides" className="mt-3 text-4xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
+          <Eyebrow>{t('home.guides.eyebrow')}</Eyebrow>
+          <h2 id="home-guides" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
             {t('home.guides.title')}
           </h2>
-          <p className="mt-4 max-w-3xl text-lg leading-relaxed text-brand-100">{t('home.guides.description')}</p>
+          <p className="mt-2 max-w-2xl leading-relaxed text-ink-muted">{t('home.guides.description')}</p>
         </hgroup>
+        <AllGuidesCapsule />
       </header>
 
       {request.error ? (
         <ErrorState error={request.error} title={t('home.guides.error')} onRetry={request.reload} />
       ) : (
-        <>
-          <ul className="grid gap-6 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)]">
+        <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-[minmax(0,1.25fr)_minmax(0,1fr)]">
+          <li>
+            <FeaturedGuide guide={featured} />
+          </li>
+          {byCategory.length > 0 && (
             <li>
-              <FeaturedGuide guide={featured} />
-            </li>
-            {others.length > 0 && (
-              <li>
-                <ul aria-label={t('home.guides.more')} className="grid h-full content-center gap-4">
-                  {onePerCategory(others).map((guide, index) => (
-                    <li key={guide.id}>
-                      <GuideCapsule guide={guide} delay={index * 120} />
-                    </li>
-                  ))}
-                </ul>
-              </li>
-            )}
-          </ul>
-
-          <footer className="mt-10 flex flex-col gap-6 lg:flex-row lg:items-center lg:justify-between">
-            <nav aria-label={t('home.guides.topics')}>
-              <ul className="flex flex-wrap gap-2.5">
-                {GUIDE_CATEGORIES.map((category) => (
-                  <li key={category.value}>
-                    <Link
-                      to={`${paths.guides}?categoria=${category.slug}`}
-                      className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-white/[0.07] px-4 text-sm font-semibold text-white ring-1 ring-white/15 transition-colors hover:bg-white/15"
-                    >
-                      <Icon name={category.icon} className="h-4 w-4 text-brand-200" />
-                      {t(`guides.categories.${category.value}`)}
-                    </Link>
+              <ul
+                aria-label={t('home.guides.more')}
+                className="grid h-full grid-cols-[minmax(0,1fr)] content-center gap-2.5"
+              >
+                {byCategory.map((guide, index) => (
+                  <li key={guide.id}>
+                    <GuideCapsule guide={guide} delay={index * 100} />
                   </li>
                 ))}
               </ul>
-            </nav>
-            <Link
-              to={paths.guides}
-              className="group inline-flex min-h-[3rem] w-fit items-center gap-3 rounded-full bg-white py-1.5 pl-6 pr-1.5 font-semibold text-[#2e2477] shadow-[0_4px_0_rgba(0,0,0,0.35)] transition-transform hover:-translate-y-0.5"
-            >
-              {t('home.guides.link')}
-              <span className="flex h-9 w-9 items-center justify-center rounded-full bg-brand-600 text-white transition-transform group-hover:translate-x-0.5">
-                <Icon name="arrow-right" className="h-5 w-5" />
-              </span>
-            </Link>
-          </footer>
-        </>
+            </li>
+          )}
+        </ul>
       )}
     </section>
   )
