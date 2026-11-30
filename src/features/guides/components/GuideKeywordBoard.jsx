@@ -19,7 +19,7 @@ const SPOTS = [
   { top: '65%', left: '14%', tilt: 5, depth: 20, size: 'text-sm' },
   { top: '72%', left: '50%', tilt: -4, depth: 40, size: 'text-base' },
   { top: '85%', left: '6%', tilt: 2, depth: 5, size: 'text-sm' },
-  { top: '87%', left: '46%', tilt: -5, depth: 25, size: 'text-sm' },
+  { top: '92%', left: '56%', tilt: -5, depth: 25, size: 'text-sm' },
 ]
 
 export default function GuideKeywordBoard({ keywords, className }) {
