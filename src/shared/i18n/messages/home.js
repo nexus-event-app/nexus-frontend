@@ -59,7 +59,7 @@ export default {
       eyebrow: 'Guías rápidas',
       title: 'Aprende algo nuevo cada día',
       description:
-        'Guías cortas y prácticas para seguir aprendiendo a tu ritmo: Git, Docker, programar con IA y mucho más, explicado paso a paso para quien empieza en tech.',
+        'Guías cortas y prácticas para seguir aprendiendo a tu ritmo: Git, Docker, programar con IA y mucho más.',
       link: 'Ver todas',
       featured: 'Lo último',
       read: 'Leer más',
@@ -174,7 +174,7 @@ export default {
       eyebrow: 'Guies ràpides',
       title: 'Aprèn una cosa nova cada dia',
       description:
-        'Guies curtes i pràctiques per continuar aprenent al teu ritme: Git, Docker, programar amb IA i molt més, explicat pas a pas per a qui comença en tech.',
+        'Guies curtes i pràctiques per continuar aprenent al teu ritme: Git, Docker, programar amb IA i molt més.',
       link: 'Mostra-les totes',
       featured: 'El més nou',
       read: 'Llegeix-ne més',
@@ -289,7 +289,7 @@ export default {
       eyebrow: 'Quick guides',
       title: 'Learn something new every day',
       description:
-        'Short, practical guides to keep learning at your own pace: Git, Docker, coding with AI and much more, explained step by step for anyone starting out in tech.',
+        'Short, practical guides to keep learning at your own pace: Git, Docker, coding with AI and much more.',
       link: 'See all',
       featured: 'Latest',
       read: 'Read more',
