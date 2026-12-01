@@ -82,7 +82,10 @@ function FeaturedGuide({ guide }) {
           </span>
         </hgroup>
         {keywords.length > 0 && (
-          <GuideKeywordBoard keywords={keywords.slice(0, 6)} className="hidden [zoom:0.62] md:block" />
+          <GuideKeywordBoard
+            keywords={keywords.filter((keyword) => keyword.length <= 14).slice(0, 6)}
+            className="hidden [zoom:0.62] md:block"
+          />
         )}
       </section>
     </article>
