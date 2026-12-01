@@ -134,11 +134,12 @@ const SECTIONS = [
         No vendemos ni cedemos tus datos a terceros. Para alojar el sitio usamos un proveedor que actúa como encargado
         del tratamiento y solo trata los datos siguiendo nuestras instrucciones:{' '}
         <LegalValue value={legalConfig.hostingProvider} />. Para enviar los emails de la web y los mensajes del
-        formulario de contacto usamos Brevo (Francia). Para las estadísticas de visitas usamos GoatCounter, que solo
-        recibe datos de visita sin identificarte. Si eliges entrar con Google, Google interviene en el inicio de sesión;
-        Google puede tratar datos en Estados Unidos con las garantías que exige el RGPD, como el Marco de Privacidad de
-        Datos UE-EE. UU. Si cualquier otro proveedor tratara datos fuera del Espacio Económico Europeo, lo haría con
-        esas mismas garantías.
+        formulario de contacto usamos Brevo (Francia). Nuestro correo (<ContactEmail />) está alojado en DonDominio
+        (España) y recibimos una copia de los mensajes en Gmail. Para las estadísticas de visitas usamos GoatCounter,
+        que solo recibe datos de visita sin identificarte. Si eliges entrar con Google, Google interviene en el inicio
+        de sesión. Google, también como proveedor de Gmail, puede tratar datos en Estados Unidos con las garantías que
+        exige el RGPD, como el Marco de Privacidad de Datos UE-EE. UU. Si cualquier otro proveedor tratara datos fuera
+        del Espacio Económico Europeo, lo haría con esas mismas garantías.
       </p>
     ),
   },
