@@ -5,11 +5,11 @@ import { siteConfig } from '@/shared/config/site'
 import { Link } from '@/shared/i18n/router'
 import { useI18n } from '@/shared/i18n/useI18n'
 
-const STORAGE_KEY = 'pc-aviso-beta-cerrado'
+export const BETA_BANNER_STORAGE_KEY = 'pc-aviso-beta-cerrado'
 
 function wasDismissed() {
   try {
-    return window.localStorage.getItem(STORAGE_KEY) === '1'
+    return window.localStorage.getItem(BETA_BANNER_STORAGE_KEY) === '1'
   } catch {
     return false
   }
@@ -17,7 +17,7 @@ function wasDismissed() {
 
 function rememberDismissed() {
   try {
-    window.localStorage.setItem(STORAGE_KEY, '1')
+    window.localStorage.setItem(BETA_BANNER_STORAGE_KEY, '1')
   } catch {}
 }
 

@@ -44,6 +44,19 @@ const SECTIONS = [
           subir una foto eliminamos sus metadatos (como la ubicación donde se hizo).
         </li>
         <li>
+          <strong>Eventos y actividad en la web:</strong> los eventos que compartes (título, descripción, fecha, lugar y
+          enlace), los eventos en los que marcas «Voy», las ofertas que guardas, tu progreso en las rutas de aprendizaje
+          y tus notificaciones.
+        </li>
+        <li>
+          <strong>Denuncias:</strong> si denuncias un contenido, guardamos el motivo y los detalles que indiques para
+          poder moderarlo.
+        </li>
+        <li>
+          <strong>Formulario de contacto:</strong> tu nombre, tu email, el motivo y tu mensaje. No se guardan en la web:
+          nos llegan por email para que podamos responderte.
+        </li>
+        <li>
           <strong>Datos técnicos:</strong> la dirección IP se usa de forma temporal, solo en memoria, para limitar
           abusos como intentos masivos de inicio de sesión. No la guardamos.
         </li>
@@ -66,6 +79,10 @@ const SECTIONS = [
           ejecución de las condiciones de uso que aceptas al registrarte (art. 6.1.b RGPD).
         </li>
         <li>
+          <strong>Enviarte los emails necesarios del servicio</strong>, como verificar tu email o recuperar tu
+          contraseña. Base legal: la ejecución de las condiciones de uso (art. 6.1.b RGPD).
+        </li>
+        <li>
           <strong>Moderar la comunidad y proteger el servicio</strong> frente a abusos. Base legal: nuestro interés
           legítimo en mantener un espacio seguro (art. 6.1.f RGPD).
         </li>
@@ -74,7 +91,8 @@ const SECTIONS = [
           enviarlo (art. 6.1.a RGPD), que puedes retirar cuando quieras.
         </li>
         <li>
-          <strong>Responder a tus consultas</strong> cuando nos escribes.
+          <strong>Responder a tus consultas</strong> cuando nos escribes por el formulario o por email. Base legal: tu
+          consentimiento al enviarnos el mensaje (art. 6.1.a RGPD).
         </li>
       </ul>
     ),
@@ -85,9 +103,10 @@ const SECTIONS = [
     content: (
       <p>
         Tu nombre aparece junto a los debates y comentarios que publicas, y los testimonios aprobados muestran el
-        nombre, el cargo y la ubicación que indicaste. Tu perfil es público dentro de la web: muestra tu nombre, la
-        fecha en que te uniste, los datos de perfil que hayas añadido, y tus debates y testimonios publicados. Los
-        perfiles no se indexan en buscadores. Tu email nunca se muestra a otras personas.
+        nombre, el cargo y la ubicación que indicaste. Tu perfil es público dentro de la web, pero solo muestra tu
+        nombre, la fecha en que te uniste y los datos de perfil que hayas añadido. Tu actividad (tus debates, tus
+        testimonios y tus contadores) solo la ves tú en tu perfil. Los eventos que compartes se publican sin tu nombre.
+        Los perfiles no se indexan en buscadores. Tu email nunca se muestra a otras personas.
       </p>
     ),
   },
@@ -98,10 +117,12 @@ const SECTIONS = [
       <p>
         Mientras tu cuenta esté activa. Puedes eliminarla tú cuando quieras desde «Editar perfil» → «Eliminar tu
         cuenta»: se borran al momento tu nombre, tu email, tu contraseña, tu perfil, tu foto, tus testimonios, tus
-        ofertas guardadas y tu progreso. Tus discusiones y respuestas del foro se conservan anonimizadas, firmadas como
-        «Cuenta eliminada», para no romper las conversaciones de otras personas; si prefieres que también se borren,
-        puedes eliminarlas antes o pedírnoslo. Las copias de seguridad, que solo se usan para recuperar el sitio ante un
-        fallo, se sobrescriben en un máximo de 14 días.
+        ofertas guardadas, tu progreso y tus notificaciones. Los eventos que compartiste siguen publicados, sin ningún
+        dato tuyo, y tus «Voy» quedan solo como un recuento anónimo. Tus discusiones y respuestas del foro se conservan
+        anonimizadas, firmadas como «Cuenta eliminada», para no romper las conversaciones de otras personas; si
+        prefieres que también se borren, puedes eliminarlas antes o pedírnoslo. Las copias de seguridad, que solo se
+        usan para recuperar el sitio ante un fallo, se sobrescriben en un máximo de 14 días. Los mensajes del formulario
+        de contacto se conservan en nuestro correo solo el tiempo necesario para atender tu consulta.
       </p>
     ),
   },
@@ -112,9 +133,12 @@ const SECTIONS = [
       <p>
         No vendemos ni cedemos tus datos a terceros. Para alojar el sitio usamos un proveedor que actúa como encargado
         del tratamiento y solo trata los datos siguiendo nuestras instrucciones:{' '}
-        <LegalValue value={legalConfig.hostingProvider} />. Para las estadísticas de visitas usamos GoatCounter, que
-        solo recibe datos de visita sin identificarte. Si alguno de nuestros proveedores tratara datos fuera del Espacio
-        Económico Europeo, lo haría con las garantías que exige el RGPD.
+        <LegalValue value={legalConfig.hostingProvider} />. Para enviar los emails de la web y los mensajes del
+        formulario de contacto usamos Brevo (Francia). Para las estadísticas de visitas usamos GoatCounter, que solo
+        recibe datos de visita sin identificarte. Si eliges entrar con Google, Google interviene en el inicio de sesión;
+        Google puede tratar datos en Estados Unidos con las garantías que exige el RGPD, como el Marco de Privacidad de
+        Datos UE-EE. UU. Si cualquier otro proveedor tratara datos fuera del Espacio Económico Europeo, lo haría con
+        esas mismas garantías.
       </p>
     ),
   },

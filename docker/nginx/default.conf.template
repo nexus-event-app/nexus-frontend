@@ -28,8 +28,9 @@ server {
 
     include /etc/nginx/snippets/security-headers.conf;
 
+    access_log off;
+
     location = /healthz {
-        access_log off;
         default_type text/plain;
         return 200 "ok\n";
     }

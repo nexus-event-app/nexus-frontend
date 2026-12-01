@@ -1,18 +1,18 @@
 import { safeRedirect } from '@/shared/utils/url'
 
-const KEY = 'primercommit.googleRedirect'
+export const GOOGLE_REDIRECT_STORAGE_KEY = 'primercommit.googleRedirect'
 
 export function rememberGoogleRedirect(path) {
   try {
-    sessionStorage.setItem(KEY, path)
+    sessionStorage.setItem(GOOGLE_REDIRECT_STORAGE_KEY, path)
   } catch {}
 }
 
 export function takeGoogleRedirect(fallback) {
   let stored = null
   try {
-    stored = sessionStorage.getItem(KEY)
-    sessionStorage.removeItem(KEY)
+    stored = sessionStorage.getItem(GOOGLE_REDIRECT_STORAGE_KEY)
+    sessionStorage.removeItem(GOOGLE_REDIRECT_STORAGE_KEY)
   } catch {
     stored = null
   }
