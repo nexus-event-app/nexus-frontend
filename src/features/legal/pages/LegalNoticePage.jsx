@@ -24,9 +24,9 @@ const SECTIONS = [
     title: '2. Qué es Primer Commit',
     content: (
       <p>
-        {siteConfig.name} es una comunidad gratuita para personas que empiezan en el sector tecnológico. Ofrece
-        noticias, ofertas de empleo junior y de prácticas, un foro y testimonios de la comunidad. Usar el sitio implica
-        aceptar estas condiciones.
+        {siteConfig.name} es una comunidad gratuita para personas que empiezan en el sector tecnológico. Ofrece eventos
+        tech, ofertas de empleo junior y de prácticas, rutas de aprendizaje, guías, noticias, un foro y testimonios de
+        la comunidad. Usar el sitio implica aceptar estas condiciones.
       </p>
     ),
   },
@@ -36,13 +36,14 @@ const SECTIONS = [
     content: (
       <ul>
         <li>
-          Puedes leer el contenido sin registrarte. Para escribir en el foro o enviar un testimonio necesitas una
-          cuenta.
+          Puedes leer el contenido sin registrarte. Para escribir en el foro, compartir eventos, guardar ofertas o
+          enviar un testimonio necesitas una cuenta.
         </li>
         <li>Para registrarte debes tener al menos 14 años.</li>
         <li>Los datos que indiques deben ser veraces. Tu contraseña es personal: no la compartas.</li>
         <li>
-          Puedes pedir que eliminemos tu cuenta en cualquier momento escribiendo a <ContactEmail />.
+          Puedes eliminar tu cuenta en cualquier momento desde «Editar perfil» → «Eliminar tu cuenta». Si tienes
+          cualquier problema, escríbenos a <ContactEmail />.
         </li>
       </ul>
     ),
