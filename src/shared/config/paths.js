@@ -21,6 +21,7 @@ export const paths = {
   learning: '/rutas',
   learningPath: (id) => `/rutas/${id}`,
   glossary: '/glosario',
+  game: '/rosco-del-commit',
   guides: '/guias',
   guideDetail: (guide) => `/guias/${guide.slug}`,
   events: '/eventos',

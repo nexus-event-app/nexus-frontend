@@ -34,6 +34,7 @@ describe('SiteFooter', () => {
       'Testimonios',
       'Sobre el proyecto',
       'Píldoras',
+      'El rosco del commit',
       'Contacta con nosotros',
     ])
     expect(screen.getByRole('link', { name: 'Privacidad' })).toHaveAttribute('href', '/privacidad')

@@ -24,6 +24,8 @@ const PAGES = [
   '/en/about',
   '/contacto',
   '/en/contact',
+  '/rosco-del-commit',
+  '/en/commit-wheel',
 ]
 
 const PRIVATE_PAGES = [
