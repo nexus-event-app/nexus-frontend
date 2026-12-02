@@ -1,6 +1,6 @@
-import { screen, within } from '@testing-library/react'
+import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
-import { beforeEach, describe, expect, it } from 'vitest'
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import RoscoGame from './RoscoGame'
 
@@ -41,5 +41,28 @@ describe('RoscoGame', () => {
     renderWithProviders(<RoscoGame />)
     expect(screen.getByRole('button', { name: 'Nivel 2 · Junior' })).toBeEnabled()
     expect(screen.getByRole('button', { name: 'Nivel 3 · Pro' })).toBeDisabled()
+  })
+})
+
+describe('RoscoGame al terminar', () => {
+  beforeEach(() => window.localStorage.clear())
+  afterEach(() => vi.useRealTimers())
+
+  it('deja tocar las letras falladas para ver la respuesta correcta', async () => {
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderWithProviders(<RoscoGame />)
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    for (let index = 0; index < 27; index++) {
+      await user.type(screen.getByRole('textbox'), 'nada{Enter}')
+      await act(() => vi.advanceTimersByTimeAsync(500))
+    }
+    expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
+    expect(
+      screen.getByText('Toca una letra roja o morada para ver cuál era la respuesta correcta.'),
+    ).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra Ñ' }))
+    expect(screen.getByText('Clave secreta que protege una cuenta.')).toBeInTheDocument()
+    expect(screen.getByText('contraseña')).toBeInTheDocument()
   })
 })

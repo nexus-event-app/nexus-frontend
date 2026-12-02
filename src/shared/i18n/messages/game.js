@@ -49,6 +49,12 @@ const texts = {
         retry: 'Volver a jugar',
         changeLevel: 'Cambiar de nivel',
       },
+      review: {
+        title: 'Repasa tus fallos',
+        hint: 'Toca una letra roja o morada para ver cuál era la respuesta correcta.',
+        letter: 'Ver la respuesta de la letra {letter}',
+        answer: 'Respuesta correcta:',
+      },
       teaser: {
         eyebrow: 'Aprende jugando',
         title: 'El rosco del commit',
@@ -108,6 +114,12 @@ const texts = {
         retry: 'Torna a jugar',
         changeLevel: 'Canvia de nivell',
       },
+      review: {
+        title: 'Repassa els errors',
+        hint: 'Toca una lletra vermella o morada per veure quina era la resposta correcta.',
+        letter: 'Mostra la resposta de la lletra {letter}',
+        answer: 'Resposta correcta:',
+      },
       teaser: {
         eyebrow: 'Aprèn jugant',
         title: 'El rosco del commit',
@@ -166,6 +178,12 @@ const texts = {
         playNext: 'Play {level}',
         retry: 'Play again',
         changeLevel: 'Change level',
+      },
+      review: {
+        title: 'Review your mistakes',
+        hint: 'Tap a red or purple letter to see the correct answer.',
+        letter: 'Show the answer for the letter {letter}',
+        answer: 'Correct answer:',
       },
       teaser: {
         eyebrow: 'Learn by playing',

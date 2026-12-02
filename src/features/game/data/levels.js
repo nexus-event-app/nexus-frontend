@@ -481,7 +481,90 @@ const en = {
 
 const BY_LANGUAGE = { es, ca, en }
 
+const SOLUTIONS = {
+  api: 'API',
+  css: 'CSS',
+  docker: 'Docker',
+  git: 'Git',
+  html: 'HTML',
+  ide: 'IDE',
+  javascript: 'JavaScript',
+  kanban: 'Kanban',
+  linux: 'Linux',
+  node: 'Node.js',
+  python: 'Python',
+  qa: 'QA',
+  react: 'React',
+  sql: 'SQL',
+  url: 'URL',
+  wordpress: 'WordPress',
+  yaml: 'YAML',
+  zip: 'ZIP',
+  cors: 'CORS',
+  dom: 'DOM',
+  get: 'GET',
+  http: 'HTTP',
+  json: 'JSON',
+  kubernetes: 'Kubernetes',
+  mvc: 'MVC',
+  orm: 'ORM',
+  pullrequest: 'pull request',
+  rest: 'REST',
+  scrum: 'Scrum',
+  typescript: 'TypeScript',
+  vite: 'Vite',
+  websocket: 'WebSocket',
+  jsx: 'JSX',
+  acid: 'ACID',
+  ci: 'CI',
+  dockerfile: 'Dockerfile',
+  eventloop: 'event loop',
+  graphql: 'GraphQL',
+  jwt: 'JWT',
+  kafka: 'Kafka',
+  loadbalancer: 'load balancer',
+  nosql: 'NoSQL',
+  oauth: 'OAuth',
+  redis: 'Redis',
+  solid: 'SOLID',
+  terraform: 'Terraform',
+  uuid: 'UUID',
+  vps: 'VPS',
+  xss: 'XSS',
+}
+
+const SOLUTIONS_BY_LANGUAGE = {
+  es: {
+    contrasena: 'contraseña',
+    excepcion: 'excepción',
+    indice: 'índice',
+    diseno: 'diseño',
+    autorizacion: 'autorización',
+    tamano: 'tamaño',
+    memoizacion: 'memoización',
+  },
+  ca: {
+    excepcio: 'excepció',
+    index: 'índex',
+    unitaries: 'unitàries',
+    autoritzacio: 'autorització',
+    binaria: 'binària',
+    memoitzacio: 'memoització',
+  },
+  en: {},
+}
+
+export function solutionFor(lang, answer) {
+  return SOLUTIONS_BY_LANGUAGE[lang]?.[answer] ?? SOLUTIONS[answer] ?? answer
+}
+
 export function questionsFor(lang, levelId) {
-  const levels = BY_LANGUAGE[lang] ?? es
-  return levels[levelId].map(([letter, hint, text, answers]) => ({ letter, hint, text, answers }))
+  const language = BY_LANGUAGE[lang] ? lang : 'es'
+  return BY_LANGUAGE[language][levelId].map(([letter, hint, text, answers]) => ({
+    letter,
+    hint,
+    text,
+    answers,
+    solution: solutionFor(language, answers[0]),
+  }))
 }

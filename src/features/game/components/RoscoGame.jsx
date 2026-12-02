@@ -60,6 +60,7 @@ export default function RoscoGame() {
   const [remaining, setRemaining] = useState(TIME_LIMIT_SECONDS)
   const [answer, setAnswer] = useState('')
   const [locked, setLocked] = useState(false)
+  const [revealed, setRevealed] = useState(null)
   const inputRef = useRef(null)
 
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
@@ -97,6 +98,7 @@ export default function RoscoGame() {
     setRemaining(TIME_LIMIT_SECONDS)
     setAnswer('')
     setLocked(false)
+    setRevealed(null)
     setPhase('playing')
   }
 
@@ -268,6 +270,7 @@ export default function RoscoGame() {
           {questions.map((item, index) => {
             const status = statuses[index] ?? 'pending'
             const active = view === 'playing' && index === current
+            const reviewable = view === 'finished' && status !== 'correct'
             return (
               <li
                 key={item.letter}
@@ -279,10 +282,27 @@ export default function RoscoGame() {
                     'z-10 scale-[1.22] border-brand-600 bg-brand-600 text-white shadow-[0_0_0_6px_rgba(76,29,214,0.18)]',
                 )}
               >
-                <span aria-hidden="true">{item.letter}</span>
-                <span className="sr-only">
-                  {item.letter}: {t(`game.status.${status}`)}
-                </span>
+                {reviewable ? (
+                  <button
+                    type="button"
+                    aria-pressed={revealed === index}
+                    aria-label={t('game.review.letter', { letter: item.letter })}
+                    onClick={() => setRevealed(index)}
+                    className={cx(
+                      'grid h-full w-full place-items-center rounded-full ring-offset-2 transition-transform hover:scale-110',
+                      revealed === index && 'ring-4 ring-brand-600',
+                    )}
+                  >
+                    {item.letter}
+                  </button>
+                ) : (
+                  <>
+                    <span aria-hidden="true">{item.letter}</span>
+                    <span className="sr-only">
+                      {item.letter}: {t(`game.status.${status}`)}
+                    </span>
+                  </>
+                )}
               </li>
             )
           })}
@@ -350,6 +370,31 @@ export default function RoscoGame() {
           </p>
         )}
       </figure>
+
+      {view === 'finished' && countOf(statuses, 'correct') < questions.length && (
+        <section
+          aria-live="polite"
+          aria-label={t('game.review.title')}
+          className="grid w-full max-w-xl gap-2 rounded-3xl border border-slate-200 bg-surface px-6 py-5 text-center shadow-card"
+        >
+          {revealed === null ? (
+            <p className="text-ink-muted">{t('game.review.hint')}</p>
+          ) : (
+            <>
+              <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent">
+                {t(`game.hint.${questions[revealed].hint}`, { letter: questions[revealed].letter })}
+              </p>
+              <p className="leading-relaxed text-ink">{questions[revealed].text}</p>
+              <p className="text-lg text-ink">
+                {t('game.review.answer')}{' '}
+                <strong className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                  {questions[revealed].solution}
+                </strong>
+              </p>
+            </>
+          )}
+        </section>
+      )}
 
       <p className="flex flex-wrap justify-center gap-3 text-sm font-bold text-ink">
         <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 py-2">
