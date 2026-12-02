@@ -36,6 +36,15 @@ describe('RoscoGame', () => {
     expect(screen.getByText('1 fallos')).toBeInTheDocument()
   })
 
+  it('«Terminar la partida» vuelve a la pantalla de empezar', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<RoscoGame />)
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+    expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()
+    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
   it('con el nivel 1 superado desbloquea el nivel 2', () => {
     window.localStorage.setItem('primercommit.rosco', JSON.stringify(['basics']))
     renderWithProviders(<RoscoGame />)

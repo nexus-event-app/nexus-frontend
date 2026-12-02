@@ -121,6 +121,14 @@ export default function RoscoGame() {
     setTimeout(() => advance(nextStatuses), 450)
   }
 
+  const endGame = () => {
+    stop()
+    setAnswer('')
+    setLocked(false)
+    setRevealed(null)
+    setPhase('setup')
+  }
+
   const handlePass = () => {
     if (!locked) advance(statuses)
   }
@@ -414,6 +422,16 @@ export default function RoscoGame() {
             <Icon name="clock" className="h-4 w-4 text-accent" />
             {t('game.timeLeft', { time: formatTime(remaining) })}
           </span>
+        )}
+        {view === 'playing' && (
+          <button
+            type="button"
+            onClick={endGame}
+            className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 text-ink-soft transition-colors hover:border-accent-line hover:text-accent"
+          >
+            <Icon name="close" className="h-4 w-4" />
+            {t('game.endGame')}
+          </button>
         )}
       </p>
     </section>
