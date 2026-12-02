@@ -7,6 +7,7 @@ import { illustrations } from '@/shared/config/illustrations'
 import { paths } from '@/shared/config/paths'
 import { siteConfig } from '@/shared/config/site'
 import { useI18n } from '@/shared/i18n/useI18n'
+import { cx } from '@/shared/utils/classNames'
 import { mainNavigation } from './navigation'
 
 const LEGAL_LINKS = [
@@ -30,9 +31,9 @@ function FooterLink({ to, children }) {
   )
 }
 
-function ColumnTitle({ children }) {
+function ColumnTitle({ children, className }) {
   return (
-    <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white">
+    <h2 className={cx('flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white', className)}>
       <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-white/15">
         <span className="h-1.5 w-1.5 rounded-full bg-brand-200" />
       </span>
@@ -87,9 +88,9 @@ export default function SiteFooter() {
         />
       </section>
 
-      <nav aria-label={t('common.footer.exploreLabel')}>
-        <ColumnTitle>{t('common.footer.explore')}</ColumnTitle>
-        <ul className="mt-3 grid grid-cols-2 gap-x-8">
+      <nav aria-label={t('common.footer.exploreLabel')} className="w-fit lg:justify-self-center">
+        <ColumnTitle className="sm:justify-center">{t('common.footer.explore')}</ColumnTitle>
+        <ul className="mt-3 grid grid-cols-[auto_auto] gap-x-10 sm:gap-x-14">
           {mainNavigation.map((item) => (
             <li key={item.to}>
               <FooterLink to={item.to}>{t(item.labelKey)}</FooterLink>
