@@ -230,7 +230,7 @@ export default function RoscoGame() {
                       )}
                     >
                       {status === 'done' && <Icon name="check" className="h-3.5 w-3.5" />}
-                      {t(`game.levelStatus.${status}`)}
+                      {status === 'locked' ? t(`game.levelLock.${id}`) : t(`game.levelStatus.${status}`)}
                     </span>
                   </button>
                 </li>

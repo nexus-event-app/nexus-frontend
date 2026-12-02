@@ -7,11 +7,12 @@ const texts = {
       eyebrow: 'Aprende jugando',
       title: 'El rosco del commit',
       intro:
-        'Repasa los conceptos de programación que piden en las entrevistas junior: una pregunta por cada letra y tres niveles, de primeros pasos a pro.',
+        'Diviértete repasando términos de programación: una pregunta por cada letra y tres niveles, de primeros pasos a pro.',
       about: 'Programación, desarrollo web y primer empleo tech',
       levels: { basics: 'Nivel 1 · Primeros pasos', junior: 'Nivel 2 · Junior', pro: 'Nivel 3 · Pro' },
       levelNames: { basics: 'Primeros pasos', junior: 'Junior', pro: 'Pro' },
-      levelStatus: { available: 'Disponible', done: 'Superado', locked: 'Supera el anterior' },
+      levelStatus: { available: 'Disponible', done: 'Superado' },
+      levelLock: { junior: 'Supera Primeros pasos', pro: 'Supera el nivel Junior' },
       setup: {
         title: 'Prepara tu partida',
         level: 'Elige el nivel',
@@ -76,11 +77,12 @@ const texts = {
       eyebrow: 'Aprèn jugant',
       title: 'El rosco del commit',
       intro:
-        'Repassa els conceptes de programació que demanen a les entrevistes júnior: una pregunta per cada lletra i tres nivells, de primers passos a pro.',
+        'Diverteix-te repassant termes de programació: una pregunta per cada lletra i tres nivells, de primers passos a pro.',
       about: 'Programació, desenvolupament web i primera feina tech',
       levels: { basics: 'Nivell 1 · Primers passos', junior: 'Nivell 2 · Júnior', pro: 'Nivell 3 · Pro' },
       levelNames: { basics: 'Primers passos', junior: 'Júnior', pro: 'Pro' },
-      levelStatus: { available: 'Disponible', done: 'Superat', locked: 'Supera l’anterior' },
+      levelStatus: { available: 'Disponible', done: 'Superat' },
+      levelLock: { junior: 'Supera Primers passos', pro: 'Supera el nivell Júnior' },
       setup: {
         title: 'Prepara la teva partida',
         level: 'Tria el nivell',
@@ -144,12 +146,12 @@ const texts = {
         'Free game to learn coding: answer one question per letter about Git, HTML, JavaScript, APIs, Docker and more, across three levels from beginner to pro.',
       eyebrow: 'Learn by playing',
       title: 'The Commit Wheel',
-      intro:
-        'Review the coding concepts that come up in junior interviews: one question for each letter and three levels, from first steps to pro.',
+      intro: 'Have fun reviewing coding terms: one question for each letter and three levels, from first steps to pro.',
       about: 'Coding, web development and first tech job',
       levels: { basics: 'Level 1 · First steps', junior: 'Level 2 · Junior', pro: 'Level 3 · Pro' },
       levelNames: { basics: 'First steps', junior: 'Junior', pro: 'Pro' },
-      levelStatus: { available: 'Available', done: 'Passed', locked: 'Pass the previous one' },
+      levelStatus: { available: 'Available', done: 'Passed' },
+      levelLock: { junior: 'Pass First steps', pro: 'Pass the Junior level' },
       setup: {
         title: 'Set up your game',
         level: 'Choose a level',
