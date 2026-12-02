@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useState } from 'react'
+import { useCallback, useEffect, useRef, useState } from 'react'
 
 const VOICE_LANGUAGES = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB' }
 const NATURAL_HINTS = ['natural', 'neural', 'online', 'premium', 'enhanced', 'mejorada', 'siri', 'google']
@@ -39,7 +39,8 @@ export function pickVoice(voices, lang) {
 export function useSpeech(lang) {
   const [speaking, setSpeaking] = useState(false)
   const [voices, setVoices] = useState(() => synthesis()?.getVoices() ?? [])
-  const supported = Boolean(synthesis())
+  const audioRef = useRef(null)
+  const supported = typeof window !== 'undefined' && ('Audio' in window || Boolean(synthesis()))
 
   useEffect(() => {
     const engine = synthesis()
@@ -50,27 +51,45 @@ export function useSpeech(lang) {
   }, [])
 
   const stop = useCallback(() => {
+    audioRef.current?.pause()
+    audioRef.current = null
     synthesis()?.cancel()
     setSpeaking(false)
   }, [])
 
-  const speak = useCallback(
+  const speakWithBrowser = useCallback(
     (text) => {
       const engine = synthesis()
-      if (!engine || !text) return
-      engine.cancel()
+      if (!engine || !text) {
+        setSpeaking(false)
+        return
+      }
       const utterance = new window.SpeechSynthesisUtterance(text)
       const voice = pickVoice(voices, lang)
       utterance.lang = voice?.lang ?? VOICE_LANGUAGES[lang] ?? VOICE_LANGUAGES.es
       if (voice) utterance.voice = voice
-      utterance.rate = 1
-      utterance.pitch = 1
       utterance.onend = () => setSpeaking(false)
       utterance.onerror = () => setSpeaking(false)
-      setSpeaking(true)
       engine.speak(utterance)
     },
     [lang, voices],
+  )
+
+  const speak = useCallback(
+    ({ src, text }) => {
+      stop()
+      setSpeaking(true)
+      if (!src || typeof window.Audio !== 'function') {
+        speakWithBrowser(text)
+        return
+      }
+      const audio = new window.Audio(src)
+      audioRef.current = audio
+      audio.onended = () => setSpeaking(false)
+      audio.onerror = () => speakWithBrowser(text)
+      audio.play()?.catch(() => setSpeaking(false))
+    },
+    [stop, speakWithBrowser],
   )
 
   useEffect(() => stop, [stop])

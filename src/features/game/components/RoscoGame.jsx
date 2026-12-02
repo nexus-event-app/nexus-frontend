@@ -88,7 +88,7 @@ export default function RoscoGame() {
   useEffect(() => {
     if (view !== 'playing' || !question) return
     inputRef.current?.focus({ preventScroll: true })
-    if (voice) speak(`${hint}. ${question.text}`)
+    if (voice) speak({ src: question.audio, text: `${hint}. ${question.text}` })
   }, [view, current, question, hint, voice, speak])
 
   const start = (nextLevel = levelId) => {
@@ -200,7 +200,11 @@ export default function RoscoGame() {
           {speech.supported && (
             <button
               type="button"
-              onClick={() => (speech.speaking ? speech.stop() : speech.speak(`${hint}. ${question.text}`))}
+              onClick={() =>
+                speech.speaking
+                  ? speech.stop()
+                  : speech.speak({ src: question.audio, text: `${hint}. ${question.text}` })
+              }
               className="inline-flex min-h-[2.75rem] items-center gap-2 justify-self-center rounded-full bg-accent-soft px-4 text-sm font-bold text-accent-strong transition-colors hover:bg-accent-tint"
             >
               <Icon name={speech.speaking ? 'pause' : 'speaker'} className="h-4 w-4" />

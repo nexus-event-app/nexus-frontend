@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { LEVEL_IDS, questionsFor } from '../data/levels'
 import { isCorrect, nextPending, neededToPass, normalizeAnswer } from './rosco'
@@ -33,6 +34,14 @@ describe('rosco', () => {
           if (question.hint === 'starts') expect(answer.startsWith(letter), `${lang} ${levelId} ${answer}`).toBe(true)
           else expect(answer.includes(letter), `${lang} ${levelId} ${answer}`).toBe(true)
         }
+      }
+    }
+  })
+
+  it.each(['es', 'ca', 'en'])('en %s, cada pregunta tiene su audio grabado', (lang) => {
+    for (const levelId of LEVEL_IDS) {
+      for (const question of questionsFor(lang, levelId)) {
+        expect(existsSync(`public${question.audio}`), question.audio).toBe(true)
       }
     }
   })

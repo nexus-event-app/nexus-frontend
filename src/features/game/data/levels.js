@@ -558,6 +558,12 @@ export function solutionFor(lang, answer) {
   return SOLUTIONS_BY_LANGUAGE[lang]?.[answer] ?? SOLUTIONS[answer] ?? answer
 }
 
+const LETTER_FILE_NAMES = { Ñ: 'enye' }
+
+export function audioPath(lang, levelId, letter) {
+  return `/audio/rosco/${lang}/${levelId}-${LETTER_FILE_NAMES[letter] ?? letter.toLowerCase()}.mp3`
+}
+
 export function questionsFor(lang, levelId) {
   const language = BY_LANGUAGE[lang] ? lang : 'es'
   return BY_LANGUAGE[language][levelId].map(([letter, hint, text, answers]) => ({
@@ -566,5 +572,6 @@ export function questionsFor(lang, levelId) {
     text,
     answers,
     solution: solutionFor(language, answers[0]),
+    audio: audioPath(language, levelId, letter),
   }))
 }
