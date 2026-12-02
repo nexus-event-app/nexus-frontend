@@ -67,29 +67,29 @@ export default function SiteFooter() {
   const { t } = useI18n()
 
   return (
-    <footer className="page-gutter relative isolate grid gap-x-10 gap-y-8 overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 pt-10 text-white sm:grid-cols-2 lg:grid-cols-[minmax(0,1.5fr)_repeat(3,minmax(0,1fr))]">
+    <footer className="page-gutter relative isolate grid gap-x-10 gap-y-6 overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 pt-8 text-white sm:grid-cols-[minmax(0,2fr)_minmax(0,1fr)] lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1.6fr)_minmax(0,1fr)]">
       <span
         aria-hidden="true"
         className="pointer-events-none absolute -bottom-40 -left-32 -z-10 h-[30rem] w-[30rem] animate-drift-slow rounded-full bg-brand-500/30 blur-3xl"
       />
 
-      <section aria-labelledby="footer-about" className="relative sm:col-span-2 lg:col-span-1">
+      <section aria-labelledby="footer-about" className="relative sm:col-span-2 lg:col-span-1 lg:pb-28 xl:pb-32">
         <h2 id="footer-about" className="sr-only">
           {siteConfig.name}
         </h2>
         <Logo inverse />
-        <p className="mt-4 max-w-sm text-brand-100">
+        <p className="mt-3 max-w-sm text-sm leading-relaxed text-brand-100">
           {t('seo.tagline')}. {t('common.footer.description')}
         </p>
         <Illustration
           {...illustrations.footer}
-          className="absolute bottom-0 left-0 hidden w-[16.5rem] lg:block xl:w-[19rem]"
+          className="absolute bottom-0 left-0 hidden w-[12rem] lg:block xl:w-[14rem]"
         />
       </section>
 
       <nav aria-label={t('common.footer.exploreLabel')}>
         <ColumnTitle>{t('common.footer.explore')}</ColumnTitle>
-        <ul className="mt-4">
+        <ul className="mt-3 grid grid-cols-2 gap-x-8">
           {mainNavigation.map((item) => (
             <li key={item.to}>
               <FooterLink to={item.to}>{t(item.labelKey)}</FooterLink>
@@ -106,7 +106,7 @@ export default function SiteFooter() {
 
       <nav aria-label={t('common.footer.accountLabel')}>
         <ColumnTitle>{t('common.footer.account')}</ColumnTitle>
-        <ul className="mt-4">
+        <ul className="mt-3">
           {isAuthenticated ? (
             <>
               <li>
@@ -135,21 +135,30 @@ export default function SiteFooter() {
         </ul>
       </nav>
 
-      <nav aria-label={t('common.footer.legalLabel')}>
-        <ColumnTitle>{t('common.footer.legal')}</ColumnTitle>
-        <ul className="mt-4">
-          {LEGAL_LINKS.map((item) => (
-            <li key={item.to}>
-              <FooterLink to={item.to}>{t(item.labelKey)}</FooterLink>
+      <span aria-hidden="true" className="col-span-full border-t border-white/15" />
+      <p className="relative -mt-2 self-center text-center text-sm text-brand-100 sm:-mt-6 sm:pb-4 sm:text-left lg:whitespace-nowrap">
+        {t('common.footer.copyright', { year: new Date().getFullYear(), name: siteConfig.name })}
+      </p>
+      <nav aria-label={t('common.footer.legalLabel')} className="relative -mt-4 self-center sm:-mt-6 sm:pb-4">
+        <ul className="flex flex-wrap items-center justify-center gap-x-1 text-sm sm:justify-start">
+          {LEGAL_LINKS.map((item, index) => (
+            <li key={item.to} className="flex items-center gap-x-1">
+              {index > 0 && (
+                <span aria-hidden="true" className="text-white/30">
+                  ·
+                </span>
+              )}
+              <Link
+                to={item.to}
+                className="inline-flex min-h-[2.75rem] items-center px-1 text-brand-100 underline-offset-4 transition-colors hover:text-white hover:underline sm:min-h-0"
+              >
+                {t(item.labelKey)}
+              </Link>
             </li>
           ))}
         </ul>
       </nav>
-
-      <p className="relative col-span-full flex flex-col items-center justify-between gap-4 border-t border-white/15 py-4 text-sm text-brand-100 sm:flex-row">
-        <span className="text-center sm:text-left">
-          {t('common.footer.copyright', { year: new Date().getFullYear(), name: siteConfig.name })}
-        </span>
+      <p className="relative -mt-2 flex justify-center self-center pb-6 sm:col-span-full sm:-mt-6 sm:justify-end sm:pb-4 lg:col-span-1 lg:col-start-3">
         <BackToTop />
       </p>
     </footer>
