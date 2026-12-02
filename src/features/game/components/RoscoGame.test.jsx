@@ -2,10 +2,16 @@ import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
+import { playCorrectSound, playWrongSound } from '../utils/sounds'
 import RoscoGame from './RoscoGame'
 
+vi.mock('../utils/sounds', () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }))
+
 describe('RoscoGame', () => {
-  beforeEach(() => window.localStorage.clear())
+  beforeEach(() => {
+    window.localStorage.clear()
+    vi.clearAllMocks()
+  })
 
   it('empieza en el nivel 1 con los niveles siguientes bloqueados', () => {
     renderWithProviders(<RoscoGame />)
@@ -43,6 +49,24 @@ describe('RoscoGame', () => {
     await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
     expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+  })
+
+  it('suena al acertar y al fallar, y se puede silenciar', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<RoscoGame />)
+    expect(screen.getByRole('switch', { name: 'Sonidos de acierto y fallo' })).toHaveAttribute('aria-checked', 'true')
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    await user.type(screen.getByRole('textbox'), 'api{Enter}')
+    expect(playCorrectSound).toHaveBeenCalledTimes(1)
+    expect(screen.getByText('¡Correcto!')).toBeInTheDocument()
+    await user.type(await screen.findByLabelText('Tu respuesta para la letra B'), 'nada{Enter}')
+    expect(playWrongSound).toHaveBeenCalledTimes(1)
+
+    await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+    await user.click(screen.getByRole('switch', { name: 'Sonidos de acierto y fallo' }))
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    await user.type(screen.getByRole('textbox'), 'api{Enter}')
+    expect(playCorrectSound).toHaveBeenCalledTimes(1)
   })
 
   it('con el nivel 1 superado desbloquea el nivel 2', () => {

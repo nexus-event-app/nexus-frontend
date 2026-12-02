@@ -6,44 +6,66 @@ import { LEVEL_IDS, questionsFor } from '../data/levels'
 import { useRoscoProgress } from '../hooks/useRoscoProgress'
 import { useSpeech } from '../hooks/useSpeech'
 import { TIME_LIMIT_SECONDS, countOf, isCorrect, letterPosition, neededToPass, nextPending } from '../utils/rosco'
+import { playCorrectSound, playWrongSound } from '../utils/sounds'
 
 const LETTER_TONES = {
-  pending: 'border-accent-line bg-accent-soft text-accent',
+  pending: 'border-accent-line bg-surface text-accent',
   correct: 'border-emerald-600 bg-emerald-600 text-white',
   wrong: 'border-red-600 bg-red-600 text-white',
 }
 
-function ChoiceGroup({ legend, options, value, onChange }) {
-  return (
-    <fieldset className="grid justify-items-center gap-3">
-      <legend className="mb-3 text-center font-semibold text-ink">{legend}</legend>
-      <ul className="flex flex-wrap justify-center gap-1 rounded-full bg-accent-soft p-1">
-        {options.map((option) => (
-          <li key={String(option.value)}>
-            <button
-              type="button"
-              aria-pressed={value === option.value}
-              disabled={option.disabled}
-              onClick={() => onChange(option.value)}
-              className={cx(
-                'inline-flex min-h-[2.75rem] items-center gap-2 rounded-full px-5 text-sm font-bold transition-colors disabled:cursor-not-allowed disabled:opacity-60',
-                value === option.value
-                  ? 'bg-brand-600 text-white shadow-[0_3px_0_#2e1a8a]'
-                  : 'text-accent-strong hover:bg-white/60',
-              )}
-            >
-              {option.disabled && <Icon name="lock" className="h-4 w-4" />}
-              {option.label}
-            </button>
-          </li>
-        ))}
-      </ul>
-    </fieldset>
-  )
-}
+const WHEEL_SIZE = { width: 'min(100%, 26rem, calc(100svh - 21.5rem))', minWidth: '17.5rem' }
 
 function formatTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
+}
+
+function Switch({ id, label, help, checked, onChange }) {
+  return (
+    <li className="flex items-center justify-between gap-4 px-4 py-3">
+      <span>
+        <span id={`${id}-label`} className="block font-semibold text-ink">
+          {label}
+        </span>
+        <span id={`${id}-help`} className="block text-sm text-ink-muted">
+          {help}
+        </span>
+      </span>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-labelledby={`${id}-label`}
+        aria-describedby={`${id}-help`}
+        onClick={() => onChange(!checked)}
+        className="group relative inline-flex h-11 w-14 shrink-0 items-center justify-center rounded-full"
+      >
+        <span
+          aria-hidden="true"
+          className={cx(
+            'h-7 w-12 rounded-full transition-colors',
+            checked ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-600',
+          )}
+        />
+        <span
+          aria-hidden="true"
+          className={cx(
+            'absolute left-2 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow transition-transform',
+            checked && 'translate-x-5',
+          )}
+        />
+      </button>
+    </li>
+  )
+}
+
+function Counter({ tone, children }) {
+  return (
+    <span className="inline-flex min-h-[2.25rem] items-center gap-1.5 rounded-full bg-canvas px-2.5 tabular-nums">
+      <span aria-hidden="true" className={cx('h-2.5 w-2.5 rounded-full', tone)} />
+      {children}
+    </span>
+  )
 }
 
 export default function RoscoGame() {
@@ -54,6 +76,7 @@ export default function RoscoGame() {
   const [levelId, setLevelId] = useState(LEVEL_IDS[0])
   const [timed, setTimed] = useState(false)
   const [voice, setVoice] = useState(false)
+  const [sounds, setSounds] = useState(true)
   const [phase, setPhase] = useState('setup')
   const [statuses, setStatuses] = useState([])
   const [current, setCurrent] = useState(0)
@@ -61,7 +84,9 @@ export default function RoscoGame() {
   const [answer, setAnswer] = useState('')
   const [locked, setLocked] = useState(false)
   const [revealed, setRevealed] = useState(null)
+  const [feedback, setFeedback] = useState('')
   const inputRef = useRef(null)
+  const boardRef = useRef(null)
 
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
   const question = questions[current]
@@ -86,6 +111,12 @@ export default function RoscoGame() {
   }, [view, timed])
 
   useEffect(() => {
+    if (view === 'setup') return
+    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
+    boardRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' })
+  }, [view, levelId])
+
+  useEffect(() => {
     if (view !== 'playing' || !question) return
     inputRef.current?.focus({ preventScroll: true })
     if (voice) speak({ src: question.audio, text: `${hint}. ${question.text}` })
@@ -99,6 +130,7 @@ export default function RoscoGame() {
     setAnswer('')
     setLocked(false)
     setRevealed(null)
+    setFeedback('')
     setPhase('playing')
   }
 
@@ -113,12 +145,22 @@ export default function RoscoGame() {
   const handleSubmit = (event) => {
     event.preventDefault()
     if (locked || !answer.trim()) return
-    const nextStatuses = statuses.map((status, index) =>
-      index === current ? (isCorrect(question, answer) ? 'correct' : 'wrong') : status,
-    )
+    const right = isCorrect(question, answer)
+    if (sounds) {
+      if (right) playCorrectSound()
+      else playWrongSound()
+    }
+    setFeedback(right ? t('game.feedback.correct') : t('game.feedback.wrong'))
+    const nextStatuses = statuses.map((status, index) => (index === current ? (right ? 'correct' : 'wrong') : status))
     setStatuses(nextStatuses)
     setLocked(true)
     setTimeout(() => advance(nextStatuses), 450)
+  }
+
+  const handlePass = () => {
+    if (locked) return
+    setFeedback(t('game.feedback.passed'))
+    advance(statuses)
   }
 
   const endGame = () => {
@@ -129,10 +171,6 @@ export default function RoscoGame() {
     setPhase('setup')
   }
 
-  const handlePass = () => {
-    if (!locked) advance(statuses)
-  }
-
   const levelIndex = LEVEL_IDS.indexOf(levelId)
   const nextLevel = LEVEL_IDS[levelIndex + 1]
   const passedLevel = view === 'finished' && correct >= needed
@@ -141,96 +179,180 @@ export default function RoscoGame() {
     return (
       <section
         aria-labelledby="rosco-setup"
-        className="mx-auto mt-10 grid max-w-2xl justify-items-center gap-8 rounded-3xl border border-slate-200 bg-surface p-6 text-center shadow-card sm:p-10"
+        className="mx-auto mt-8 grid max-w-xl gap-6 rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:p-8"
       >
-        <h2 id="rosco-setup" className="text-2xl font-bold text-ink">
+        <h2 id="rosco-setup" className="text-center text-2xl font-bold text-ink">
           {t('game.setup.title')}
         </h2>
-        <ChoiceGroup
-          legend={t('game.setup.level')}
-          value={levelId}
-          onChange={setLevelId}
-          options={LEVEL_IDS.map((id) => ({
-            value: id,
-            label: t(`game.levels.${id}`),
-            disabled: !isUnlocked(id),
-          }))}
-        />
-        <ChoiceGroup
-          legend={t('game.setup.timed')}
-          value={timed}
-          onChange={setTimed}
-          options={[
-            { value: true, label: t('game.setup.timedYes', { minutes: TIME_LIMIT_SECONDS / 60 }) },
-            { value: false, label: t('game.setup.timedNo') },
-          ]}
-        />
-        {speech.supported && (
-          <ChoiceGroup
-            legend={t('game.setup.voice')}
-            value={voice}
-            onChange={setVoice}
-            options={[
-              { value: true, label: t('game.setup.voiceYes') },
-              { value: false, label: t('game.setup.voiceNo') },
-            ]}
-          />
-        )}
+
+        <fieldset>
+          <legend className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
+            {t('game.setup.level')}
+          </legend>
+          <ul className="grid gap-2 sm:grid-cols-3">
+            {LEVEL_IDS.map((id, index) => {
+              const unlocked = isUnlocked(id)
+              const selected = levelId === id
+              const status = passed.includes(id) ? 'done' : unlocked ? 'available' : 'locked'
+              return (
+                <li key={id}>
+                  <button
+                    type="button"
+                    aria-pressed={selected}
+                    aria-label={t(`game.levels.${id}`)}
+                    aria-describedby={`rosco-level-${id}`}
+                    disabled={!unlocked}
+                    onClick={() => setLevelId(id)}
+                    className={cx(
+                      'grid h-full w-full gap-1 rounded-2xl border-2 p-3 text-left transition-colors disabled:cursor-not-allowed',
+                      selected
+                        ? 'border-brand-600 bg-accent-soft'
+                        : 'border-slate-200 hover:border-accent-line disabled:hover:border-slate-200',
+                    )}
+                  >
+                    <span
+                      aria-hidden="true"
+                      className={cx(
+                        'grid h-8 w-8 place-items-center rounded-full text-sm font-bold',
+                        selected ? 'bg-brand-600 text-white' : 'bg-canvas text-ink-soft',
+                      )}
+                    >
+                      {status === 'locked' ? <Icon name="lock" className="h-4 w-4" /> : index + 1}
+                    </span>
+                    <span aria-hidden="true" className="font-bold text-ink">
+                      {t(`game.levelNames.${id}`)}
+                    </span>
+                    <span
+                      id={`rosco-level-${id}`}
+                      className={cx(
+                        'inline-flex items-center gap-1 text-xs font-semibold',
+                        status === 'done' ? 'text-emerald-700 dark:text-emerald-300' : 'text-ink-muted',
+                      )}
+                    >
+                      {status === 'done' && <Icon name="check" className="h-3.5 w-3.5" />}
+                      {t(`game.levelStatus.${status}`)}
+                    </span>
+                  </button>
+                </li>
+              )
+            })}
+          </ul>
+        </fieldset>
+
+        <fieldset>
+          <legend className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
+            {t('game.setup.options')}
+          </legend>
+          <ul className="divide-y divide-slate-200 rounded-2xl border border-slate-200 dark:divide-slate-700 dark:border-slate-700">
+            <Switch
+              id="rosco-timed"
+              label={t('game.setup.timedLabel')}
+              help={t('game.setup.timedHelp', { minutes: TIME_LIMIT_SECONDS / 60 })}
+              checked={timed}
+              onChange={setTimed}
+            />
+            {speech.supported && (
+              <Switch
+                id="rosco-voice"
+                label={t('game.setup.voiceLabel')}
+                help={t('game.setup.voiceHelp')}
+                checked={voice}
+                onChange={setVoice}
+              />
+            )}
+            <Switch
+              id="rosco-sounds"
+              label={t('game.setup.soundsLabel')}
+              help={t('game.setup.soundsHelp')}
+              checked={sounds}
+              onChange={setSounds}
+            />
+          </ul>
+        </fieldset>
+
         <button
           type="button"
           onClick={() => start()}
-          className="inline-flex min-h-[3rem] items-center gap-2 rounded-full bg-brand-600 px-8 text-lg font-bold text-white shadow-[0_4px_0_#2e1a8a] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-none"
+          className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-brand-600 px-8 text-lg font-bold text-white shadow-[0_4px_0_#2e1a8a] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-none"
         >
           <Icon name="play" className="h-5 w-5" />
           {t('game.setup.start')}
         </button>
-        <p className="text-sm text-ink-muted">
+        <p className="-mt-2 text-center text-sm text-ink-muted">
           {t('game.setup.rule', { needed, total: questions.length })}
-          {passed.length > 0 && ` ${t('game.setup.passed', { count: passed.length })}`}
         </p>
       </section>
     )
   }
 
   return (
-    <section aria-labelledby="rosco-board" className="mt-8 grid justify-items-center gap-6">
+    <section
+      ref={boardRef}
+      aria-labelledby="rosco-board"
+      className="mx-auto mt-6 grid max-w-2xl scroll-mt-24 justify-items-center gap-4"
+    >
       <h2 id="rosco-board" className="sr-only">
         {t('game.board', { level: t(`game.levels.${levelId}`) })}
       </h2>
 
+      <header className="flex w-full flex-wrap items-center justify-between gap-x-2 gap-y-1 rounded-2xl border border-slate-200 bg-surface p-2 shadow-card">
+        <p className="flex flex-wrap items-center gap-1.5 text-sm font-bold text-ink">
+          <span className="hidden min-h-[2.25rem] items-center rounded-full bg-accent-soft px-3 text-accent-strong sm:inline-flex">
+            <span className="sr-only">{t(`game.levels.${levelId}`)}</span>
+            <span aria-hidden="true">{t(`game.levelNames.${levelId}`)}</span>
+          </span>
+          <Counter tone="bg-emerald-600">{t('game.correctCount', { count: correct })}</Counter>
+          <Counter tone="bg-red-600">{t('game.wrongCount', { count: wrong })}</Counter>
+          {timed && (
+            <span className="inline-flex min-h-[2.25rem] items-center gap-1.5 rounded-full bg-canvas px-2.5 tabular-nums">
+              <Icon name="clock" className="h-4 w-4 text-accent" />
+              <span className="sr-only sm:not-sr-only">{t('game.timeLeft', { time: formatTime(remaining) })}</span>
+              <span aria-hidden="true" className="sm:hidden">
+                {formatTime(remaining)}
+              </span>
+            </span>
+          )}
+        </p>
+        {view === 'playing' && (
+          <button
+            type="button"
+            onClick={endGame}
+            title={t('game.endGame')}
+            className="inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink-soft transition-colors hover:bg-canvas hover:text-accent"
+          >
+            <Icon name="close" className="h-4 w-4" />
+            <span className="sr-only sm:not-sr-only">{t('game.endGame')}</span>
+          </button>
+        )}
+      </header>
+
       {view === 'playing' ? (
-        <article
-          aria-live="polite"
-          className="grid w-full max-w-2xl gap-3 rounded-3xl border border-slate-200 bg-surface px-6 py-5 text-center shadow-card"
-        >
-          <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent">{hint}</p>
-          <p className="text-lg leading-relaxed text-ink sm:text-xl">{question.text}</p>
+        <article className="grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-3 rounded-2xl border border-slate-200 bg-surface px-5 py-3 shadow-card">
+          <hgroup>
+            <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">{hint}</p>
+            <h3 className="mt-1 text-lg font-medium leading-snug text-ink sm:text-xl">{question.text}</h3>
+          </hgroup>
           {speech.supported && (
             <button
               type="button"
+              aria-label={speech.speaking ? t('game.stopListening') : t('game.listen')}
+              title={speech.speaking ? t('game.stopListening') : t('game.listen')}
               onClick={() =>
                 speech.speaking
                   ? speech.stop()
                   : speech.speak({ src: question.audio, text: `${hint}. ${question.text}` })
               }
-              className="inline-flex min-h-[2.75rem] items-center gap-2 justify-self-center rounded-full bg-accent-soft px-4 text-sm font-bold text-accent-strong transition-colors hover:bg-accent-tint"
+              className="grid h-12 w-12 place-items-center rounded-full bg-accent-soft text-accent-strong transition-colors hover:bg-accent-tint"
             >
-              <Icon name={speech.speaking ? 'pause' : 'speaker'} className="h-4 w-4" />
-              {speech.speaking ? t('game.stopListening') : t('game.listen')}
+              <Icon name={speech.speaking ? 'pause' : 'speaker'} className="h-5 w-5" />
             </button>
           )}
         </article>
       ) : (
-        <article
-          aria-live="polite"
-          className="grid w-full max-w-md justify-items-center gap-3 rounded-3xl border border-slate-200 bg-surface px-6 py-6 text-center shadow-card"
-        >
+        <article className="grid w-full justify-items-center gap-2 rounded-2xl border border-slate-200 bg-surface px-5 py-5 text-center shadow-card">
           <h3 className="text-2xl font-bold text-ink">
             {passedLevel ? t('game.result.passed') : t('game.result.almost')}
           </h3>
-          <p className="text-4xl font-bold tabular-nums text-accent">
-            {t('game.result.score', { correct, total: questions.length })}
-          </p>
           <p className="text-ink-muted">
             {passedLevel
               ? nextLevel
@@ -238,13 +360,13 @@ export default function RoscoGame() {
                 : t('game.result.allDone')
               : t('game.result.needed', { needed })}
           </p>
-          <menu className="mt-2 flex flex-wrap justify-center gap-3">
+          <menu className="mt-2 flex flex-wrap justify-center gap-2">
             {passedLevel && nextLevel && (
               <li>
                 <button
                   type="button"
                   onClick={() => start(nextLevel)}
-                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-brand-600 px-6 font-bold text-white shadow-[0_4px_0_#2e1a8a]"
+                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-brand-600 px-5 font-bold text-white shadow-[0_3px_0_#2e1a8a]"
                 >
                   {t('game.result.playNext', { level: t(`game.levels.${nextLevel}`) })}
                 </button>
@@ -255,10 +377,10 @@ export default function RoscoGame() {
                 type="button"
                 onClick={() => start(levelId)}
                 className={cx(
-                  'inline-flex min-h-[2.75rem] items-center rounded-full px-6 font-bold',
+                  'inline-flex min-h-[2.75rem] items-center rounded-full px-5 font-bold',
                   passedLevel && nextLevel
                     ? 'bg-accent-soft text-accent-strong'
-                    : 'bg-brand-600 text-white shadow-[0_4px_0_#2e1a8a]',
+                    : 'bg-brand-600 text-white shadow-[0_3px_0_#2e1a8a]',
                 )}
               >
                 {t('game.result.retry')}
@@ -267,8 +389,8 @@ export default function RoscoGame() {
             <li>
               <button
                 type="button"
-                onClick={() => setPhase('setup')}
-                className="inline-flex min-h-[2.75rem] items-center rounded-full bg-accent-soft px-6 font-bold text-accent-strong"
+                onClick={endGame}
+                className="inline-flex min-h-[2.75rem] items-center rounded-full bg-accent-soft px-5 font-bold text-accent-strong"
               >
                 {t('game.result.changeLevel')}
               </button>
@@ -277,7 +399,7 @@ export default function RoscoGame() {
         </article>
       )}
 
-      <figure className="relative m-0 aspect-square w-full max-w-[32.5rem]">
+      <figure className="relative m-0 aspect-square" style={WHEEL_SIZE}>
         <ol aria-label={t('game.wheelLabel')} className="absolute inset-0">
           {questions.map((item, index) => {
             const status = statuses[index] ?? 'pending'
@@ -288,10 +410,10 @@ export default function RoscoGame() {
                 key={item.letter}
                 style={letterPosition(index, questions.length, 44)}
                 className={cx(
-                  'absolute grid aspect-square w-[9.6%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-sm font-bold transition-all duration-300 sm:text-lg',
-                  LETTER_TONES[status],
-                  active &&
-                    'z-10 scale-[1.22] border-brand-600 bg-brand-600 text-white shadow-[0_0_0_6px_rgba(76,29,214,0.18)]',
+                  'absolute grid aspect-square w-[10%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-sm font-bold transition-all duration-300 sm:text-base',
+                  active
+                    ? 'z-10 scale-125 border-brand-600 bg-brand-600 text-white shadow-[0_0_0_5px_rgba(76,29,214,0.2)]'
+                    : LETTER_TONES[status],
                 )}
               >
                 {reviewable ? (
@@ -321,40 +443,34 @@ export default function RoscoGame() {
         </ol>
 
         {view === 'playing' ? (
-          <>
-            <form
-              onSubmit={handleSubmit}
-              autoComplete="off"
-              style={letterPosition(current, questions.length, 28)}
-              className="absolute z-20 -translate-x-1/2 -translate-y-1/2 rounded-full border-2 border-brand-600 bg-surface px-4 py-2 shadow-pop transition-all duration-300"
-            >
-              <label htmlFor="rosco-answer" className="sr-only">
-                {t('game.answerLabel', { letter: question.letter })}
-              </label>
-              <input
-                ref={inputRef}
-                id="rosco-answer"
-                value={answer}
-                onChange={(event) => setAnswer(event.target.value)}
-                placeholder={t('game.answerPlaceholder')}
-                spellCheck={false}
-                autoCapitalize="off"
-                className="w-28 bg-transparent text-base font-medium text-ink outline-none placeholder:text-ink-muted sm:w-32"
-              />
-            </form>
-            <p className="absolute inset-x-[22%] top-[30%] grid justify-items-center text-center">
-              <span aria-hidden="true" className="text-5xl font-bold leading-none text-accent sm:text-7xl">
-                {question.letter}
-              </span>
-              <span className="mt-1 text-xs text-ink-muted sm:text-sm">
-                {t('game.progress', { done: correct + wrong, total: questions.length })}
-              </span>
-            </p>
-            <menu className="absolute inset-x-0 top-[62%] flex justify-center gap-2">
+          <form
+            onSubmit={handleSubmit}
+            autoComplete="off"
+            className="absolute inset-[18%] grid content-center justify-items-center gap-2 text-center"
+          >
+            <span aria-hidden="true" className="text-5xl font-bold leading-none text-accent sm:text-6xl">
+              {question.letter}
+            </span>
+            <span className="text-xs text-ink-muted">
+              {t('game.progress', { done: correct + wrong, total: questions.length })}
+            </span>
+            <label htmlFor="rosco-answer" className="sr-only">
+              {t('game.answerLabel', { letter: question.letter })}
+            </label>
+            <input
+              ref={inputRef}
+              id="rosco-answer"
+              value={answer}
+              onChange={(event) => setAnswer(event.target.value)}
+              placeholder={t('game.answerPlaceholder')}
+              spellCheck={false}
+              autoCapitalize="off"
+              className="mt-1 w-full max-w-[13rem] rounded-full border-2 border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
+            />
+            <menu className="flex justify-center gap-2">
               <li>
                 <button
-                  type="button"
-                  onClick={handleSubmit}
+                  type="submit"
                   className="inline-flex min-h-[2.75rem] items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-[0_3px_0_#2e1a8a]"
                 >
                   {t('game.answer')}
@@ -370,7 +486,7 @@ export default function RoscoGame() {
                 </button>
               </li>
             </menu>
-          </>
+          </form>
         ) : (
           <p className="absolute inset-[30%] grid place-items-center text-center">
             <span>
@@ -383,17 +499,17 @@ export default function RoscoGame() {
         )}
       </figure>
 
-      {view === 'finished' && countOf(statuses, 'correct') < questions.length && (
+      {view === 'finished' && correct < questions.length && (
         <section
           aria-live="polite"
           aria-label={t('game.review.title')}
-          className="grid w-full max-w-xl gap-2 rounded-3xl border border-slate-200 bg-surface px-6 py-5 text-center shadow-card"
+          className="grid w-full gap-2 rounded-2xl border border-slate-200 bg-surface px-5 py-4 text-center shadow-card"
         >
           {revealed === null ? (
             <p className="text-ink-muted">{t('game.review.hint')}</p>
           ) : (
             <>
-              <p className="text-sm font-bold uppercase tracking-[0.14em] text-accent">
+              <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
                 {t(`game.hint.${questions[revealed].hint}`, { letter: questions[revealed].letter })}
               </p>
               <p className="leading-relaxed text-ink">{questions[revealed].text}</p>
@@ -408,31 +524,8 @@ export default function RoscoGame() {
         </section>
       )}
 
-      <p className="flex flex-wrap justify-center gap-3 text-sm font-bold text-ink">
-        <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 py-2">
-          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-emerald-600" />
-          {t('game.correctCount', { count: correct })}
-        </span>
-        <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 py-2">
-          <span aria-hidden="true" className="h-3 w-3 rounded-full bg-red-600" />
-          {t('game.wrongCount', { count: wrong })}
-        </span>
-        {timed && (
-          <span className="inline-flex items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 py-2 tabular-nums">
-            <Icon name="clock" className="h-4 w-4 text-accent" />
-            {t('game.timeLeft', { time: formatTime(remaining) })}
-          </span>
-        )}
-        {view === 'playing' && (
-          <button
-            type="button"
-            onClick={endGame}
-            className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 text-ink-soft transition-colors hover:border-accent-line hover:text-accent"
-          >
-            <Icon name="close" className="h-4 w-4" />
-            {t('game.endGame')}
-          </button>
-        )}
+      <p aria-live="assertive" className="sr-only">
+        {feedback}
       </p>
     </section>
   )
