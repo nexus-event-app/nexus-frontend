@@ -14,7 +14,7 @@ export default function HomeJoinBanner() {
   return (
     <aside
       aria-labelledby="home-join-banner"
-      className="page-container my-8 grid gap-5 rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-violet-50 p-6 shadow-[0_2px_0_rgba(91,69,224,0.12),0_5px_0_rgba(91,69,224,0.08),0_26px_40px_-20px_rgba(46,36,119,0.5)] dark:border-white/10 dark:from-white/5 dark:via-white/[0.03] dark:to-white/5 dark:shadow-[0_2px_0_rgba(0,0,0,0.35),0_5px_0_rgba(0,0,0,0.3),0_26px_40px_-20px_rgba(0,0,0,0.8)] p-5 sm:my-12 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:p-10"
+      className="mx-4 my-8 grid sm:mx-6 lg:mx-8 xl:mx-auto xl:w-full xl:max-w-[calc(theme(maxWidth.page)-4rem)] gap-5 rounded-3xl border border-brand-200 bg-gradient-to-br from-brand-50 via-white to-violet-50 p-6 shadow-[0_2px_0_rgba(91,69,224,0.12),0_5px_0_rgba(91,69,224,0.08),0_26px_40px_-20px_rgba(46,36,119,0.5)] dark:border-white/10 dark:from-white/5 dark:via-white/[0.03] dark:to-white/5 dark:shadow-[0_2px_0_rgba(0,0,0,0.35),0_5px_0_rgba(0,0,0,0.3),0_26px_40px_-20px_rgba(0,0,0,0.8)] p-5 sm:my-12 sm:gap-8 sm:p-8 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)_auto] lg:items-center lg:gap-10 lg:p-10"
     >
       <hgroup>
         <h2 id="home-join-banner" className="text-xl font-bold text-brand-ink dark:text-white sm:text-3xl">
