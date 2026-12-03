@@ -40,8 +40,8 @@ describe('RoscoGame', () => {
     await user.click(screen.getByRole('button', { name: 'Pasar' }))
     expect(await screen.findByText('Empieza por D')).toBeInTheDocument()
     expect(within(letters).getByText('C: pendiente')).toBeInTheDocument()
-    expect(screen.getByText('1 aciertos')).toBeInTheDocument()
-    expect(screen.getByText('1 fallos')).toBeInTheDocument()
+    expect(screen.getByText('1 acierto')).toBeInTheDocument()
+    expect(screen.getByText('1 fallo')).toBeInTheDocument()
   })
 
   it('«Terminar la partida» vuelve a la pantalla de empezar', async () => {
@@ -96,10 +96,12 @@ describe('RoscoGame al terminar', () => {
     renderWithProviders(<RoscoGame />)
     await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
     for (let index = 0; index < 27; index++) {
-      await user.type(screen.getByRole('textbox'), 'nada{Enter}')
+      await user.type(screen.getByRole('textbox'), index === 1 ? 'bug{Enter}' : 'nada{Enter}')
       await act(() => vi.advanceTimersByTimeAsync(500))
     }
     expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
+    expect(screen.getByText('1 acierto')).toBeInTheDocument()
+    expect(screen.getByText('26 fallos')).toBeInTheDocument()
     expect(screen.getByRole('complementary')).toHaveTextContent(
       '¿Quieres saber las respuestas?Pulsa en el rosco una letra roja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
     )
