@@ -423,6 +423,16 @@ export default function RoscoGame() {
         </article>
       )}
 
+      {view === 'finished' && correct < questions.length && (
+        <aside className="grid w-full grid-cols-[auto_minmax(0,1fr)] items-start gap-3 rounded-2xl border-2 border-red-300 bg-red-50 px-5 py-4 text-red-900 dark:border-red-700 dark:bg-red-950 dark:text-red-100">
+          <Icon name="eye" className="mt-0.5 h-6 w-6 text-red-700 dark:text-red-300" />
+          <p className="leading-relaxed">
+            <strong className="block font-bold">{t('game.review.noticeTitle')}</strong>
+            {t('game.review.notice')}
+          </p>
+        </aside>
+      )}
+
       <figure
         className="m-0 grid w-full grid-cols-[minmax(0,1fr)] gap-4 sm:relative sm:block sm:aspect-square sm:w-[var(--wheel)] sm:min-w-[17.5rem]"
         style={WHEEL_SIZE}
@@ -533,11 +543,12 @@ export default function RoscoGame() {
         <section
           aria-live="polite"
           aria-label={t('game.review.title')}
-          className="grid w-full gap-2 rounded-2xl border border-slate-200 bg-surface px-5 py-4 text-center shadow-card"
+          className={cx(
+            'grid w-full gap-2 text-center',
+            revealed !== null && 'rounded-2xl border border-slate-200 bg-surface px-5 py-4 shadow-card',
+          )}
         >
-          {revealed === null ? (
-            <p className="text-ink-muted">{t('game.review.hint')}</p>
-          ) : (
+          {revealed !== null && (
             <>
               <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
                 {t(`game.hint.${questions[revealed].hint}`, { letter: questions[revealed].letter })}
