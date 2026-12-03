@@ -83,7 +83,7 @@ describe('RoscoGame', () => {
     const user = userEvent.setup()
     renderWithProviders(<RoscoGame />)
     expect(screen.getByRole('heading', { name: 'Tus insignias' })).toBeInTheDocument()
-    expect(screen.getByText('1 de 4 conseguidas')).toBeInTheDocument()
+    expect(screen.getByText('1 de 5 conseguidas')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: /Ciberseguridad/ }))
     expect(screen.queryByRole('group', { name: 'Elige el nivel' })).not.toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
@@ -91,6 +91,19 @@ describe('RoscoGame', () => {
       screen.getByText('Programa que detecta y elimina el software malicioso de tu ordenador.'),
     ).toBeInTheDocument()
     expect(countEvent).toHaveBeenCalledWith('rosco-empieza-cyber')
+  })
+
+  it('deja jugar el rosco de frontend', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<RoscoGame />)
+    await user.click(screen.getByRole('button', { name: /Frontend/ }))
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    expect(
+      screen.getByText(
+        'Que una web la pueda usar todo el mundo, también con lector de pantalla o solo con el teclado.',
+      ),
+    ).toBeInTheDocument()
+    expect(countEvent).toHaveBeenCalledWith('rosco-empieza-frontend')
   })
 
   it('con el nivel 1 superado desbloquea el nivel 2', () => {
