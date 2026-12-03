@@ -15,7 +15,7 @@ const LETTER_TONES = {
   wrong: 'border-red-600 bg-red-600 text-white',
 }
 
-const WHEEL_SIZE = { width: 'min(100%, 26rem, calc(100svh - 21.5rem))', minWidth: '17.5rem' }
+const WHEEL_SIZE = { '--wheel': 'min(100%, 26rem, calc(100svh - 21.5rem))' }
 
 function formatTime(seconds) {
   return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, '0')}`
@@ -124,6 +124,7 @@ export default function RoscoGame() {
   }, [view, current, question, hint, voice, speak])
 
   const start = (nextLevel = levelId) => {
+    speech.unlock()
     setLevelId(nextLevel)
     setStatuses(questionsFor(lang, nextLevel).map(() => 'pending'))
     setCurrent(0)
@@ -295,7 +296,7 @@ export default function RoscoGame() {
     <section
       ref={boardRef}
       aria-labelledby="rosco-board"
-      className="mx-auto mt-6 grid max-w-2xl scroll-mt-24 justify-items-center gap-4"
+      className="mx-auto mt-6 grid w-full max-w-2xl scroll-mt-24 grid-cols-[minmax(0,1fr)] justify-items-center gap-4"
     >
       {view === 'finished' && (
         <menu className="flex w-full justify-end">
@@ -413,8 +414,14 @@ export default function RoscoGame() {
         </article>
       )}
 
-      <figure className="relative m-0 aspect-square" style={WHEEL_SIZE}>
-        <ol aria-label={t('game.wheelLabel')} className="absolute inset-0">
+      <figure
+        className="m-0 grid w-full grid-cols-[minmax(0,1fr)] gap-4 sm:relative sm:block sm:aspect-square sm:w-[var(--wheel)] sm:min-w-[17.5rem]"
+        style={WHEEL_SIZE}
+      >
+        <ol
+          aria-label={t('game.wheelLabel')}
+          className="relative mx-auto aspect-square w-[min(100%,17rem)] sm:absolute sm:inset-0 sm:w-auto"
+        >
           {questions.map((item, index) => {
             const status = statuses[index] ?? 'pending'
             const active = view === 'playing' && index === current
@@ -424,7 +431,7 @@ export default function RoscoGame() {
                 key={item.letter}
                 style={letterPosition(index, questions.length, 44)}
                 className={cx(
-                  'absolute grid aspect-square w-[10%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-sm font-bold transition-all duration-300 sm:text-base',
+                  'absolute grid aspect-square w-[10%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-xs font-bold transition-all duration-300 sm:text-base',
                   active
                     ? 'z-10 scale-125 border-brand-600 bg-brand-600 text-white shadow-[0_0_0_5px_rgba(76,29,214,0.2)]'
                     : LETTER_TONES[status],
@@ -460,12 +467,12 @@ export default function RoscoGame() {
           <form
             onSubmit={handleSubmit}
             autoComplete="off"
-            className="absolute inset-[18%] grid content-center justify-items-center gap-2 text-center"
+            className="order-first flex items-center gap-2 sm:absolute sm:inset-[18%] sm:grid sm:content-center sm:justify-items-center sm:text-center"
           >
-            <span aria-hidden="true" className="text-5xl font-bold leading-none text-accent sm:text-6xl">
+            <span aria-hidden="true" className="hidden text-6xl font-bold leading-none text-accent sm:block">
               {question.letter}
             </span>
-            <span className="text-xs text-ink-muted">
+            <span className="hidden text-xs text-ink-muted sm:block">
               {t('game.progress', { done: correct + wrong, total: questions.length })}
             </span>
             <label htmlFor="rosco-answer" className="sr-only">
@@ -479,13 +486,13 @@ export default function RoscoGame() {
               placeholder={t('game.answerPlaceholder')}
               spellCheck={false}
               autoCapitalize="off"
-              className="mt-1 w-full max-w-[13rem] rounded-full border-2 border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
+              className="min-w-0 flex-1 rounded-full border-2 sm:mt-1 sm:w-full sm:max-w-[13rem] sm:flex-none border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
             />
-            <menu className="flex justify-center gap-2">
+            <menu className="flex shrink-0 justify-center gap-1.5 sm:gap-2">
               <li>
                 <button
                   type="submit"
-                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-[0_3px_0_#2e1a8a]"
+                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-brand-600 px-3 text-sm font-bold text-white shadow-[0_2px_0_#2e1a8a] sm:px-4 sm:shadow-[0_3px_0_#2e1a8a]"
                 >
                   {t('game.answer')}
                 </button>
@@ -494,7 +501,7 @@ export default function RoscoGame() {
                 <button
                   type="button"
                   onClick={handlePass}
-                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-accent-soft px-4 text-sm font-bold text-accent-strong"
+                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-accent-soft px-3 text-sm font-bold text-accent-strong sm:px-4"
                 >
                   {t('game.pass')}
                 </button>
@@ -502,7 +509,7 @@ export default function RoscoGame() {
             </menu>
           </form>
         ) : (
-          <p className="absolute inset-[30%] grid place-items-center text-center">
+          <p className="absolute inset-[30%] hidden place-items-center text-center sm:grid">
             <span>
               <span className="block text-4xl font-bold tabular-nums text-accent sm:text-5xl">
                 {correct}/{questions.length}

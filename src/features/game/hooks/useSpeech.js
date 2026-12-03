@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const VOICE_LANGUAGES = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB' }
+const UNLOCK_SOUND = '/audio/rosco/efectos/fallo.mp3'
 const NATURAL_HINTS = ['natural', 'neural', 'online', 'premium', 'enhanced', 'mejorada', 'siri', 'google']
 
 function synthesis() {
@@ -50,9 +51,29 @@ export function useSpeech(lang) {
     return () => engine.removeEventListener?.('voiceschanged', update)
   }, [])
 
+  const player = useCallback(() => {
+    if (typeof window.Audio !== 'function') return null
+    audioRef.current ??= new window.Audio()
+    return audioRef.current
+  }, [])
+
+  const unlock = useCallback(() => {
+    const audio = player()
+    if (!audio || audio.dataset.unlocked) return
+    audio.dataset.unlocked = 'true'
+    audio.muted = true
+    audio.src = UNLOCK_SOUND
+    audio
+      .play()
+      ?.then(() => audio.pause())
+      .catch(() => {})
+      .finally(() => {
+        audio.muted = false
+      })
+  }, [player])
+
   const stop = useCallback(() => {
     audioRef.current?.pause()
-    audioRef.current = null
     synthesis()?.cancel()
     setSpeaking(false)
   }, [])
@@ -79,20 +100,21 @@ export function useSpeech(lang) {
     ({ src, text }) => {
       stop()
       setSpeaking(true)
-      if (!src || typeof window.Audio !== 'function') {
+      const audio = src ? player() : null
+      if (!audio) {
         speakWithBrowser(text)
         return
       }
-      const audio = new window.Audio(src)
-      audioRef.current = audio
+      audio.muted = false
+      audio.src = src
       audio.onended = () => setSpeaking(false)
       audio.onerror = () => speakWithBrowser(text)
       audio.play()?.catch(() => setSpeaking(false))
     },
-    [stop, speakWithBrowser],
+    [stop, speakWithBrowser, player],
   )
 
   useEffect(() => stop, [stop])
 
-  return { supported, speaking, speak, stop }
+  return { supported, speaking, speak, stop, unlock }
 }
