@@ -40,6 +40,10 @@ const texts = {
       pass: 'Pasar',
       endGame: 'Terminar la partida',
       endGameShort: 'Salir',
+      share: {
+        invite: '¿Cuántas letras aciertas? Juega a El rosco del commit y repasa términos de programación.',
+        score: 'He acertado {correct} de {total} en El rosco del commit. ¿Te atreves?',
+      },
       progress: '{done} de {total}',
       correctLabel: 'aciertos',
       correctCount: '{count} aciertos',
@@ -112,6 +116,10 @@ const texts = {
       pass: 'Passa',
       endGame: 'Acaba la partida',
       endGameShort: 'Surt',
+      share: {
+        invite: 'Quantes lletres encertes? Juga a El rosco del commit i repassa termes de programació.',
+        score: 'He encertat {correct} de {total} a El rosco del commit. T’hi atreveixes?',
+      },
       progress: '{done} de {total}',
       correctLabel: 'encerts',
       correctCount: '{count} encerts',
@@ -183,6 +191,10 @@ const texts = {
       pass: 'Skip',
       endGame: 'End the game',
       endGameShort: 'Quit',
+      share: {
+        invite: 'How many letters can you get right? Play The Commit Wheel and review coding terms.',
+        score: 'I got {correct} out of {total} on The Commit Wheel. Can you beat it?',
+      },
       progress: '{done} of {total}',
       correctLabel: 'correct',
       correctCount: '{count} correct',
