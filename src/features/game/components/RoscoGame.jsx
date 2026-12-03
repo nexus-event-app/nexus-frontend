@@ -199,8 +199,6 @@ export default function RoscoGame() {
                   <button
                     type="button"
                     aria-pressed={selected}
-                    aria-label={t(`game.levels.${id}`)}
-                    aria-describedby={`rosco-level-${id}`}
                     disabled={!unlocked}
                     onClick={() => setLevelId(id)}
                     className={cx(
@@ -219,11 +217,11 @@ export default function RoscoGame() {
                     >
                       {status === 'locked' ? <Icon name="lock" className="h-4 w-4" /> : index + 1}
                     </span>
-                    <span aria-hidden="true" className="font-bold text-ink">
+                    <span className="font-bold text-ink">
+                      <span className="sr-only">{t('game.levelNumber', { number: index + 1 })} · </span>
                       {t(`game.levelNames.${id}`)}
                     </span>
                     <span
-                      id={`rosco-level-${id}`}
                       className={cx(
                         'inline-flex items-center gap-1 text-xs font-semibold',
                         status === 'done' ? 'text-emerald-700 dark:text-emerald-300' : 'text-ink-muted',
@@ -317,16 +315,11 @@ export default function RoscoGame() {
           <button
             type="button"
             onClick={endGame}
-            aria-label={t('game.endGame')}
             className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border-2 border-slate-200 bg-surface px-3 text-sm font-bold text-ink transition-colors hover:border-red-300 hover:text-red-700 dark:border-slate-600 dark:hover:border-red-400 dark:hover:text-red-300"
           >
             <Icon name="close" className="h-4 w-4" />
-            <span aria-hidden="true" className="sm:hidden">
-              {t('game.endGameShort')}
-            </span>
-            <span aria-hidden="true" className="hidden sm:inline">
-              {t('game.endGame')}
-            </span>
+            <span className="sm:hidden">{t('game.endGameShort')}</span>
+            <span className="hidden sm:inline">{t('game.endGame')}</span>
           </button>
         )}
       </header>

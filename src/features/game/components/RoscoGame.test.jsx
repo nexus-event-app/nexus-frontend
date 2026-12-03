@@ -15,9 +15,9 @@ describe('RoscoGame', () => {
 
   it('empieza en el nivel 1 con los niveles siguientes bloqueados', () => {
     renderWithProviders(<RoscoGame />)
-    expect(screen.getByRole('button', { name: 'Nivel 1 · Primeros pasos' })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: 'Nivel 2 · Junior' })).toBeDisabled()
-    expect(screen.getByRole('button', { name: 'Nivel 3 · Pro' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Nivel 1 · Primeros pasos/ })).toHaveAttribute('aria-pressed', 'true')
+    expect(screen.getByRole('button', { name: /Nivel 2 · Junior/ })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Nivel 3 · Pro/ })).toBeDisabled()
     expect(screen.getByText('Acierta 25 de 27 para desbloquear el siguiente nivel.')).toBeInTheDocument()
   })
 
@@ -46,7 +46,7 @@ describe('RoscoGame', () => {
     const user = userEvent.setup()
     renderWithProviders(<RoscoGame />)
     await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
-    await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+    await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
     expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
@@ -62,7 +62,7 @@ describe('RoscoGame', () => {
     await user.type(await screen.findByLabelText('Tu respuesta para la letra B'), 'nada{Enter}')
     expect(playWrongSound).toHaveBeenCalledTimes(1)
 
-    await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+    await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
     await user.click(screen.getByRole('switch', { name: 'Sonidos de acierto y fallo' }))
     await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
     await user.type(screen.getByRole('textbox'), 'api{Enter}')
@@ -72,8 +72,8 @@ describe('RoscoGame', () => {
   it('con el nivel 1 superado desbloquea el nivel 2', () => {
     window.localStorage.setItem('primercommit.rosco', JSON.stringify(['basics']))
     renderWithProviders(<RoscoGame />)
-    expect(screen.getByRole('button', { name: 'Nivel 2 · Junior' })).toBeEnabled()
-    expect(screen.getByRole('button', { name: 'Nivel 3 · Pro' })).toBeDisabled()
+    expect(screen.getByRole('button', { name: /Nivel 2 · Junior/ })).toBeEnabled()
+    expect(screen.getByRole('button', { name: /Nivel 3 · Pro/ })).toBeDisabled()
   })
 })
 
