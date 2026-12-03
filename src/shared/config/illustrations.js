@@ -10,6 +10,7 @@ export const illustrations = {
   about: { src: '/images/sobre-comunidad.webp', width: 800, height: 538 },
   learningRoad: { src: '/images/rutas-camino.webp', width: 1600, height: 318 },
   learningRoadGirl: { src: '/images/rutas-camino-chica.webp', width: 1400, height: 278 },
+  rosco: { src: '/images/rosco-ilustracion.webp', width: 800, height: 459 },
   notifications: { src: '/images/notificaciones-ilustracion.webp', width: 600, height: 550, animation: 'nudge' },
   testimonials: { src: '/images/testimonios-ilustracion.webp', width: 800, height: 610 },
   guides: {

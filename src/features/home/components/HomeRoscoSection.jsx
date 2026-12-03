@@ -2,6 +2,8 @@ import { LEVEL_IDS } from '@/features/game/data/levels'
 import { letterPosition } from '@/features/game/utils/rosco'
 import Eyebrow from '@/shared/components/Eyebrow'
 import Icon from '@/shared/components/Icon'
+import Illustration from '@/shared/components/Illustration'
+import { illustrations } from '@/shared/config/illustrations'
 import { paths } from '@/shared/config/paths'
 import { Link } from '@/shared/i18n/router'
 import { useI18n } from '@/shared/i18n/useI18n'
@@ -51,7 +53,7 @@ export default function HomeRoscoSection() {
 
   return (
     <section aria-labelledby="home-rosco" className="page-container py-12 sm:py-16">
-      <header className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <header className="mb-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-end">
         <hgroup>
           <Eyebrow>{t('home.rosco.eyebrow')}</Eyebrow>
           <h2 id="home-rosco" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -59,6 +61,7 @@ export default function HomeRoscoSection() {
           </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ink-muted">{t('home.rosco.description')}</p>
         </hgroup>
+        <Illustration {...illustrations.rosco} className="-mb-6 hidden xl:block" />
       </header>
 
       <article className="grid items-center gap-6 rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:gap-8 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)]">
@@ -70,7 +73,7 @@ export default function HomeRoscoSection() {
           <ol className="flex flex-wrap gap-2 sm:grid sm:grid-cols-3">
             {LEVEL_IDS.map((id, index) => (
               <li key={id} className="rounded-full border border-slate-200 px-3 py-1.5 sm:rounded-2xl sm:p-3">
-                <p className="flex items-center gap-2 font-bold text-ink">
+                <p className="flex items-center gap-2 whitespace-nowrap font-bold text-ink">
                   <span
                     aria-hidden="true"
                     className="grid h-6 w-6 place-items-center rounded-full bg-accent-soft text-xs text-accent-strong"
