@@ -12,9 +12,9 @@ import { cx } from '@/shared/utils/classNames'
 const PREVIEW_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
 const PREVIEW_TONES = { 0: 'correct', 1: 'correct', 2: 'wrong', 3: 'correct', 4: 'correct', 5: 'current' }
 const TONES = {
-  correct: 'border-emerald-600 bg-emerald-600 text-white',
-  wrong: 'border-red-600 bg-red-600 text-white',
-  current: 'z-10 scale-125 border-brand-600 bg-brand-600 text-white shadow-[0_0_0_4px_rgba(76,29,214,0.2)]',
+  correct: 'border-emerald-700 bg-emerald-700 text-white',
+  wrong: 'border-orange-700 bg-orange-700 text-white',
+  current: 'z-10 mt-[2px] border-brand-800 bg-brand-600 text-white ring-4 ring-brand-600/25',
   pending: 'border-accent-line bg-surface text-accent',
 }
 const FEATURES = [

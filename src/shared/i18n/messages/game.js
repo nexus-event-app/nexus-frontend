@@ -58,7 +58,7 @@ const texts = {
       },
       board: 'La C · {level}',
       hint: { starts: 'Con la {letter}', contains: 'Lleva la {letter}' },
-      feedback: { correct: '¡Correcto!', wrong: 'Incorrecto', passed: 'Pasas a la siguiente letra' },
+      feedback: { correct: '¡Correcto!', wrong: 'Incorrecto', passed: 'Saltas a la siguiente letra' },
       listen: 'Escuchar la pregunta',
       stopListening: 'Parar',
       wheelLabel: 'Letras de la C',
@@ -66,7 +66,7 @@ const texts = {
       answerLabel: 'Tu respuesta para la letra {letter}',
       answerPlaceholder: 'Tu respuesta',
       answer: 'Responder',
-      pass: 'Pasar',
+      pass: 'Saltar',
       endGame: 'Terminar la partida',
       endGameShort: 'Salir',
       share: {
@@ -95,7 +95,8 @@ const texts = {
       review: {
         title: 'Repasa tus fallos',
         noticeTitle: '¿Quieres saber las respuestas?',
-        notice: 'Pulsa en la C una letra roja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
+        notice:
+          'Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
         letter: 'Ver la respuesta de la letra {letter}',
         answer: 'Respuesta correcta:',
       },
@@ -167,7 +168,7 @@ const texts = {
       },
       board: 'La C · {level}',
       hint: { starts: 'Amb la {letter}', contains: 'Porta la {letter}' },
-      feedback: { correct: 'Correcte!', wrong: 'Incorrecte', passed: 'Passes a la lletra següent' },
+      feedback: { correct: 'Correcte!', wrong: 'Incorrecte', passed: 'Saltes a la lletra següent' },
       listen: 'Escolta la pregunta',
       stopListening: 'Atura',
       wheelLabel: 'Lletres de la C',
@@ -175,7 +176,7 @@ const texts = {
       answerLabel: 'La teva resposta per a la lletra {letter}',
       answerPlaceholder: 'La teva resposta',
       answer: 'Respon',
-      pass: 'Passa',
+      pass: 'Salta',
       endGame: 'Acaba la partida',
       endGameShort: 'Surt',
       share: {
@@ -205,7 +206,7 @@ const texts = {
         title: 'Repassa els errors',
         noticeTitle: 'Vols saber les respostes?',
         notice:
-          'Prem a la C una lletra vermella (fallada) o blanca (sense contestar) i a sota veuràs la resposta correcta.',
+          'Prem a la C una lletra taronja (fallada) o blanca (sense contestar) i a sota veuràs la resposta correcta.',
         letter: 'Mostra la resposta de la lletra {letter}',
         answer: 'Resposta correcta:',
       },
@@ -314,7 +315,7 @@ const texts = {
         title: 'Review your mistakes',
         noticeTitle: 'Want to see the answers?',
         notice:
-          'Tap a red letter (wrong) or a white one (unanswered) on the C and the correct answer will appear below.',
+          'Tap an orange letter (wrong) or a white one (unanswered) on the C and the correct answer will appear below.',
         letter: 'Show the answer for the letter {letter}',
         answer: 'Correct answer:',
       },

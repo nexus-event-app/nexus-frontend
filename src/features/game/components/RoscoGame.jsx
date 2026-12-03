@@ -12,8 +12,8 @@ import { playCorrectSound, playWrongSound } from '../utils/sounds'
 
 const LETTER_TONES = {
   pending: 'border-accent-line bg-surface text-accent',
-  correct: 'border-emerald-600 bg-emerald-600 text-white',
-  wrong: 'border-red-600 bg-red-600 text-white',
+  correct: 'border-emerald-700 bg-emerald-700 text-white',
+  wrong: 'border-orange-700 bg-orange-700 text-white',
 }
 
 const WHEEL_SIZE = { '--wheel': 'min(100%, 26rem, calc(100svh - 21.5rem))' }
@@ -234,6 +234,14 @@ export default function RoscoGame() {
     advance(statuses)
   }
 
+  const finishGame = () => {
+    stop()
+    setAnswer('')
+    setLocked(false)
+    setRevealed(null)
+    setPhase('finished')
+  }
+
   const endGame = () => {
     stop()
     setAnswer('')
@@ -430,8 +438,8 @@ export default function RoscoGame() {
             <span className="sr-only">{t(`game.levels.${levelId}`)}</span>
             <span aria-hidden="true">{t(`game.levelNames.${levelId}`)}</span>
           </span>
-          <Counter tone="bg-emerald-600">{t('game.correctCount', { count: correct })}</Counter>
-          <Counter tone="bg-red-600">{t('game.wrongCount', { count: wrong })}</Counter>
+          <Counter tone="bg-emerald-700">{t('game.correctCount', { count: correct })}</Counter>
+          <Counter tone="bg-orange-700">{t('game.wrongCount', { count: wrong })}</Counter>
           {timed && (
             <span className="inline-flex min-h-[2.25rem] items-center gap-1.5 rounded-full bg-canvas px-2.5 tabular-nums">
               <Icon name="clock" className="h-4 w-4 text-accent" />
@@ -445,7 +453,7 @@ export default function RoscoGame() {
         {view === 'playing' && (
           <button
             type="button"
-            onClick={endGame}
+            onClick={finishGame}
             className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border-2 border-slate-200 bg-surface px-3 text-sm font-bold text-ink transition-colors hover:border-red-300 hover:text-red-700 dark:border-slate-600 dark:hover:border-red-400 dark:hover:text-red-300"
           >
             <Icon name="close" className="h-4 w-4" />
@@ -559,7 +567,7 @@ export default function RoscoGame() {
                 className={cx(
                   'absolute grid aspect-square w-[8%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-lg border-2 text-xs font-bold shadow-[0_2px_0_rgba(15,23,42,0.18)] transition-all duration-300 sm:rounded-xl sm:text-base',
                   active
-                    ? 'z-10 scale-125 border-brand-600 bg-brand-600 text-white shadow-[0_0_0_5px_rgba(76,29,214,0.2)]'
+                    ? 'z-10 mt-[3px] border-brand-800 bg-brand-600 text-white !shadow-none ring-4 ring-brand-600/25'
                     : LETTER_TONES[status],
                 )}
               >
@@ -583,6 +591,17 @@ export default function RoscoGame() {
                       {item.letter}: {t(`game.status.${status}`)}
                     </span>
                   </>
+                )}
+                {(status === 'correct' || status === 'wrong') && !active && (
+                  <span
+                    aria-hidden="true"
+                    className={cx(
+                      'pointer-events-none absolute -right-2 -top-2 grid h-[60%] w-[60%] place-items-center rounded-full bg-white shadow-sm ring-1 ring-slate-300',
+                      status === 'correct' ? 'text-emerald-700' : 'text-orange-700',
+                    )}
+                  >
+                    <Icon name={status === 'correct' ? 'check' : 'close'} className="h-[70%] w-[70%] stroke-[3]" />
+                  </span>
                 )}
               </li>
             )

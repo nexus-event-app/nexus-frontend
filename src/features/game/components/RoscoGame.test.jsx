@@ -37,18 +37,22 @@ describe('RoscoGame', () => {
     expect(within(letters).getByText('B: fallada')).toBeInTheDocument()
 
     await screen.findByLabelText('Tu respuesta para la letra C')
-    await user.click(screen.getByRole('button', { name: 'Pasar' }))
+    await user.click(screen.getByRole('button', { name: 'Saltar' }))
     expect(await screen.findByText('Con la D')).toBeInTheDocument()
     expect(within(letters).getByText('C: pendiente')).toBeInTheDocument()
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('1 fallo')).toBeInTheDocument()
   })
 
-  it('«Terminar la partida» vuelve a la pantalla de empezar', async () => {
+  it('«Terminar la partida» enseña el resultado y deja ver las respuestas sin contestar', async () => {
     const user = userEvent.setup()
     renderWithProviders(<RoscoGame />)
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
     await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
+    expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra A' }))
+    expect(screen.getByText('Respuesta correcta:')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Cambiar de nivel' }))
     expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
   })
@@ -65,6 +69,7 @@ describe('RoscoGame', () => {
     expect(playWrongSound).toHaveBeenCalledTimes(1)
 
     await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
+    await user.click(screen.getByRole('button', { name: 'Cambiar de nivel' }))
     await user.click(screen.getByRole('switch', { name: 'Sonidos de acierto y fallo' }))
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
     await user.type(screen.getByRole('textbox'), 'api{Enter}')
@@ -142,7 +147,7 @@ describe('RoscoGame al terminar', () => {
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('26 fallos')).toBeInTheDocument()
     expect(screen.getByRole('complementary')).toHaveTextContent(
-      '¿Quieres saber las respuestas?Pulsa en la C una letra roja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
+      '¿Quieres saber las respuestas?Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
     )
     await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra Ñ' }))
     expect(screen.getByText('Clave secreta que protege una cuenta.')).toBeInTheDocument()
