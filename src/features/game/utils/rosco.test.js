@@ -1,6 +1,6 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { LEVEL_IDS, questionsFor } from '../data/levels'
+import { ALL_LEVEL_IDS, questionsFor } from '../data/levels'
 import { isCorrect, nextPending, neededToPass, normalizeAnswer } from './rosco'
 
 describe('rosco', () => {
@@ -24,7 +24,7 @@ describe('rosco', () => {
   })
 
   it.each(['es', 'ca', 'en'])('en %s, cada respuesta empieza por su letra o la contiene', (lang) => {
-    for (const levelId of LEVEL_IDS) {
+    for (const levelId of ALL_LEVEL_IDS) {
       const questions = questionsFor(lang, levelId)
       expect(questions).toHaveLength(lang === 'es' ? 27 : 26)
       for (const question of questions) {
@@ -39,7 +39,7 @@ describe('rosco', () => {
   })
 
   it.each(['es', 'ca', 'en'])('en %s, cada pregunta tiene su audio grabado', (lang) => {
-    for (const levelId of LEVEL_IDS) {
+    for (const levelId of ALL_LEVEL_IDS) {
       for (const question of questionsFor(lang, levelId)) {
         expect(existsSync(`public${question.audio}`), question.audio).toBe(true)
       }

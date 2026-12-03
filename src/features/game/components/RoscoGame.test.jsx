@@ -78,6 +78,21 @@ describe('RoscoGame', () => {
     expect(countEvent).toHaveBeenCalledWith('rosco-empieza-basics')
   })
 
+  it('deja elegir el rosco de ciberseguridad y enseña las insignias', async () => {
+    window.localStorage.setItem('primercommit.rosco', JSON.stringify(['basics']))
+    const user = userEvent.setup()
+    renderWithProviders(<RoscoGame />)
+    expect(screen.getByRole('heading', { name: 'Tus insignias' })).toBeInTheDocument()
+    expect(screen.getByText('1 de 4 conseguidas')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: /Ciberseguridad/ }))
+    expect(screen.queryByRole('group', { name: 'Elige el nivel' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    expect(
+      screen.getByText('Programa que detecta y elimina el software malicioso de tu ordenador.'),
+    ).toBeInTheDocument()
+    expect(countEvent).toHaveBeenCalledWith('rosco-empieza-cyber')
+  })
+
   it('con el nivel 1 superado desbloquea el nivel 2', () => {
     window.localStorage.setItem('primercommit.rosco', JSON.stringify(['basics']))
     renderWithProviders(<RoscoGame />)

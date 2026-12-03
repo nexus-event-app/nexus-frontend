@@ -4,7 +4,7 @@ import ShareButton from '@/shared/components/ShareButton'
 import { countEvent } from '@/shared/analytics/pageViews'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
-import { LEVEL_IDS, questionsFor } from '../data/levels'
+import { ALL_LEVEL_IDS, LEVEL_IDS, THEMES, questionsFor, themeOf } from '../data/levels'
 import { useRoscoProgress } from '../hooks/useRoscoProgress'
 import { useSpeech } from '../hooks/useSpeech'
 import { TIME_LIMIT_SECONDS, countOf, isCorrect, letterPosition, neededToPass, nextPending } from '../utils/rosco'
@@ -58,6 +58,66 @@ function Switch({ id, label, help, checked, onChange }) {
         />
       </button>
     </li>
+  )
+}
+
+function Achievements({ passed }) {
+  const { t } = useI18n()
+  const done = ALL_LEVEL_IDS.filter((id) => passed.includes(id)).length
+  return (
+    <section aria-labelledby="rosco-achievements" className="mx-auto mt-8 grid max-w-xl gap-4">
+      <header className="flex flex-wrap items-end justify-between gap-2">
+        <h2 id="rosco-achievements" className="text-xl font-bold text-ink">
+          {t('game.achievements.title')}
+        </h2>
+        <p className="text-sm font-semibold text-ink-muted">
+          {t('game.achievements.count', { done, total: ALL_LEVEL_IDS.length })}
+        </p>
+      </header>
+      <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+        {ALL_LEVEL_IDS.map((id) => {
+          const achieved = passed.includes(id)
+          const theme = themeOf(id)
+          return (
+            <li
+              key={id}
+              className={cx(
+                'grid justify-items-center gap-2 rounded-2xl border-2 p-3 text-center',
+                achieved
+                  ? 'border-amber-300 bg-amber-50 dark:border-amber-500/50 dark:bg-amber-950/40'
+                  : 'border-dashed border-slate-300 dark:border-slate-600',
+              )}
+            >
+              <span
+                aria-hidden="true"
+                className={cx(
+                  'grid h-12 w-12 place-items-center rounded-full',
+                  achieved
+                    ? 'bg-gradient-to-br from-amber-300 to-amber-500 text-white shadow-[0_3px_0_#b45309]'
+                    : 'bg-canvas text-ink-muted',
+                )}
+              >
+                <Icon name={achieved ? 'star' : 'lock'} className="h-6 w-6" filled={achieved} />
+              </span>
+              <span className="text-sm font-bold leading-snug text-ink">
+                {theme.levels.length > 1
+                  ? `${t(`game.themes.${theme.id}.name`)} · ${t(`game.levelNames.${id}`)}`
+                  : t(`game.themes.${theme.id}.name`)}
+              </span>
+              <span
+                className={cx(
+                  'text-xs font-semibold',
+                  achieved ? 'text-amber-800 dark:text-amber-200' : 'text-ink-muted',
+                )}
+              >
+                {achieved ? t('game.achievements.done') : t('game.achievements.pending')}
+              </span>
+            </li>
+          )
+        })}
+      </ul>
+      <p className="text-sm text-ink-muted">{t('game.achievements.hint')}</p>
+    </section>
   )
 }
 
@@ -182,8 +242,9 @@ export default function RoscoGame() {
     setPhase('setup')
   }
 
+  const theme = themeOf(levelId)
   const levelIndex = LEVEL_IDS.indexOf(levelId)
-  const nextLevel = LEVEL_IDS[levelIndex + 1]
+  const nextLevel = levelIndex === -1 ? undefined : LEVEL_IDS[levelIndex + 1]
   const passedLevel = view === 'finished' && correct >= needed
 
   if (view === 'setup') {
@@ -204,48 +265,34 @@ export default function RoscoGame() {
 
           <fieldset>
             <legend className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
-              {t('game.setup.level')}
+              {t('game.setup.theme')}
             </legend>
-            <ul className="grid gap-2 sm:grid-cols-3">
-              {LEVEL_IDS.map((id, index) => {
-                const unlocked = isUnlocked(id)
-                const selected = levelId === id
-                const status = passed.includes(id) ? 'done' : unlocked ? 'available' : 'locked'
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {THEMES.map((item) => {
+                const selected = theme.id === item.id
                 return (
-                  <li key={id}>
+                  <li key={item.id}>
                     <button
                       type="button"
                       aria-pressed={selected}
-                      disabled={!unlocked}
-                      onClick={() => setLevelId(id)}
+                      onClick={() => setLevelId(item.levels[0])}
                       className={cx(
-                        'grid h-full w-full gap-1 rounded-2xl border-2 p-3 text-left transition-colors disabled:cursor-not-allowed',
-                        selected
-                          ? 'border-brand-600 bg-accent-soft'
-                          : 'border-slate-200 hover:border-accent-line disabled:hover:border-slate-200',
+                        'flex h-full w-full items-center gap-3 rounded-2xl border-2 p-3 text-left transition-colors',
+                        selected ? 'border-brand-600 bg-accent-soft' : 'border-slate-200 hover:border-accent-line',
                       )}
                     >
                       <span
                         aria-hidden="true"
                         className={cx(
-                          'grid h-8 w-8 place-items-center rounded-full text-sm font-bold',
-                          selected ? 'bg-brand-600 text-white' : 'bg-canvas text-ink-soft',
+                          'grid h-10 w-10 shrink-0 place-items-center rounded-full',
+                          selected ? 'bg-brand-600 text-white' : 'bg-canvas text-accent',
                         )}
                       >
-                        {status === 'locked' ? <Icon name="lock" className="h-4 w-4" /> : index + 1}
+                        <Icon name={item.icon} className="h-5 w-5" />
                       </span>
-                      <span className="font-bold text-ink">
-                        <span className="sr-only">{t('game.levelNumber', { number: index + 1 })} · </span>
-                        {t(`game.levelNames.${id}`)}
-                      </span>
-                      <span
-                        className={cx(
-                          'inline-flex items-center gap-1 text-xs font-semibold',
-                          status === 'done' ? 'text-emerald-700 dark:text-emerald-300' : 'text-ink-muted',
-                        )}
-                      >
-                        {status === 'done' && <Icon name="check" className="h-3.5 w-3.5" />}
-                        {status === 'locked' ? t(`game.levelLock.${id}`) : t(`game.levelStatus.${status}`)}
+                      <span>
+                        <span className="block font-bold text-ink">{t(`game.themes.${item.id}.name`)}</span>
+                        <span className="block text-xs text-ink-muted">{t(`game.themes.${item.id}.text`)}</span>
                       </span>
                     </button>
                   </li>
@@ -253,6 +300,60 @@ export default function RoscoGame() {
               })}
             </ul>
           </fieldset>
+
+          {theme.levels.length > 1 && (
+            <fieldset>
+              <legend className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
+                {t('game.setup.level')}
+              </legend>
+              <ul className="grid gap-2 sm:grid-cols-3">
+                {theme.levels.map((id, index) => {
+                  const unlocked = isUnlocked(id)
+                  const selected = levelId === id
+                  const status = passed.includes(id) ? 'done' : unlocked ? 'available' : 'locked'
+                  return (
+                    <li key={id}>
+                      <button
+                        type="button"
+                        aria-pressed={selected}
+                        disabled={!unlocked}
+                        onClick={() => setLevelId(id)}
+                        className={cx(
+                          'grid h-full w-full gap-1 rounded-2xl border-2 p-3 text-left transition-colors disabled:cursor-not-allowed',
+                          selected
+                            ? 'border-brand-600 bg-accent-soft'
+                            : 'border-slate-200 hover:border-accent-line disabled:hover:border-slate-200',
+                        )}
+                      >
+                        <span
+                          aria-hidden="true"
+                          className={cx(
+                            'grid h-8 w-8 place-items-center rounded-full text-sm font-bold',
+                            selected ? 'bg-brand-600 text-white' : 'bg-canvas text-ink-soft',
+                          )}
+                        >
+                          {status === 'locked' ? <Icon name="lock" className="h-4 w-4" /> : index + 1}
+                        </span>
+                        <span className="font-bold text-ink">
+                          <span className="sr-only">{t('game.levelNumber', { number: index + 1 })} · </span>
+                          {t(`game.levelNames.${id}`)}
+                        </span>
+                        <span
+                          className={cx(
+                            'inline-flex items-center gap-1 text-xs font-semibold',
+                            status === 'done' ? 'text-emerald-700 dark:text-emerald-300' : 'text-ink-muted',
+                          )}
+                        >
+                          {status === 'done' && <Icon name="check" className="h-3.5 w-3.5" />}
+                          {status === 'locked' ? t(`game.levelLock.${id}`) : t(`game.levelStatus.${status}`)}
+                        </span>
+                      </button>
+                    </li>
+                  )
+                })}
+              </ul>
+            </fieldset>
+          )}
 
           <fieldset>
             <legend className="mb-3 text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
@@ -294,9 +395,13 @@ export default function RoscoGame() {
             {t('game.setup.start')}
           </button>
           <p className="-mt-2 text-center text-sm text-ink-muted">
-            {t('game.setup.rule', { needed, total: questions.length })}
+            {t(theme.levels.length > 1 ? 'game.setup.rule' : 'game.setup.ruleBadge', {
+              needed,
+              total: questions.length,
+            })}
           </p>
         </section>
+        <Achievements passed={passed} />
       </>
     )
   }
@@ -381,7 +486,9 @@ export default function RoscoGame() {
             {passedLevel
               ? nextLevel
                 ? t('game.result.unlocked', { level: t(`game.levels.${nextLevel}`) })
-                : t('game.result.allDone')
+                : theme.levels.length > 1
+                  ? t('game.result.allDone')
+                  : t('game.result.badge', { name: t(`game.themes.${theme.id}.name`) })
               : t('game.result.needed', { needed })}
           </p>
           <menu className="mt-2 flex flex-wrap justify-center gap-2">

@@ -1,12 +1,12 @@
 import { useCallback, useState } from 'react'
-import { LEVEL_IDS } from '../data/levels'
+import { ALL_LEVEL_IDS, LEVEL_IDS } from '../data/levels'
 
 export const ROSCO_STORAGE_KEY = 'primercommit.rosco'
 
 function readPassed() {
   try {
     const value = JSON.parse(window.localStorage.getItem(ROSCO_STORAGE_KEY) ?? '[]')
-    return Array.isArray(value) ? value.filter((id) => LEVEL_IDS.includes(id)) : []
+    return Array.isArray(value) ? value.filter((id) => ALL_LEVEL_IDS.includes(id)) : []
   } catch {
     return []
   }
@@ -29,7 +29,7 @@ export function useRoscoProgress() {
   const isUnlocked = useCallback(
     (levelId) => {
       const index = LEVEL_IDS.indexOf(levelId)
-      return index === 0 || passed.includes(LEVEL_IDS[index - 1])
+      return index <= 0 || passed.includes(LEVEL_IDS[index - 1])
     },
     [passed],
   )

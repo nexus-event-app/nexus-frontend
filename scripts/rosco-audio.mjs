@@ -23,7 +23,7 @@ async function load(entry) {
   return import(pathToFileURL(outfile).href)
 }
 
-const { LEVEL_IDS, questionsFor, audioPath } = await load('src/features/game/data/levels.js')
+const { ALL_LEVEL_IDS, questionsFor, audioPath } = await load('src/features/game/data/levels.js')
 
 function spokenText(lang, question) {
   const text = question.text.replace(/_{2,}/g, '…')
@@ -45,7 +45,7 @@ async function synthesize(lang, text) {
 
 let created = 0
 for (const lang of Object.keys(VOICES)) {
-  for (const levelId of LEVEL_IDS) {
+  for (const levelId of ALL_LEVEL_IDS) {
     for (const question of questionsFor(lang, levelId)) {
       const file = join('public', audioPath(lang, levelId, question.letter))
       if (!overwrite && existsSync(file)) continue

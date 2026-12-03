@@ -1,5 +1,16 @@
 export const LEVEL_IDS = ['basics', 'junior', 'pro']
 
+export const THEMES = [
+  { id: 'general', icon: 'sparkles', levels: LEVEL_IDS },
+  { id: 'cyber', icon: 'shield', levels: ['cyber'] },
+]
+
+export const ALL_LEVEL_IDS = THEMES.flatMap((theme) => theme.levels)
+
+export function themeOf(levelId) {
+  return THEMES.find((theme) => theme.levels.includes(levelId)) ?? THEMES[0]
+}
+
 const es = {
   basics: [
     ['A', 'starts', 'Conjunto de reglas que permite que dos programas se comuniquen entre sí.', ['api']],
@@ -168,6 +179,65 @@ const es = {
       ['memoizacion', 'memoization'],
     ],
   ],
+  cyber: [
+    ['A', 'starts', 'Programa que detecta y elimina el software malicioso de tu ordenador.', ['antivirus']],
+    ['B', 'starts', 'Copia de seguridad de tus archivos para recuperarlos si algo falla (en inglés).', ['backup']],
+    [
+      'C',
+      'starts',
+      'Proceso que convierte la información en un código ilegible para quien no tiene la clave.',
+      ['cifrado'],
+    ],
+    ['D', 'starts', 'Siglas del ataque que satura un servidor con muchísimas peticiones a la vez.', ['ddos']],
+    ['E', 'starts', 'Código que aprovecha una vulnerabilidad para atacar un sistema (en inglés).', ['exploit']],
+    [
+      'F',
+      'starts',
+      'Sistema que filtra el tráfico de red y bloquea las conexiones no permitidas (en inglés).',
+      ['firewall'],
+    ],
+    ['G', 'starts', 'Malware que se copia solo de un ordenador a otro a través de la red.', ['gusano']],
+    ['H', 'starts', 'Persona experta en encontrar fallos de seguridad; si es ética, ayuda a corregirlos.', ['hacker']],
+    ['I', 'starts', 'Siglas del sistema que vigila una red y avisa cuando detecta una intrusión.', ['ids']],
+    [
+      'J',
+      'starts',
+      'Saltarse las restricciones de un móvil para instalar apps no oficiales (en inglés).',
+      ['jailbreak'],
+    ],
+    ['K', 'starts', 'Programa espía que registra todo lo que escribes con el teclado.', ['keylogger']],
+    [
+      'L',
+      'starts',
+      'Registro de lo que pasa en un sistema, muy útil para investigar un ataque (en inglés).',
+      ['log', 'logs'],
+    ],
+    ['M', 'starts', 'Nombre general de cualquier software malicioso.', ['malware']],
+    ['N', 'starts', 'Herramienta clásica de código abierto para escanear los puertos de una red.', ['nmap']],
+    ['Ñ', 'contains', 'Debería ser larga, única para cada cuenta y guardada en un gestor.', ['contrasena']],
+    [
+      'O',
+      'starts',
+      'Siglas de la fundación que publica la lista de los diez riesgos más importantes de las aplicaciones web.',
+      ['owasp'],
+    ],
+    ['P', 'starts', 'Engaño por email o mensaje que se hace pasar por una empresa para robarte datos.', ['phishing']],
+    ['Q', 'starts', 'Phishing que usa códigos QR para llevarte a una web falsa.', ['quishing']],
+    ['R', 'starts', 'Malware que cifra tus archivos y te pide un rescate para recuperarlos.', ['ransomware']],
+    ['S', 'starts', 'Correo basura que llega sin que lo pidas.', ['spam']],
+    ['T', 'starts', 'Malware que se hace pasar por un programa legítimo para colarse en tu ordenador.', ['troyano']],
+    ['U', 'starts', 'Siglas del dispositivo que nunca deberías conectar si te lo encuentras por la calle.', ['usb']],
+    ['V', 'starts', 'Siglas de la red privada virtual que cifra tu conexión a internet.', ['vpn']],
+    ['W', 'starts', 'Red inalámbrica pública en la que es mejor no hacer operaciones bancarias.', ['wifi']],
+    ['X', 'starts', 'Siglas del ataque que inyecta scripts maliciosos en una web.', ['xss']],
+    ['Y', 'contains', 'Software espía que recoge tus datos sin permiso (en inglés).', ['spyware']],
+    [
+      'Z',
+      'starts',
+      'Vulnerabilidad que se explota antes de que exista un parche, de «día cero» (en inglés).',
+      ['zeroday'],
+    ],
+  ],
 }
 
 const ca = {
@@ -330,6 +400,74 @@ const ca = {
       ['memoitzacio', 'memoization'],
     ],
   ],
+  cyber: [
+    ['A', 'starts', 'Programa que detecta i elimina el programari maliciós de l’ordinador.', ['antivirus']],
+    [
+      'B',
+      'starts',
+      'Còpia de seguretat dels teus fitxers per recuperar-los si alguna cosa falla (en anglès).',
+      ['backup'],
+    ],
+    [
+      'C',
+      'starts',
+      'Ciència que estudia com protegir la informació convertint-la en un codi secret.',
+      ['criptografia'],
+    ],
+    ['D', 'starts', 'Sigles de l’atac que satura un servidor amb moltíssimes peticions alhora.', ['ddos']],
+    ['E', 'starts', 'Codi que aprofita una vulnerabilitat per atacar un sistema (en anglès).', ['exploit']],
+    [
+      'F',
+      'starts',
+      'Sistema que filtra el trànsit de xarxa i bloqueja les connexions no permeses (en anglès).',
+      ['firewall'],
+    ],
+    ['G', 'starts', 'Sigles en anglès del reglament europeu de protecció de dades.', ['gdpr']],
+    ['H', 'starts', 'Persona experta a trobar errors de seguretat; si és ètica, ajuda a corregir-los.', ['hacker']],
+    ['I', 'starts', 'Sigles del sistema que vigila una xarxa i avisa quan detecta una intrusió.', ['ids']],
+    [
+      'J',
+      'starts',
+      'Saltar-se les restriccions d’un mòbil per instal·lar apps no oficials (en anglès).',
+      ['jailbreak'],
+    ],
+    ['K', 'starts', 'Programa espia que registra tot el que escrius amb el teclat.', ['keylogger']],
+    [
+      'L',
+      'starts',
+      'Registre del que passa en un sistema, molt útil per investigar un atac (en anglès).',
+      ['log', 'logs'],
+    ],
+    ['M', 'starts', 'Nom general de qualsevol programari maliciós.', ['malware']],
+    ['N', 'starts', 'Eina clàssica de codi obert per escanejar els ports d’una xarxa.', ['nmap']],
+    [
+      'O',
+      'starts',
+      'Sigles de la fundació que publica la llista dels deu riscos més importants de les aplicacions web.',
+      ['owasp'],
+    ],
+    ['P', 'starts', 'Engany per correu o missatge que es fa passar per una empresa per robar-te dades.', ['phishing']],
+    ['Q', 'starts', 'Phishing que fa servir codis QR per portar-te a un web fals.', ['quishing']],
+    [
+      'R',
+      'starts',
+      'Programari maliciós que xifra els teus fitxers i et demana un rescat per recuperar-los.',
+      ['ransomware'],
+    ],
+    ['S', 'starts', 'Correu brossa que arriba sense que l’hagis demanat.', ['spam']],
+    [
+      'T',
+      'starts',
+      'Programari maliciós que es fa passar per un programa legítim per colar-se a l’ordinador.',
+      ['troia'],
+    ],
+    ['U', 'starts', 'Sigles del dispositiu que no hauries de connectar mai si te’l trobes pel carrer.', ['usb']],
+    ['V', 'starts', 'Sigles de la xarxa privada virtual que xifra la teva connexió a internet.', ['vpn']],
+    ['W', 'starts', 'Xarxa sense fils pública on és millor no fer operacions bancàries.', ['wifi']],
+    ['X', 'starts', 'Sigles de l’atac que injecta scripts maliciosos en un web.', ['xss']],
+    ['Y', 'contains', 'Programari espia que recull les teves dades sense permís (en anglès).', ['spyware']],
+    ['Z', 'starts', 'Vulnerabilitat que s’explota abans que hi hagi un pegat, de «dia zero» (en anglès).', ['zeroday']],
+  ],
 }
 
 const en = {
@@ -477,6 +615,44 @@ const en = {
       ['memoization'],
     ],
   ],
+  cyber: [
+    ['A', 'starts', 'Program that detects and removes malicious software from your computer.', ['antivirus']],
+    ['B', 'starts', 'Copy of your files so you can recover them if something goes wrong.', ['backup']],
+    ['C', 'starts', 'Science of protecting information by turning it into a secret code.', ['cryptography']],
+    ['D', 'starts', 'Acronym for the attack that floods a server with a huge number of requests at once.', ['ddos']],
+    ['E', 'starts', 'Code that takes advantage of a vulnerability to attack a system.', ['exploit']],
+    ['F', 'starts', 'System that filters network traffic and blocks unauthorised connections.', ['firewall']],
+    ['G', 'starts', 'Acronym for the European data protection regulation.', ['gdpr']],
+    ['H', 'starts', 'Expert at finding security flaws; an ethical one helps to fix them.', ['hacker']],
+    [
+      'I',
+      'starts',
+      'Acronym for the system that watches a network and raises an alert when it detects an intrusion.',
+      ['ids'],
+    ],
+    ['J', 'starts', 'Removing the restrictions on a phone to install unofficial apps.', ['jailbreak']],
+    ['K', 'starts', 'Spy program that records everything you type on your keyboard.', ['keylogger']],
+    ['L', 'starts', 'Record of what happens in a system, very useful when investigating an attack.', ['log', 'logs']],
+    ['M', 'starts', 'General name for any malicious software.', ['malware']],
+    ['N', 'starts', 'Classic open source tool for scanning the ports of a network.', ['nmap']],
+    [
+      'O',
+      'starts',
+      'Acronym for the foundation that publishes the list of the top ten security risks for web applications.',
+      ['owasp'],
+    ],
+    ['P', 'starts', 'Scam by email or message that pretends to be a company to steal your data.', ['phishing']],
+    ['Q', 'starts', 'Phishing that uses QR codes to take you to a fake website.', ['quishing']],
+    ['R', 'starts', 'Malware that encrypts your files and demands a ransom to get them back.', ['ransomware']],
+    ['S', 'starts', 'Junk email you never asked for.', ['spam']],
+    ['T', 'starts', 'Malware that pretends to be a legitimate program to sneak into your computer.', ['trojan']],
+    ['U', 'starts', 'Acronym for the device you should never plug in if you find it on the street.', ['usb']],
+    ['V', 'starts', 'Acronym for the virtual private network that encrypts your internet connection.', ['vpn']],
+    ['W', 'starts', 'Public wireless network where you should avoid online banking.', ['wifi']],
+    ['X', 'starts', 'Acronym for the attack that injects malicious scripts into a website.', ['xss']],
+    ['Y', 'contains', 'Spy software that collects your data without permission.', ['spyware']],
+    ['Z', 'starts', 'Vulnerability exploited before a patch exists.', ['zeroday']],
+  ],
 }
 
 const BY_LANGUAGE = { es, ca, en }
@@ -531,6 +707,15 @@ const SOLUTIONS = {
   uuid: 'UUID',
   vps: 'VPS',
   xss: 'XSS',
+  ddos: 'DDoS',
+  gdpr: 'GDPR',
+  ids: 'IDS',
+  log: 'log',
+  nmap: 'Nmap',
+  owasp: 'OWASP',
+  usb: 'USB',
+  wifi: 'wifi',
+  zeroday: 'zero-day',
 }
 
 const SOLUTIONS_BY_LANGUAGE = {
@@ -550,6 +735,7 @@ const SOLUTIONS_BY_LANGUAGE = {
     autoritzacio: 'autorització',
     binaria: 'binària',
     memoitzacio: 'memoització',
+    troia: 'troià',
   },
   en: {},
 }
