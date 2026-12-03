@@ -467,7 +467,7 @@ export default function RoscoGame() {
           <form
             onSubmit={handleSubmit}
             autoComplete="off"
-            className="contents sm:absolute sm:inset-[18%] sm:grid sm:content-center sm:justify-items-center sm:text-center"
+            className="contents sm:absolute sm:inset-[18%] sm:grid sm:gap-2 sm:content-center sm:justify-items-center sm:text-center"
           >
             <span aria-hidden="true" className="hidden text-6xl font-bold leading-none text-accent sm:block">
               {question.letter}
@@ -488,7 +488,7 @@ export default function RoscoGame() {
               autoCapitalize="off"
               className="col-start-1 row-start-1 w-full rounded-full border-2 sm:col-start-auto sm:row-start-auto sm:mt-1 sm:w-full sm:max-w-[13rem] sm:self-auto sm:justify-self-auto border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
             />
-            <menu className="z-10 col-start-1 row-start-2 flex flex-col items-center justify-center gap-2 self-center justify-self-center sm:flex-row sm:col-start-auto sm:row-start-auto sm:self-auto sm:justify-self-auto">
+            <menu className="z-10 col-start-1 row-start-2 flex flex-col items-center justify-center gap-2 self-center justify-self-center sm:mt-1 sm:flex-row sm:col-start-auto sm:row-start-auto sm:self-auto sm:justify-self-auto">
               <li>
                 <button
                   type="submit"
