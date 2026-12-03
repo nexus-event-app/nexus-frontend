@@ -55,7 +55,7 @@ export default {
       benefitForum: 'Pregunta y responde en el foro',
       join: 'Crear mi cuenta',
     },
-    rosco: {
+    game: {
       eyebrow: 'Aprende jugando',
       title: 'Repasa conceptos jugando',
       description:
@@ -179,7 +179,7 @@ export default {
       benefitForum: 'Pregunta i respon al fòrum',
       join: 'Crear el meu compte',
     },
-    rosco: {
+    game: {
       eyebrow: 'Aprèn jugant',
       title: 'Repassa conceptes jugant',
       description:
@@ -303,7 +303,7 @@ export default {
       benefitForum: 'Ask and answer in the forum',
       join: 'Create my account',
     },
-    rosco: {
+    game: {
       eyebrow: 'Learn by playing',
       title: 'Review concepts by playing',
       description:

@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from 'react'
 
 const VOICE_LANGUAGES = { es: 'es-ES', ca: 'ca-ES', en: 'en-GB' }
-const UNLOCK_SOUND = '/audio/rosco/efectos/fallo.mp3'
+const UNLOCK_SOUND = '/audio/c-de-commit/efectos/fallo.mp3'
 const NATURAL_HINTS = ['natural', 'neural', 'online', 'premium', 'enhanced', 'mejorada', 'siri', 'google']
 
 function synthesis() {

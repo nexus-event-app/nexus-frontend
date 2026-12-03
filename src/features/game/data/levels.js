@@ -1,16 +1,22 @@
 export const LEVEL_IDS = ['basics', 'junior', 'pro']
 
-export const THEMES = [
+export const THEME_CATALOG = [
   { id: 'general', icon: 'sparkles', levels: LEVEL_IDS },
   { id: 'cyber', icon: 'shield', levels: ['cyber'] },
   { id: 'frontend', icon: 'code', levels: ['frontend'] },
   { id: 'backend', icon: 'server', levels: ['backend'] },
 ]
 
-export const ALL_LEVEL_IDS = THEMES.flatMap((theme) => theme.levels)
+export const PUBLISHED_THEME_IDS = ['general']
+
+export const THEMES = THEME_CATALOG.filter((theme) => PUBLISHED_THEME_IDS.includes(theme.id))
+
+export const ALL_LEVEL_IDS = THEME_CATALOG.flatMap((theme) => theme.levels)
+
+export const PLAYABLE_LEVEL_IDS = THEMES.flatMap((theme) => theme.levels)
 
 export function themeOf(levelId) {
-  return THEMES.find((theme) => theme.levels.includes(levelId)) ?? THEMES[0]
+  return THEME_CATALOG.find((theme) => theme.levels.includes(levelId)) ?? THEME_CATALOG[0]
 }
 
 const es = {
@@ -1155,7 +1161,7 @@ export function solutionFor(lang, answer) {
 const LETTER_FILE_NAMES = { Ñ: 'enye' }
 
 export function audioPath(lang, levelId, letter) {
-  return `/audio/rosco/${lang}/${levelId}-${LETTER_FILE_NAMES[letter] ?? letter.toLowerCase()}.mp3`
+  return `/audio/c-de-commit/${lang}/${levelId}-${LETTER_FILE_NAMES[letter] ?? letter.toLowerCase()}.mp3`
 }
 
 export function questionsFor(lang, levelId) {

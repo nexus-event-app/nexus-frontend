@@ -9,7 +9,7 @@ import HomeFeatures from '../components/HomeFeatures'
 import HomeGuidesSection from '../components/HomeGuidesSection'
 import HomeJoinBanner from '../components/HomeJoinBanner'
 import HomePathsSection from '../components/HomePathsSection'
-import HomeRoscoSection from '../components/HomeRoscoSection'
+import HomeGameSection from '../components/HomeGameSection'
 import LatestJobsSection from '../components/LatestJobsSection'
 import LatestNewsSection from '../components/LatestNewsSection'
 import TestimonialsSection from '../components/TestimonialsSection'
@@ -26,7 +26,7 @@ export default function HomePage() {
       <LatestJobsSection />
       <HomeJoinBanner />
       <ForumSection />
-      <HomeRoscoSection />
+      <HomeGameSection />
       <HomePathsSection />
       <HomeGuidesSection />
       <LatestNewsSection />

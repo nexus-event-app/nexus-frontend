@@ -1,5 +1,5 @@
-export const CORRECT_SOUND = '/audio/rosco/efectos/acierto.mp3'
-export const WRONG_SOUND = '/audio/rosco/efectos/fallo.mp3'
+export const CORRECT_SOUND = '/audio/c-de-commit/efectos/acierto.mp3'
+export const WRONG_SOUND = '/audio/c-de-commit/efectos/fallo.mp3'
 
 const players = new Map()
 

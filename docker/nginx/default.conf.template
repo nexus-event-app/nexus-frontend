@@ -77,6 +77,14 @@ server {
         try_files $uri =404;
     }
 
+    location ~ ^/(ca/)?rosco-del-commit/?$ {
+        return 301 /$1la-c-de-commit;
+    }
+
+    location ~ ^/en/commit-wheel/?$ {
+        return 301 /en/c-is-for-commit;
+    }
+
     location / {
         try_files $uri /index.html;
     }

@@ -25,7 +25,7 @@ const NotificationsPage = lazy(() => import('@/features/notifications/pages/Noti
 const LearningPathsPage = lazy(() => import('@/features/learning/pages/LearningPathsPage'))
 const LearningPathPage = lazy(() => import('@/features/learning/pages/LearningPathPage'))
 const GlossaryPage = lazy(() => import('@/features/learning/pages/GlossaryPage'))
-const RoscoPage = lazy(() => import('@/features/game/pages/RoscoPage'))
+const LetterGamePage = lazy(() => import('@/features/game/pages/LetterGamePage'))
 const GuidesListPage = lazy(() => import('@/features/guides/pages/GuidesListPage'))
 const GuideDetailPage = lazy(() => import('@/features/guides/pages/GuideDetailPage'))
 const EventsPage = lazy(() => import('@/features/events/pages/EventsPage'))
@@ -103,7 +103,7 @@ function publicRoutes({ prefix, lang }) {
       <Route path={seg('rutas')} element={<LearningPathsPage />} />
       <Route path={`${seg('rutas')}/:pathSlug`} element={<LearningPathPage />} />
       <Route path={seg('glosario')} element={<GlossaryPage />} />
-      <Route path={seg('rosco-del-commit')} element={<RoscoPage />} />
+      <Route path={seg('la-c-de-commit')} element={<LetterGamePage />} />
       <Route path={seg('guias')} element={<GuidesListPage />} />
       <Route path={`${seg('guias')}/:slug`} element={<GuideDetailPage />} />
       <Route path={seg('eventos')} element={<EventsPage />} />
