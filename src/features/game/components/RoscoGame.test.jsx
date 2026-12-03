@@ -3,9 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { playCorrectSound, playWrongSound } from '../utils/sounds'
+import { countEvent } from '@/shared/analytics/pageViews'
 import RoscoGame from './RoscoGame'
 
 vi.mock('../utils/sounds', () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }))
+vi.mock('@/shared/analytics/pageViews', () => ({ countEvent: vi.fn() }))
 
 describe('RoscoGame', () => {
   beforeEach(() => {
@@ -67,6 +69,13 @@ describe('RoscoGame', () => {
     await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
     await user.type(screen.getByRole('textbox'), 'api{Enter}')
     expect(playCorrectSound).toHaveBeenCalledTimes(1)
+  })
+
+  it('cuenta de forma anónima las partidas empezadas', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<RoscoGame />)
+    await user.click(screen.getByRole('button', { name: 'Empezar el rosco' }))
+    expect(countEvent).toHaveBeenCalledWith('rosco-empieza-basics')
   })
 
   it('con el nivel 1 superado desbloquea el nivel 2', () => {

@@ -63,8 +63,9 @@ const SECTIONS = [
         <li>
           <strong>Estadísticas de visitas:</strong> contamos las páginas que se visitan con GoatCounter, sin cookies y
           sin datos que te identifiquen (solo la página, la web de la que llegas, el país aproximado y el tipo de
-          dispositivo). Nos sirve para saber qué partes del sitio son útiles. Base legal: nuestro interés legítimo en
-          mejorar el sitio (art. 6.1.f RGPD).
+          dispositivo). También contamos, sin identificarte, cuántas partidas de El rosco del commit se empiezan y
+          cuántos niveles se superan. Nos sirve para saber qué partes del sitio son útiles. Base legal: nuestro interés
+          legítimo en mejorar el sitio (art. 6.1.f RGPD).
         </li>
       </ul>
     ),

@@ -1,6 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react'
 import Icon from '@/shared/components/Icon'
 import ShareButton from '@/shared/components/ShareButton'
+import { countEvent } from '@/shared/analytics/pageViews'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { LEVEL_IDS, questionsFor } from '../data/levels'
@@ -88,6 +89,7 @@ export default function RoscoGame() {
   const [feedback, setFeedback] = useState('')
   const inputRef = useRef(null)
   const boardRef = useRef(null)
+  const countedRef = useRef(false)
 
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
   const question = questions[current]
@@ -102,7 +104,12 @@ export default function RoscoGame() {
   useEffect(() => {
     if (view !== 'finished') return
     stop()
-    if (correct >= needed) markPassed(levelId)
+    const passedLevel = correct >= needed
+    if (passedLevel) markPassed(levelId)
+    if (!countedRef.current) {
+      countedRef.current = true
+      countEvent(`rosco-${passedLevel ? 'supera' : 'no-supera'}-${levelId}`)
+    }
   }, [view, correct, needed, levelId, markPassed, stop])
 
   useEffect(() => {
@@ -124,6 +131,8 @@ export default function RoscoGame() {
   }, [view, current, question, hint, voice, speak])
 
   const start = (nextLevel = levelId) => {
+    countedRef.current = false
+    countEvent(`rosco-empieza-${nextLevel}`)
     speech.unlock()
     setLevelId(nextLevel)
     setStatuses(questionsFor(lang, nextLevel).map(() => 'pending'))

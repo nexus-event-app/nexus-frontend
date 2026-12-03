@@ -16,9 +16,10 @@ export function shouldCount({ hostname, webdriver }) {
   return !webdriver && hostname !== 'localhost' && hostname !== '127.0.0.1'
 }
 
-export function pageViewUrl(endpoint, { path, title, referrer, screenWidth }) {
+export function pageViewUrl(endpoint, { path, title, referrer, screenWidth, event = false }) {
   const params = new URLSearchParams({ p: path, t: title, s: String(screenWidth), rnd: Math.random().toString(36) })
   if (referrer) params.set('r', referrer)
+  if (event) params.set('e', 'true')
   return `${endpoint}?${params}`
 }
 
@@ -45,5 +46,13 @@ export function countPageView(pathname, endpoint = goatCounterEndpoint()) {
     referrer,
     screenWidth: window.screen?.width ?? 0,
   })
+  return true
+}
+
+export function countEvent(name, title = name, endpoint = goatCounterEndpoint()) {
+  if (!endpoint || !shouldCount({ hostname: window.location.hostname, webdriver: navigator.webdriver })) return false
+  const image = new Image()
+  image.referrerPolicy = 'no-referrer'
+  image.src = pageViewUrl(endpoint, { path: name, title, screenWidth: window.screen?.width ?? 0, event: true })
   return true
 }
