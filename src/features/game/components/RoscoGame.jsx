@@ -420,7 +420,7 @@ export default function RoscoGame() {
       >
         <ol
           aria-label={t('game.wheelLabel')}
-          className="relative mx-auto aspect-square w-[min(100%,17rem)] sm:absolute sm:inset-0 sm:w-auto"
+          className="relative col-start-1 row-start-2 mx-auto aspect-square w-[min(100%,17rem)] sm:absolute sm:inset-0 sm:w-auto"
         >
           {questions.map((item, index) => {
             const status = statuses[index] ?? 'pending'
@@ -467,7 +467,7 @@ export default function RoscoGame() {
           <form
             onSubmit={handleSubmit}
             autoComplete="off"
-            className="order-first flex items-center gap-2 sm:absolute sm:inset-[18%] sm:grid sm:content-center sm:justify-items-center sm:text-center"
+            className="contents sm:absolute sm:inset-[18%] sm:grid sm:content-center sm:justify-items-center sm:text-center"
           >
             <span aria-hidden="true" className="hidden text-6xl font-bold leading-none text-accent sm:block">
               {question.letter}
@@ -486,9 +486,9 @@ export default function RoscoGame() {
               placeholder={t('game.answerPlaceholder')}
               spellCheck={false}
               autoCapitalize="off"
-              className="min-w-0 flex-1 rounded-full border-2 sm:mt-1 sm:w-full sm:max-w-[13rem] sm:flex-none border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
+              className="z-10 col-start-1 row-start-2 w-[9.5rem] self-center justify-self-center rounded-full border-2 sm:col-start-auto sm:row-start-auto sm:mt-1 sm:w-full sm:max-w-[13rem] sm:self-auto sm:justify-self-auto border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
             />
-            <menu className="flex shrink-0 justify-center gap-1.5 sm:gap-2">
+            <menu className="col-start-1 row-start-1 flex justify-center gap-2 sm:col-start-auto sm:row-start-auto">
               <li>
                 <button
                   type="submit"
