@@ -115,9 +115,9 @@ describe('RoscoGame al terminar', () => {
       await act(() => vi.advanceTimersByTimeAsync(500))
     }
     expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
-    expect(
-      screen.getByText('Toca una letra roja o morada para ver cuál era la respuesta correcta.'),
-    ).toBeInTheDocument()
+    expect(screen.getByRole('complementary')).toHaveTextContent(
+      '¿Quieres saber las respuestas?Pulsa en el rosco una letra roja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
+    )
     await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra Ñ' }))
     expect(screen.getByText('Clave secreta que protege una cuenta.')).toBeInTheDocument()
     expect(screen.getByText('contraseña')).toBeInTheDocument()

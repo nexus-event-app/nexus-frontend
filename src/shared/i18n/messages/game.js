@@ -81,7 +81,9 @@ const texts = {
       },
       review: {
         title: 'Repasa tus fallos',
-        hint: 'Toca una letra roja o morada para ver cuál era la respuesta correcta.',
+        noticeTitle: '¿Quieres saber las respuestas?',
+        notice:
+          'Pulsa en el rosco una letra roja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
         letter: 'Ver la respuesta de la letra {letter}',
         answer: 'Respuesta correcta:',
       },
@@ -176,7 +178,9 @@ const texts = {
       },
       review: {
         title: 'Repassa els errors',
-        hint: 'Toca una lletra vermella o morada per veure quina era la resposta correcta.',
+        noticeTitle: 'Vols saber les respostes?',
+        notice:
+          'Prem al rosco una lletra vermella (fallada) o blanca (sense contestar) i a sota veuràs la resposta correcta.',
         letter: 'Mostra la resposta de la lletra {letter}',
         answer: 'Resposta correcta:',
       },
@@ -270,7 +274,9 @@ const texts = {
       },
       review: {
         title: 'Review your mistakes',
-        hint: 'Tap a red or purple letter to see the correct answer.',
+        noticeTitle: 'Want to see the answers?',
+        notice:
+          'Tap a red letter (wrong) or a white one (unanswered) on the wheel and the correct answer will appear below.',
         letter: 'Show the answer for the letter {letter}',
         answer: 'Correct answer:',
       },
