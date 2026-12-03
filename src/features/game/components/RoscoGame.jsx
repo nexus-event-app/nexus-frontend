@@ -486,13 +486,13 @@ export default function RoscoGame() {
               placeholder={t('game.answerPlaceholder')}
               spellCheck={false}
               autoCapitalize="off"
-              className="z-10 col-start-1 row-start-2 w-[9.5rem] self-center justify-self-center rounded-full border-2 sm:col-start-auto sm:row-start-auto sm:mt-1 sm:w-full sm:max-w-[13rem] sm:self-auto sm:justify-self-auto border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
+              className="col-start-1 row-start-1 w-full rounded-full border-2 sm:col-start-auto sm:row-start-auto sm:mt-1 sm:w-full sm:max-w-[13rem] sm:self-auto sm:justify-self-auto border-accent-line bg-surface px-4 py-2 text-center text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
             />
-            <menu className="col-start-1 row-start-1 flex justify-center gap-2 sm:col-start-auto sm:row-start-auto">
+            <menu className="z-10 col-start-1 row-start-2 flex flex-col items-center justify-center gap-2 self-center justify-self-center sm:flex-row sm:col-start-auto sm:row-start-auto sm:self-auto sm:justify-self-auto">
               <li>
                 <button
                   type="submit"
-                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-brand-600 px-3 text-sm font-bold text-white shadow-[0_2px_0_#2e1a8a] sm:px-4 sm:shadow-[0_3px_0_#2e1a8a]"
+                  className="inline-flex min-h-[2.75rem] min-w-[7.5rem] items-center justify-center rounded-full bg-brand-600 px-4 text-sm font-bold text-white shadow-[0_2px_0_#2e1a8a] sm:min-w-0 sm:shadow-[0_3px_0_#2e1a8a]"
                 >
                   {t('game.answer')}
                 </button>
@@ -501,7 +501,7 @@ export default function RoscoGame() {
                 <button
                   type="button"
                   onClick={handlePass}
-                  className="inline-flex min-h-[2.75rem] items-center rounded-full bg-accent-soft px-3 text-sm font-bold text-accent-strong sm:px-4"
+                  className="inline-flex min-h-[2.75rem] min-w-[7.5rem] items-center justify-center rounded-full bg-accent-soft px-4 text-sm font-bold text-accent-strong sm:min-w-0"
                 >
                   {t('game.pass')}
                 </button>
