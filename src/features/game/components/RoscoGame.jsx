@@ -317,11 +317,16 @@ export default function RoscoGame() {
           <button
             type="button"
             onClick={endGame}
-            title={t('game.endGame')}
-            className="inline-flex min-h-[2.75rem] min-w-[2.75rem] items-center justify-center gap-1.5 rounded-full px-3 text-sm font-bold text-ink-soft transition-colors hover:bg-canvas hover:text-accent"
+            aria-label={t('game.endGame')}
+            className="inline-flex min-h-[2.75rem] items-center justify-center gap-1.5 rounded-full border-2 border-slate-200 bg-surface px-3 text-sm font-bold text-ink transition-colors hover:border-red-300 hover:text-red-700 dark:border-slate-600 dark:hover:border-red-400 dark:hover:text-red-300"
           >
             <Icon name="close" className="h-4 w-4" />
-            <span className="sr-only sm:not-sr-only">{t('game.endGame')}</span>
+            <span aria-hidden="true" className="sm:hidden">
+              {t('game.endGameShort')}
+            </span>
+            <span aria-hidden="true" className="hidden sm:inline">
+              {t('game.endGame')}
+            </span>
           </button>
         )}
       </header>

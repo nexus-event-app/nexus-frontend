@@ -55,6 +55,15 @@ export default {
       benefitForum: 'Pregunta y responde en el foro',
       join: 'Crear mi cuenta',
     },
+    rosco: {
+      eyebrow: 'Aprende jugando',
+      title: 'Repasa conceptos jugando',
+      description:
+        'Pon a prueba lo que sabes de programación con El rosco del commit: una pregunta por cada letra, de la A a la Z, en tres niveles.',
+      examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
+      features: { letters: 'Una pregunta por letra', voice: 'Con voz y sonidos', free: 'Gratis y sin registro' },
+      cta: 'Jugar al rosco',
+    },
     guides: {
       eyebrow: 'Guías rápidas',
       title: 'Aprende algo nuevo cada día',
@@ -170,6 +179,15 @@ export default {
       benefitForum: 'Pregunta i respon al fòrum',
       join: 'Crear el meu compte',
     },
+    rosco: {
+      eyebrow: 'Aprèn jugant',
+      title: 'Repassa conceptes jugant',
+      description:
+        'Posa a prova el que saps de programació amb El rosco del commit: una pregunta per cada lletra, de la A a la Z, en tres nivells.',
+      examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
+      features: { letters: 'Una pregunta per lletra', voice: 'Amb veu i sons', free: 'Gratuït i sense registre' },
+      cta: 'Juga al rosco',
+    },
     guides: {
       eyebrow: 'Guies ràpides',
       title: 'Aprèn una cosa nova cada dia',
@@ -284,6 +302,15 @@ export default {
       benefitJobs: 'Save jobs to review later',
       benefitForum: 'Ask and answer in the forum',
       join: 'Create my account',
+    },
+    rosco: {
+      eyebrow: 'Learn by playing',
+      title: 'Review concepts by playing',
+      description:
+        'Test what you know about coding with The Commit Wheel: one question for each letter, from A to Z, across three levels.',
+      examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
+      features: { letters: 'One question per letter', voice: 'With voice and sounds', free: 'Free, no sign-up' },
+      cta: 'Play the wheel',
     },
     guides: {
       eyebrow: 'Quick guides',
