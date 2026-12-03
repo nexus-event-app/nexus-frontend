@@ -21,7 +21,7 @@ const FEATURES = [
   { key: 'free', icon: 'heart' },
 ]
 
-function MiniWheel() {
+function MiniWheel({ placeholder }) {
   return (
     <figure aria-hidden="true" className="relative m-0 aspect-square w-48 shrink-0 justify-self-center sm:w-64">
       {PREVIEW_LETTERS.map((letter, index) => (
@@ -39,7 +39,7 @@ function MiniWheel() {
       <span className="absolute inset-[28%] grid place-content-center text-center">
         <span className="text-5xl font-bold leading-none text-accent">F</span>
         <span className="mt-2 rounded-full border-2 border-accent-line bg-surface px-3 py-1 text-xs text-ink-muted">
-          frontend
+          {placeholder}
         </span>
       </span>
     </figure>
@@ -62,7 +62,7 @@ export default function HomeRoscoSection() {
       </header>
 
       <article className="grid items-center gap-6 rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:gap-8 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)]">
-        <MiniWheel />
+        <MiniWheel placeholder={t('game.answerPlaceholder')} />
         <section aria-labelledby="home-rosco-game" className="grid gap-4 sm:gap-5">
           <h3 id="home-rosco-game" className="sr-only text-xl font-bold text-ink sm:not-sr-only">
             {t('game.title')}
