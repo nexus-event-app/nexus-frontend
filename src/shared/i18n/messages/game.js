@@ -15,6 +15,7 @@ const texts = {
         pro: 'Nivel 3 · Pro',
         cyber: 'Ciberseguridad',
         frontend: 'Frontend',
+        backend: 'Backend',
       },
       levelNumber: 'Nivel {number}',
       levelNames: {
@@ -23,6 +24,7 @@ const texts = {
         pro: 'Pro',
         cyber: 'Ciberseguridad',
         frontend: 'Frontend',
+        backend: 'Backend',
       },
       levelStatus: { available: 'Disponible', done: 'Superado' },
       levelLock: { junior: 'Supera Primeros pasos', pro: 'Supera el nivel Junior' },
@@ -30,6 +32,7 @@ const texts = {
         general: { name: 'General', text: 'Tres niveles, de primeros pasos a pro' },
         cyber: { name: 'Ciberseguridad', text: 'Phishing, malware, cifrado y más' },
         frontend: { name: 'Frontend', text: 'HTML, CSS, accesibilidad, React y más' },
+        backend: { name: 'Backend', text: 'APIs, bases de datos, autenticación y más' },
       },
       achievements: {
         title: 'Tus insignias',
@@ -122,6 +125,7 @@ const texts = {
         pro: 'Nivell 3 · Pro',
         cyber: 'Ciberseguretat',
         frontend: 'Frontend',
+        backend: 'Backend',
       },
       levelNumber: 'Nivell {number}',
       levelNames: {
@@ -130,6 +134,7 @@ const texts = {
         pro: 'Pro',
         cyber: 'Ciberseguretat',
         frontend: 'Frontend',
+        backend: 'Backend',
       },
       levelStatus: { available: 'Disponible', done: 'Superat' },
       levelLock: { junior: 'Supera Primers passos', pro: 'Supera el nivell Júnior' },
@@ -137,6 +142,7 @@ const texts = {
         general: { name: 'General', text: 'Tres nivells, de primers passos a pro' },
         cyber: { name: 'Ciberseguretat', text: 'Phishing, programari maliciós, xifratge i més' },
         frontend: { name: 'Frontend', text: 'HTML, CSS, accessibilitat, React i més' },
+        backend: { name: 'Backend', text: 'APIs, bases de dades, autenticació i més' },
       },
       achievements: {
         title: 'Les teves insígnies',
@@ -228,15 +234,24 @@ const texts = {
         pro: 'Level 3 · Pro',
         cyber: 'Cybersecurity',
         frontend: 'Frontend',
+        backend: 'Backend',
       },
       levelNumber: 'Level {number}',
-      levelNames: { basics: 'First steps', junior: 'Junior', pro: 'Pro', cyber: 'Cybersecurity', frontend: 'Frontend' },
+      levelNames: {
+        basics: 'First steps',
+        junior: 'Junior',
+        pro: 'Pro',
+        cyber: 'Cybersecurity',
+        frontend: 'Frontend',
+        backend: 'Backend',
+      },
       levelStatus: { available: 'Available', done: 'Passed' },
       levelLock: { junior: 'Pass First steps', pro: 'Pass the Junior level' },
       themes: {
         general: { name: 'General', text: 'Three levels, from first steps to pro' },
         cyber: { name: 'Cybersecurity', text: 'Phishing, malware, encryption and more' },
         frontend: { name: 'Frontend', text: 'HTML, CSS, accessibility, React and more' },
+        backend: { name: 'Backend', text: 'APIs, databases, authentication and more' },
       },
       achievements: {
         title: 'Your badges',
