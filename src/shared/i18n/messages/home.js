@@ -59,10 +59,10 @@ export default {
       eyebrow: 'Aprende jugando',
       title: 'Repasa conceptos jugando',
       description:
-        'Pon a prueba lo que sabes de programación con El rosco del commit: una pregunta por cada letra, de la A a la Z, en tres niveles.',
+        'Pon a prueba lo que sabes de programación con La C de commit: una pregunta por cada letra, de la A a la Z, en tres niveles.',
       examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
       features: { letters: 'Una pregunta por letra', voice: 'Con voz y sonidos', free: 'Gratis y sin registro' },
-      cta: 'Jugar al rosco',
+      cta: 'Jugar a La C de commit',
     },
     guides: {
       eyebrow: 'Guías rápidas',
@@ -183,10 +183,10 @@ export default {
       eyebrow: 'Aprèn jugant',
       title: 'Repassa conceptes jugant',
       description:
-        'Posa a prova el que saps de programació amb El rosco del commit: una pregunta per cada lletra, de la A a la Z, en tres nivells.',
+        'Posa a prova el que saps de programació amb La C de commit: una pregunta per cada lletra, de la A a la Z, en tres nivells.',
       examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
       features: { letters: 'Una pregunta per lletra', voice: 'Amb veu i sons', free: 'Gratuït i sense registre' },
-      cta: 'Juga al rosco',
+      cta: 'Juga a La C de commit',
     },
     guides: {
       eyebrow: 'Guies ràpides',
@@ -307,10 +307,10 @@ export default {
       eyebrow: 'Learn by playing',
       title: 'Review concepts by playing',
       description:
-        'Test what you know about coding with The Commit Wheel: one question for each letter, from A to Z, across three levels.',
+        'Test what you know about coding with C is for Commit: one question for each letter, from A to Z, across three levels.',
       examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
       features: { letters: 'One question per letter', voice: 'With voice and sounds', free: 'Free, no sign-up' },
-      cta: 'Play the wheel',
+      cta: 'Play C is for Commit',
     },
     guides: {
       eyebrow: 'Quick guides',

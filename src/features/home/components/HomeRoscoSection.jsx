@@ -29,9 +29,9 @@ function MiniWheel({ placeholder }) {
       {PREVIEW_LETTERS.map((letter, index) => (
         <span
           key={letter}
-          style={letterPosition(index, PREVIEW_LETTERS.length, 44)}
+          style={letterPosition(index, PREVIEW_LETTERS.length)}
           className={cx(
-            'absolute grid aspect-square w-[11%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-[0.7rem] font-bold',
+            'absolute grid aspect-square w-[9%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-md border-2 text-[0.6rem] font-bold sm:text-[0.7rem]',
             TONES[PREVIEW_TONES[index] ?? 'pending'],
           )}
         >

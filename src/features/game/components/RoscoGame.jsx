@@ -546,7 +546,7 @@ export default function RoscoGame() {
       >
         <ol
           aria-label={t('game.wheelLabel')}
-          className="relative col-start-1 row-start-2 mx-auto aspect-square w-[min(100%,17rem)] sm:absolute sm:inset-0 sm:w-auto"
+          className="relative col-start-1 row-start-2 mx-auto aspect-square w-[min(100%,18rem)] sm:absolute sm:inset-0 sm:w-auto"
         >
           {questions.map((item, index) => {
             const status = statuses[index] ?? 'pending'
@@ -555,9 +555,9 @@ export default function RoscoGame() {
             return (
               <li
                 key={item.letter}
-                style={letterPosition(index, questions.length, 44)}
+                style={letterPosition(index, questions.length)}
                 className={cx(
-                  'absolute grid aspect-square w-[10%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-full border-2 text-xs font-bold transition-all duration-300 sm:text-base',
+                  'absolute grid aspect-square w-[8%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-lg border-2 text-xs font-bold shadow-[0_2px_0_rgba(15,23,42,0.18)] transition-all duration-300 sm:rounded-xl sm:text-base',
                   active
                     ? 'z-10 scale-125 border-brand-600 bg-brand-600 text-white shadow-[0_0_0_5px_rgba(76,29,214,0.2)]'
                     : LETTER_TONES[status],
@@ -570,7 +570,7 @@ export default function RoscoGame() {
                     aria-label={t('game.review.letter', { letter: item.letter })}
                     onClick={() => setRevealed(index)}
                     className={cx(
-                      'grid h-full w-full place-items-center rounded-full ring-offset-2 transition-transform hover:scale-110',
+                      'grid h-full w-full place-items-center rounded-[inherit] ring-offset-2 transition-transform hover:scale-110',
                       revealed === index && 'ring-4 ring-brand-600',
                     )}
                   >

@@ -10,6 +10,6 @@ describe('HomeRoscoSection', () => {
     expect(screen.getByText('Primeros pasos')).toBeInTheDocument()
     expect(screen.getByText('Junior')).toBeInTheDocument()
     expect(screen.getByText('Pro')).toBeInTheDocument()
-    expect(screen.getByRole('link', { name: 'Jugar al rosco' })).toHaveAttribute('href', '/rosco-del-commit')
+    expect(screen.getByRole('link', { name: 'Jugar a La C de commit' })).toHaveAttribute('href', '/rosco-del-commit')
   })
 })
