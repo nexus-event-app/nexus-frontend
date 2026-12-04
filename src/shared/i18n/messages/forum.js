@@ -9,9 +9,8 @@ export default {
       heading: 'Foro',
       categoryHeading: 'Foro: {category}',
       seoDescription:
-        'Foro de la comunidad tech junior: presentaciones, proyectos, portfolio, ayuda técnica y recursos para conseguir tu primer empleo tech.',
-      description:
-        'Elige un tema y escribe sin formularios: preséntate, pide ayuda con el código, enseña tus proyectos y conoce a gente junior que busca su primer empleo tech.',
+        'Foro de la comunidad tech junior: dudas técnicas, recursos, experiencias, proyectos y portfolio. Aquí todas las preguntas son bienvenidas.',
+      description: 'Dudas técnicas, recursos y experiencias. Aquí todas las preguntas son bienvenidas.',
     },
     chat: {
       label: 'Mensajes de {channel}',
@@ -181,9 +180,8 @@ export default {
       heading: 'Fòrum',
       categoryHeading: 'Fòrum: {category}',
       seoDescription:
-        'Fòrum de la comunitat tech junior: presentacions, projectes, portfoli, ajuda tècnica i recursos per aconseguir la teva primera feina tech.',
-      description:
-        'Tria un tema i escriu sense formularis: presenta’t, demana ajuda amb el codi, ensenya els teus projectes i coneix gent junior que busca la primera feina tech.',
+        'Fòrum de la comunitat tech junior: dubtes tècnics, recursos, experiències, projectes i portfoli. Aquí totes les preguntes són benvingudes.',
+      description: 'Dubtes tècnics, recursos i experiències. Aquí totes les preguntes són benvingudes.',
     },
     chat: {
       label: 'Missatges de {channel}',
@@ -353,9 +351,8 @@ export default {
       heading: 'Forum',
       categoryHeading: 'Forum: {category}',
       seoDescription:
-        'Junior tech community forum: introductions, projects, portfolios, tech help and resources to land your first tech job.',
-      description:
-        'Pick a topic and just write: introduce yourself, get help with your code, show your projects and meet junior people looking for their first tech job.',
+        'Junior tech community forum: technical questions, resources, experiences, projects and portfolios. Every question is welcome here.',
+      description: 'Technical questions, resources and experiences. Every question is welcome here.',
     },
     chat: {
       label: 'Messages in {channel}',
