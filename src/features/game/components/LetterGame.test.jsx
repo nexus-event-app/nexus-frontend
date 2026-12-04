@@ -59,6 +59,9 @@ describe('LetterGame', () => {
     await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra A' }))
     expect(screen.getByText('Respuesta correcta:')).toBeInTheDocument()
     expect(scrollIntoView).toHaveBeenLastCalledWith({ block: 'center', behavior: 'smooth' })
+    await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra B' }))
+    expect(screen.getByText('Con la B')).toBeInTheDocument()
+    expect(scrollIntoView).toHaveBeenCalledTimes(1)
     delete window.HTMLElement.prototype.scrollIntoView
     await user.click(screen.getByRole('button', { name: 'Cambiar de nivel' }))
     expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()

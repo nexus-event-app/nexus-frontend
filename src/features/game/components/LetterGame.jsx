@@ -153,6 +153,7 @@ export default function LetterGame() {
   const boardRef = useRef(null)
   const countedRef = useRef(false)
   const reviewRef = useRef(null)
+  const reviewShownRef = useRef(false)
 
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
   const question = questions[current]
@@ -194,13 +195,15 @@ export default function LetterGame() {
   }, [view, current, question, hint, voice, speak])
 
   useEffect(() => {
-    if (revealed === null) return
+    if (revealed === null || reviewShownRef.current) return
+    reviewShownRef.current = true
     const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
     reviewRef.current?.scrollIntoView?.({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
   }, [revealed])
 
   const start = (nextLevel = levelId) => {
     countedRef.current = false
+    reviewShownRef.current = false
     countEvent(`c-de-commit-empieza-${nextLevel}`)
     speech.unlock()
     setLevelId(nextLevel)
