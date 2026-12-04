@@ -100,9 +100,6 @@ export default function SiteFooter() {
             <FooterLink to={paths.guides}>{t('common.nav.guides')}</FooterLink>
           </li>
           <li>
-            <FooterLink to={paths.game}>{t('game.footerLink')}</FooterLink>
-          </li>
-          <li>
             <FooterLink to={paths.contact}>{t('common.footer.contactLink')}</FooterLink>
           </li>
         </ul>

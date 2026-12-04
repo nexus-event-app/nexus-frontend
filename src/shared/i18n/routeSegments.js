@@ -20,7 +20,6 @@ export const ROUTE_SEGMENTS = {
   eventos: { ca: 'esdeveniments', en: 'events' },
   guias: { ca: 'guies', en: 'guides' },
   contacto: { ca: 'contacte', en: 'contact' },
-  'la-c-de-commit': { ca: 'la-c-de-commit', en: 'c-is-for-commit' },
 }
 
 export const ROUTE_SUBSEGMENTS = {

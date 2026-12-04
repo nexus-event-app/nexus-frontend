@@ -24,8 +24,6 @@ const PAGES = [
   '/en/about',
   '/contacto',
   '/en/contact',
-  '/la-c-de-commit',
-  '/en/c-is-for-commit',
 ]
 
 const PRIVATE_PAGES = [

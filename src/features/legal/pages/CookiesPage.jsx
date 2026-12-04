@@ -1,5 +1,4 @@
 import { BETA_BANNER_STORAGE_KEY } from '@/app/layout/BetaBanner'
-import { GAME_STORAGE_KEY } from '@/features/game/hooks/useGameProgress'
 import { GOOGLE_REDIRECT_STORAGE_KEY } from '@/features/auth/utils/googleRedirect'
 import { SESSION_STORAGE_KEY } from '@/shared/api/session'
 import { paths } from '@/shared/config/paths'
@@ -79,12 +78,6 @@ const SECTIONS = [
               <td className="py-3 pr-4">
                 Recordar que has cerrado el aviso de versión beta, para no volver a mostrártelo.
               </td>
-              <td className="py-3">Hasta que borres los datos del sitio.</td>
-            </tr>
-            <tr className="align-top border-t border-slate-200">
-              <td className="py-3 pr-4 font-mono text-xs">{GAME_STORAGE_KEY}</td>
-              <td className="py-3 pr-4">Almacenamiento local, propio y técnico</td>
-              <td className="py-3 pr-4">Recordar qué niveles de «La C de commit» has superado en este navegador.</td>
               <td className="py-3">Hasta que borres los datos del sitio.</td>
             </tr>
             <tr className="align-top border-t border-slate-200">

@@ -31,7 +31,6 @@ const cases = [
   ['/sobre-el-proyecto', '/sobre-el-proyecto', '/ca/sobre-el-projecte', '/en/about'],
   ['/notificaciones', '/notificaciones', '/ca/notificacions', '/en/notifications'],
   ['/rutas', '/rutas', '/ca/rutes', '/en/learning-paths'],
-  ['/la-c-de-commit', '/la-c-de-commit', '/ca/la-c-de-commit', '/en/c-is-for-commit'],
   ['/rutas/datos', '/rutas/datos', '/ca/rutes/dades', '/en/learning-paths/data'],
   ['/rutas/ia', '/rutas/ia', '/ca/rutes/ia', '/en/learning-paths/ai'],
   ['/rutas/frontend', '/rutas/frontend', '/ca/rutes/frontend', '/en/learning-paths/frontend'],
