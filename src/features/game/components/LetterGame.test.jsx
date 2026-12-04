@@ -54,15 +54,10 @@ describe('LetterGame', () => {
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
     await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
     expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
-    const scrollIntoView = vi.fn()
-    window.HTMLElement.prototype.scrollIntoView = scrollIntoView
     await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra A' }))
     expect(screen.getByText('Respuesta correcta:')).toBeInTheDocument()
-    expect(scrollIntoView).toHaveBeenLastCalledWith({ block: 'center', behavior: 'smooth' })
     await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra B' }))
     expect(screen.getByText('Con la B')).toBeInTheDocument()
-    expect(scrollIntoView).toHaveBeenCalledTimes(1)
-    delete window.HTMLElement.prototype.scrollIntoView
     await user.click(screen.getByRole('button', { name: 'Cambiar de nivel' }))
     expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()
     expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
@@ -145,7 +140,7 @@ describe('LetterGame al terminar', () => {
   beforeEach(() => window.localStorage.clear())
   afterEach(() => vi.useRealTimers())
 
-  it('deja tocar las letras falladas para ver la respuesta correcta', async () => {
+  it('deja tocar las letras falladas para ver la respuesta correcta dentro de la C', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     renderWithProviders(<LetterGame />)
@@ -158,10 +153,11 @@ describe('LetterGame al terminar', () => {
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('26 fallos')).toBeInTheDocument()
     expect(screen.getByRole('complementary')).toHaveTextContent(
-      '¿Quieres saber las respuestas?Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
+      '¿Quieres saber las respuestas?Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y verás la respuesta correcta dentro de la C.',
     )
     await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra Ñ' }))
-    expect(screen.getByText('Clave secreta que protege una cuenta.')).toBeInTheDocument()
-    expect(screen.getByText('contraseña')).toBeInTheDocument()
+    const board = screen.getByRole('figure')
+    expect(within(board).getByText('Clave secreta que protege una cuenta.')).toBeInTheDocument()
+    expect(within(board).getByText('contraseña')).toBeInTheDocument()
   })
 })

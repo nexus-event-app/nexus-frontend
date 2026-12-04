@@ -96,7 +96,7 @@ const texts = {
         title: 'Repasa tus fallos',
         noticeTitle: '¿Quieres saber las respuestas?',
         notice:
-          'Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y abajo verás la respuesta correcta.',
+          'Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y verás la respuesta correcta dentro de la C.',
         letter: 'Ver la respuesta de la letra {letter}',
         answer: 'Respuesta correcta:',
       },
@@ -206,7 +206,7 @@ const texts = {
         title: 'Repassa els errors',
         noticeTitle: 'Vols saber les respostes?',
         notice:
-          'Prem a la C una lletra taronja (fallada) o blanca (sense contestar) i a sota veuràs la resposta correcta.',
+          'Prem a la C una lletra taronja (fallada) o blanca (sense contestar) i veuràs la resposta correcta dins de la C.',
         letter: 'Mostra la resposta de la lletra {letter}',
         answer: 'Resposta correcta:',
       },
@@ -315,7 +315,7 @@ const texts = {
         title: 'Review your mistakes',
         noticeTitle: 'Want to see the answers?',
         notice:
-          'Tap an orange letter (wrong) or a white one (unanswered) on the C and the correct answer will appear below.',
+          'Tap an orange letter (wrong) or a white one (unanswered) on the C and the correct answer will appear inside the C.',
         letter: 'Show the answer for the letter {letter}',
         answer: 'Correct answer:',
       },

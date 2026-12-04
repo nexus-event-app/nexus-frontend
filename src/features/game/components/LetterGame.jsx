@@ -152,8 +152,6 @@ export default function LetterGame() {
   const inputRef = useRef(null)
   const boardRef = useRef(null)
   const countedRef = useRef(false)
-  const reviewRef = useRef(null)
-  const reviewShownRef = useRef(false)
 
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
   const question = questions[current]
@@ -194,16 +192,8 @@ export default function LetterGame() {
     if (voice) speak({ src: question.audio, text: `${hint}. ${question.text}` })
   }, [view, current, question, hint, voice, speak])
 
-  useEffect(() => {
-    if (revealed === null || reviewShownRef.current) return
-    reviewShownRef.current = true
-    const reduce = window.matchMedia?.('(prefers-reduced-motion: reduce)').matches
-    reviewRef.current?.scrollIntoView?.({ block: 'center', behavior: reduce ? 'auto' : 'smooth' })
-  }, [revealed])
-
   const start = (nextLevel = levelId) => {
     countedRef.current = false
-    reviewShownRef.current = false
     countEvent(`c-de-commit-empieza-${nextLevel}`)
     speech.unlock()
     setLevelId(nextLevel)
@@ -668,43 +658,43 @@ export default function LetterGame() {
             </menu>
           </form>
         ) : (
-          <p className="absolute inset-[30%] hidden place-items-center text-center sm:grid">
-            <span>
-              <span className="block text-4xl font-bold tabular-nums text-accent sm:text-5xl">
-                {correct}/{questions.length}
+          revealed === null && (
+            <p className="absolute inset-[30%] hidden place-items-center text-center sm:grid">
+              <span>
+                <span className="block text-4xl font-bold tabular-nums text-accent sm:text-5xl">
+                  {correct}/{questions.length}
+                </span>
+                <span className="text-sm text-ink-muted">{t('game.correctLabel')}</span>
               </span>
-              <span className="text-sm text-ink-muted">{t('game.correctLabel')}</span>
-            </span>
-          </p>
+            </p>
+          )
+        )}
+
+        {view === 'finished' && correct < questions.length && (
+          <section
+            aria-live="polite"
+            aria-label={t('game.review.title')}
+            className="pointer-events-none col-start-1 row-start-2 mx-auto grid aspect-square w-[min(100%,18rem)] content-center justify-items-center gap-1 py-[17%] pl-[17%] pr-[8%] text-center sm:absolute sm:inset-0 sm:w-auto sm:gap-2 sm:pl-[19%] sm:pr-[10%]"
+          >
+            {revealed !== null && (
+              <>
+                <p className="text-[0.65rem] font-bold uppercase tracking-[0.16em] text-accent sm:text-xs">
+                  {t(`game.hint.${questions[revealed].hint}`, { letter: questions[revealed].letter })}
+                </p>
+                <p className="text-xs leading-snug text-ink sm:text-base sm:leading-relaxed">
+                  {questions[revealed].text}
+                </p>
+                <p className="text-sm text-ink sm:text-lg">
+                  {t('game.review.answer')}{' '}
+                  <strong className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                    {questions[revealed].solution}
+                  </strong>
+                </p>
+              </>
+            )}
+          </section>
         )}
       </figure>
-
-      {view === 'finished' && correct < questions.length && (
-        <section
-          ref={reviewRef}
-          aria-live="polite"
-          aria-label={t('game.review.title')}
-          className={cx(
-            'grid w-full gap-2 text-center',
-            revealed !== null && 'rounded-2xl border border-slate-200 bg-surface px-5 py-4 shadow-card',
-          )}
-        >
-          {revealed !== null && (
-            <>
-              <p className="text-xs font-bold uppercase tracking-[0.16em] text-accent">
-                {t(`game.hint.${questions[revealed].hint}`, { letter: questions[revealed].letter })}
-              </p>
-              <p className="leading-relaxed text-ink">{questions[revealed].text}</p>
-              <p className="text-lg text-ink">
-                {t('game.review.answer')}{' '}
-                <strong className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
-                  {questions[revealed].solution}
-                </strong>
-              </p>
-            </>
-          )}
-        </section>
-      )}
 
       <p aria-live="assertive" className="sr-only">
         {feedback}
