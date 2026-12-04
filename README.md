@@ -58,7 +58,7 @@ despliegue viven en [nexus-backend](https://github.com/nexus-event-app/nexus-bac
 | :---: | :---: |
 | <img src="docs/screenshots/eventos.webp" alt="Agenda de eventos con calendario y botón para compartir" width="440" /> | <img src="docs/screenshots/empleo.webp" alt="Ofertas de empleo junior con filtros" width="440" /> |
 | **Foro** | **Rutas de aprendizaje** |
-| <img src="docs/screenshots/foro.webp" alt="Foro con discusiones, filtros y normas de convivencia" width="440" /> | <img src="docs/screenshots/rutas.webp" alt="Rutas de aprendizaje con un camino ilustrado hasta el primer empleo" width="440" /> |
+| <img src="docs/screenshots/foro.webp" alt="Foro como chat: temas a la izquierda y mensajes con respuestas citadas" width="440" /> | <img src="docs/screenshots/rutas.webp" alt="Rutas de aprendizaje con un camino ilustrado hasta el primer empleo" width="440" /> |
 | **Noticias** | **Glosario** |
 | <img src="docs/screenshots/noticias.webp" alt="Listado de noticias con filtros por tema e idioma" width="440" /> | <img src="docs/screenshots/glosario.webp" alt="Glosario tech con buscador y categorías" width="440" /> |
 | **Testimonios** | **Perfil de la comunidad** |
@@ -82,8 +82,8 @@ despliegue viven en [nexus-backend](https://github.com/nexus-event-app/nexus-bac
   comunidades de mujeres y «Me apunto» para ver cuánta gente va (nunca quién).
 - **Empleo junior y prácticas** en España, con filtros por nivel, modalidad y contrato, ofertas guardadas, consejos
   para que te encuentren y guía para preparar entrevistas técnicas.
-- **Foro**: discusiones por categoría, respuestas, «me gusta», mejor respuesta marcada por quien pregunta, edición,
-  reportes y normas de convivencia siempre a la vista.
+- **Foro** como un chat: temas a la izquierda (Presentaciones, Ayuda técnica, Proyectos...), se escribe directamente
+  sin formularios, se responde a un mensaje con su cita, «me gusta», reportes y normas de convivencia siempre a la vista.
 - **Rutas de aprendizaje** (frontend, backend, QA, datos e IA) por etapas, con recursos escogidos, un proyecto por
   etapa y progreso guardado.
 - **Noticias** importadas de fuentes de confianza y clasificadas por tema (IA, programación, ciberseguridad,
