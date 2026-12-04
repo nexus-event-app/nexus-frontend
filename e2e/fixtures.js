@@ -48,6 +48,7 @@ class MockApi {
     this.on('GET', /^\/api\/forum\/channels\/([A-Z_]+)\/messages$/, ([, category]) =>
       json({ messages: forumMessages.filter((item) => item.category === category), hasMore: false }),
     )
+    this.on('GET', '/api/forum/messages/latest', () => json([...forumMessages].reverse()))
     this.on('GET', '/api/forum/channels/activity', () => json({ PRESENTACIONES: forumMessages.at(-1).createdAt }))
     this.on('POST', '/api/forum/messages', () =>
       json(

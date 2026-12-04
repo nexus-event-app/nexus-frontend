@@ -28,10 +28,13 @@ test.describe('La flecha de las tarjetas lleva a su página', () => {
     await expect(page).toHaveURL(/\/noticias\/\d+-[^/?]*$/)
   })
 
-  test('discusión del foro en la portada', async ({ page }) => {
+  test('mensaje del foro en la portada', async ({ page }) => {
     await page.goto('/')
-    await clickArrowOf(page, page.getByRole('region', { name: 'Nuestro foro' }).getByRole('article').first())
-    await expect(page).toHaveURL(/\/foro\/\d+-/)
+    const message = page.getByRole('region', { name: 'Últimos mensajes del foro' }).getByRole('article').first()
+    await message.scrollIntoViewIfNeeded()
+    const text = await message.getByText(/Bienvenida/).boundingBox()
+    await page.mouse.click(text.x + 20, text.y + text.height / 2)
+    await expect(page).toHaveURL(/\/foro\/23-hola-soy-lucia#comentario-50$/)
   })
 
   test('ruta de aprendizaje', async ({ page }) => {

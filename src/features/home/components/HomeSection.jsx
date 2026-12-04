@@ -13,6 +13,7 @@ export default function HomeSection({
   linkLabel,
   tinted = false,
   illustration,
+  className,
   children,
 }) {
   return (
@@ -22,6 +23,7 @@ export default function HomeSection({
         'page-gutter page-section relative isolate lg:min-h-[43rem]',
         tinted && 'bg-surface',
         illustration && 'xl:grid xl:grid-cols-[minmax(0,1fr)_23rem] xl:content-start xl:items-center xl:gap-x-10',
+        className,
       )}
     >
       <span aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10" />

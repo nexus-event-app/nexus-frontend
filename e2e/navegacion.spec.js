@@ -7,7 +7,7 @@ test.describe('Navegación', () => {
     await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
     await expect(page.getByRole('link', { name: /Novedades de React 19/ }).first()).toBeVisible()
     await expect(page.getByRole('link', { name: /Desarrollador\/a frontend junior/ }).first()).toBeVisible()
-    await expect(page.getByRole('link', { name: /¿Por dónde empiezo con Java\?/ }).first()).toBeVisible()
+    await expect(page.getByRole('region', { name: 'Últimos mensajes del foro' })).toContainText('¡Bienvenida!')
     const events = page.getByRole('region', { name: 'Próximos eventos' })
     await expect(events.getByRole('article', { name: 'Meetup de React en Valencia' })).toBeVisible()
     await expect(events.getByRole('article', { name: 'Café tech de mujeres en Barcelona' })).toBeVisible()
