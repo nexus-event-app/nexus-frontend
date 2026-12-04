@@ -30,21 +30,33 @@ function ChannelLink({ category, active, fresh, children }) {
   )
 }
 
-export default function ForumChannels({ category = DEFAULT_CHANNEL, fresh = new Set(), className }) {
+export default function ForumChannels({ category = DEFAULT_CHANNEL, fresh = new Set(), compact = false, className }) {
   const { t } = useI18n()
   return (
     <nav aria-label={t('forum.channels.label')} className={cx('min-w-0', className)}>
-      <ul className="relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:gap-5 lg:overflow-visible lg:p-0">
+      <ul
+        className={cx(
+          'relative -mx-4 flex gap-2 overflow-x-auto px-4 pb-2 lg:mx-0 lg:grid lg:overflow-visible lg:p-0',
+          compact ? 'lg:gap-0' : 'lg:gap-5',
+        )}
+      >
         {CHANNEL_GROUPS.map((group) => (
-          <li key={group.id} className="flex shrink-0 gap-2 lg:grid lg:gap-1">
+          <li key={group.id} className={cx('flex shrink-0 gap-2 lg:grid', compact ? 'lg:gap-0' : 'lg:gap-1')}>
             <span
               id={`forum-group-${group.id}`}
-              className="sr-only lg:not-sr-only lg:mb-1 lg:inline-flex lg:items-center lg:gap-2.5 lg:px-2.5 lg:text-xs lg:font-bold lg:uppercase lg:tracking-[0.2em] lg:text-accent"
+              className={cx(
+                'sr-only',
+                !compact &&
+                  'lg:not-sr-only lg:mb-1 lg:inline-flex lg:items-center lg:gap-2.5 lg:px-2.5 lg:text-xs lg:font-bold lg:uppercase lg:tracking-[0.2em] lg:text-accent',
+              )}
             >
               <span aria-hidden="true" className="h-2 w-2 rounded-full bg-brand-600 ring-4 ring-accent-tint" />
               {t(`forum.channels.groups.${group.id}`)}
             </span>
-            <ul aria-labelledby={`forum-group-${group.id}`} className="flex gap-2 lg:grid lg:gap-1">
+            <ul
+              aria-labelledby={`forum-group-${group.id}`}
+              className={cx('flex gap-2 lg:grid', compact ? 'lg:gap-0' : 'lg:gap-1')}
+            >
               {group.channels.map((channel) => (
                 <li key={channel} className="shrink-0">
                   <ChannelLink category={channel} active={category === channel} fresh={fresh.has(channel)}>

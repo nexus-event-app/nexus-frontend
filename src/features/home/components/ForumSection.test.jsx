@@ -26,7 +26,7 @@ const message = (id, content, category = 'PRESENTACIONES') => ({
 describe('ForumSection', () => {
   afterEach(() => vi.clearAllMocks())
 
-  it('enseña los temas y los últimos mensajes de cualquier tema, con un acceso para escribir', async () => {
+  it('enseña los temas y los últimos mensajes de cualquier tema', async () => {
     forumService.activity.mockResolvedValue({})
     forumService.latest.mockResolvedValue([message(1, 'Hola, soy nueva'), message(2, 'Mi web', 'PROYECTOS')])
     renderWithProviders(<ForumSection />)
@@ -40,8 +40,7 @@ describe('ForumSection', () => {
     const latest = screen.getByRole('region', { name: 'Últimos mensajes del foro' })
     expect(await within(latest).findByText('Hola, soy nueva')).toBeInTheDocument()
     expect(within(latest).getByText('Mi web')).toBeInTheDocument()
-    expect(forumService.latest).toHaveBeenCalledWith(4, expect.anything())
-    expect(within(latest).getByRole('link', { name: 'Escribir en el foro' })).toHaveAttribute('href', '/foro')
+    expect(forumService.latest).toHaveBeenCalledWith(3, expect.anything())
   })
 
   it('sin mensajes invita a escribir el primero', async () => {
