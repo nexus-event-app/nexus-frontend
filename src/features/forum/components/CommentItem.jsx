@@ -24,12 +24,12 @@ export default function CommentItem({ id, comment, canDelete, likePending, onTog
       )}
     >
       <Avatar name={author.name} src={author.avatarUrl} className="row-span-4" />
-      <header className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+      <header className="col-start-2 flex min-w-0 flex-wrap items-baseline gap-x-2">
         <AuthorLink id={author.id} name={author.name} className="truncate font-semibold text-ink" />
         <Time value={comment.createdAt} format="datetime" className="text-sm text-ink-muted" />
       </header>
       {comment.replyToAuthorName && (
-        <p className="mt-1 truncate border-l-2 border-slate-300 pl-2 text-sm text-ink-muted dark:border-slate-600">
+        <p className="col-start-2 mt-1 truncate border-l-2 border-slate-300 pl-2 text-sm text-ink-muted dark:border-slate-600">
           <span className="sr-only">{t('forum.chat.repliesTo', { author: comment.replyToAuthorName })} </span>
           <strong aria-hidden="true" className="font-semibold text-ink-soft">
             {comment.replyToAuthorName}
@@ -37,14 +37,14 @@ export default function CommentItem({ id, comment, canDelete, likePending, onTog
           {comment.replyToExcerpt}
         </p>
       )}
-      <UserText className="mt-1 leading-relaxed text-ink-soft">{comment.content}</UserText>
+      <UserText className="col-start-2 mt-1 leading-relaxed text-ink-soft">{comment.content}</UserText>
       {comment.held && (
-        <p className="mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
+        <p className="col-start-2 mt-2 flex flex-wrap items-center gap-2 text-sm text-ink-muted">
           <Badge tone="amber">{t('forum.comments.held')}</Badge>
           {t('forum.comments.heldText')}
         </p>
       )}
-      <footer className="mt-2 flex flex-wrap items-center gap-2">
+      <footer className="col-start-2 mt-2 flex flex-wrap items-center gap-2">
         <LikeButton
           count={comment.likesCount}
           liked={comment.isLikedByCurrentUser}

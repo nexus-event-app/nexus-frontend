@@ -96,6 +96,46 @@ test.describe('Foro como chat', () => {
     await expectAccessible(page)
   })
 
+  test('un mensaje con varios párrafos se lee entero en su columna', async ({ page, api }) => {
+    const paragraphs = [
+      'Cada semana añadimos las más votadas al glosario.',
+      '¡Dale me gusta a las que también quieras!',
+    ]
+    api.on('GET', /^\/api\/forum\/channels\/GENERAL\/messages$/, () =>
+      json({
+        messages: [{ ...forumMessages[0], category: 'GENERAL', replyTo: null, content: paragraphs.join('\n\n') }],
+        hasMore: false,
+      }),
+    )
+    await page.goto('/foro?categoria=general')
+    const message = page.getByRole('list', { name: 'Mensajes de General' }).getByRole('article')
+    const author = await message.getByRole('link', { name: 'Lucía Prueba' }).boundingBox()
+    for (const text of paragraphs) {
+      const box = await message.getByText(text).boundingBox()
+      expect(box.x).toBeGreaterThanOrEqual(author.x - 1)
+      expect(box.width).toBeGreaterThan(200)
+    }
+  })
+
+  test('un mensaje con título, lista y párrafos se lee entero en su columna', async ({ page, api }) => {
+    const closing = 'Cada semana añadimos las más votadas al glosario.'
+    const content = `Propuestas de esta semana:\n• API\n• Hook\n${closing}`
+    api.on('GET', /^\/api\/forum\/channels\/GENERAL\/messages$/, () =>
+      json({
+        messages: [
+          { ...forumMessages[0], category: 'GENERAL', title: 'Glosario colaborativo', replyTo: null, content },
+        ],
+        hasMore: false,
+      }),
+    )
+    await page.goto('/foro?categoria=general')
+    const message = page.getByRole('list', { name: 'Mensajes de General' }).getByRole('article')
+    const author = await message.getByRole('link', { name: 'Lucía Prueba' }).boundingBox()
+    const box = await message.getByText(closing).boundingBox()
+    expect(box.x).toBeGreaterThanOrEqual(author.x - 1)
+    expect(box.width).toBeGreaterThan(200)
+  })
+
   test('el chat enseña las normas del foro', async ({ page }) => {
     await page.goto('/foro')
     await page.getByRole('link', { name: 'Normas del foro' }).first().click()

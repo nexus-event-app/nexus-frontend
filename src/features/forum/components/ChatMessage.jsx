@@ -61,7 +61,7 @@ export default function ChatMessage({
         </p>
       )}
       <Avatar name={author.name} src={author.avatarUrl} className="row-span-4" />
-      <header className="flex min-w-0 flex-wrap items-baseline gap-x-2">
+      <header className="col-start-2 flex min-w-0 flex-wrap items-baseline gap-x-2">
         <AuthorLink id={author.id} name={author.name} className="truncate font-bold text-ink" />
         <Link
           to={messagePath(message)}
@@ -72,8 +72,8 @@ export default function ChatMessage({
         </Link>
         {message.held && <Badge tone="amber">{t('forum.chat.heldBadge')}</Badge>}
       </header>
-      {message.title && <p className="mt-0.5 font-bold text-ink">{message.title}</p>}
-      <UserText className="mt-0.5 leading-relaxed text-ink-soft">
+      {message.title && <p className="col-start-2 mt-0.5 font-bold text-ink">{message.title}</p>}
+      <UserText className="col-start-2 mt-0.5 leading-relaxed text-ink-soft">
         {folded && !expanded ? folded : message.content}
       </UserText>
       {folded && (
@@ -81,15 +81,15 @@ export default function ChatMessage({
           type="button"
           onClick={() => setExpanded((value) => !value)}
           aria-expanded={expanded}
-          className="inline-flex min-h-[2.75rem] items-center gap-1 justify-self-start text-sm font-semibold text-accent hover:underline"
+          className="col-start-2 inline-flex min-h-[2.75rem] items-center gap-1 justify-self-start text-sm font-semibold text-accent hover:underline"
         >
           {expanded ? t('common.readLess') : t('common.readMore')}
           <Icon name="chevron-down" className={cx('h-4 w-4 transition-transform', expanded && 'rotate-180')} />
         </button>
       )}
-      {message.held && <p className="mt-1 text-sm text-ink-muted">{t('forum.chat.heldText')}</p>}
+      {message.held && <p className="col-start-2 mt-1 text-sm text-ink-muted">{t('forum.chat.heldText')}</p>}
       {(message.demoUrl || message.repoUrl) && (
-        <ActionMenu className="mt-2">
+        <ActionMenu className="col-start-2 mt-2">
           {message.demoUrl && (
             <a
               href={message.demoUrl}
