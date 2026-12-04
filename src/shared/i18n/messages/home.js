@@ -96,7 +96,8 @@ export default {
     forum: {
       eyebrow: 'Pregunta y comparte',
       title: 'Nuestro foro',
-      description: 'Dudas técnicas, recursos y experiencias. Aquí todas las preguntas son bienvenidas.',
+      description:
+        'Cuenta en qué estás, enseña lo que has construido o echa una mano a quien empieza. En comunidad se aprende más.',
       link: 'Ir al foro',
       error: 'No hemos podido cargar el foro',
       emptyTitle: 'El foro está esperando su primer mensaje',
@@ -216,7 +217,8 @@ export default {
     forum: {
       eyebrow: 'Pregunta i comparteix',
       title: 'El nostre fòrum',
-      description: 'Dubtes tècnics, recursos i experiències. Aquí totes les preguntes són benvingudes.',
+      description:
+        'Explica en què estàs, ensenya el que has construït o dona un cop de mà a qui comença. En comunitat s’aprèn més.',
       link: 'Vés al fòrum',
       error: 'No hem pogut carregar el fòrum',
       emptyTitle: 'El fòrum espera el seu primer missatge',
@@ -336,7 +338,8 @@ export default {
     forum: {
       eyebrow: 'Ask and share',
       title: 'Our forum',
-      description: 'Technical questions, resources and experiences. Every question is welcome here.',
+      description:
+        'Tell us what you are working on, show what you have built or lend a hand to someone starting out. We learn more together.',
       link: 'Go to the forum',
       error: 'We couldn’t load the forum',
       emptyTitle: 'The forum is waiting for its first message',
