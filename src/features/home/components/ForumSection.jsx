@@ -5,6 +5,7 @@ import { forumService } from '@/features/forum/services/forumService'
 import EmptyState from '@/shared/components/EmptyState'
 import ListSkeleton from '@/shared/components/ListSkeleton'
 import QueryBoundary from '@/shared/components/QueryBoundary'
+import { illustrations } from '@/shared/config/illustrations'
 import { paths } from '@/shared/config/paths'
 import { useRequest } from '@/shared/hooks/useRequest'
 import { useI18n } from '@/shared/i18n/useI18n'
@@ -28,6 +29,7 @@ export default function ForumSection() {
       linkTo={paths.forum}
       linkLabel={t('home.forum.link')}
       tinted
+      headerIllustration={illustrations.forum}
       className="lg:grid lg:grid-cols-[16rem_minmax(0,1fr)] lg:content-start lg:gap-x-8"
     >
       <ForumChannels category={null} fresh={fresh} compact className="mb-6 lg:mb-0" />

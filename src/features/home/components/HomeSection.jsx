@@ -13,6 +13,7 @@ export default function HomeSection({
   linkLabel,
   tinted = false,
   illustration,
+  headerIllustration,
   className,
   children,
 }) {
@@ -27,7 +28,12 @@ export default function HomeSection({
       )}
     >
       <span aria-hidden="true" className="bg-grid pointer-events-none absolute inset-0 -z-10" />
-      <header className="col-span-full mb-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <header
+        className={cx(
+          'col-span-full mb-10 grid gap-6 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end',
+          headerIllustration && 'xl:grid-cols-[minmax(0,1fr)_auto_auto] xl:gap-x-10',
+        )}
+      >
         <hgroup>
           {eyebrow && <Eyebrow>{eyebrow}</Eyebrow>}
           <h2 id={id} className="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">
@@ -35,6 +41,9 @@ export default function HomeSection({
           </h2>
           {description && <p className="mt-4 max-w-3xl text-lg leading-relaxed text-ink-muted">{description}</p>}
         </hgroup>
+        {headerIllustration && (
+          <Illustration {...headerIllustration} className="-my-6 hidden w-56 self-center xl:block" />
+        )}
         {linkTo && (
           <Link
             to={linkTo}
