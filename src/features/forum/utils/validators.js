@@ -26,3 +26,15 @@ export function validateComment({ content }) {
   }
   return {}
 }
+
+export const CHAT_MESSAGE_MAX = 5000
+
+export function validateChatMessage({ content, demoUrl = '', repoUrl = '' }) {
+  const errors = {}
+  const text = content.trim()
+  if (!text) errors.content = translate('forum.chat.emptyMessage')
+  else if (text.length > CHAT_MESSAGE_MAX) errors.content = translate('forum.chat.longMessage')
+  if (demoUrl.trim() && !LINK_PATTERN.test(demoUrl.trim())) errors.demoUrl = translate('forum.validation.link')
+  if (repoUrl.trim() && !LINK_PATTERN.test(repoUrl.trim())) errors.repoUrl = translate('forum.validation.link')
+  return errors
+}

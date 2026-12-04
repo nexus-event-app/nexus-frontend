@@ -24,7 +24,7 @@ import { notificationService } from '../services/notificationService'
 
 const TYPES = [
   { key: 'Comment', icon: 'chat', tone: 'bg-accent' },
-  { key: 'Accepted', icon: 'check', tone: 'bg-emerald-600' },
+  { key: 'Reply', icon: 'reply', tone: 'bg-emerald-600' },
 ]
 
 function HowItWorks({ className }) {

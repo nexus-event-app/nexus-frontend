@@ -35,7 +35,7 @@ const PRIVATE_PAGES = [
   '/rutas/ia',
   '/perfil/7-lucia-prueba',
   '/perfil/editar',
-  '/foro/nueva',
+  '/foro?categoria=proyectos',
   '/eventos/nuevo',
   '/eventos',
 ]

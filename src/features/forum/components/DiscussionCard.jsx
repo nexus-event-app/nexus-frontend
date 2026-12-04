@@ -18,7 +18,6 @@ const POPULAR_REPLIES = 5
 const POPULAR_LIKES = 10
 
 function statusOf(discussion) {
-  if (discussion.acceptedCommentId) return { key: 'resolved', tone: 'green', icon: 'check-circle' }
   if (discussion.commentCount >= POPULAR_REPLIES || discussion.likesCount >= POPULAR_LIKES) {
     return { key: 'popular', tone: 'amber', emoji: '🔥' }
   }

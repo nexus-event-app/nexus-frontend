@@ -24,6 +24,7 @@ function catalog(name, entries) {
     labelOf,
     toneOf: (value) => byValue[value]?.tone ?? 'slate',
     fromSlug: (slug) => bySlug[slug]?.value ?? '',
+    slugOf: (value) => byValue[value]?.slug ?? '',
   }
 }
 

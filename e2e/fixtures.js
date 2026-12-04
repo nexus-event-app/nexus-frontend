@@ -4,6 +4,7 @@ import {
   comments,
   discussions,
   events,
+  forumMessages,
   englishNews,
   guides,
   jobs,
@@ -44,6 +45,22 @@ class MockApi {
     this.on('GET', '/api/discussions', () => json(page(discussions)))
     this.on('GET', /^\/api\/discussions\/(\d+)$/, ([, id]) => json(discussions.find((item) => item.id === Number(id))))
     this.on('GET', /^\/api\/comments\/discussion\/\d+$/, () => json(comments))
+    this.on('GET', /^\/api\/forum\/channels\/([A-Z_]+)\/messages$/, ([, category]) =>
+      json({ messages: forumMessages.filter((item) => item.category === category), hasMore: false }),
+    )
+    this.on('GET', '/api/forum/channels/activity', () => json({ PRESENTACIONES: forumMessages.at(-1).createdAt }))
+    this.on('POST', '/api/forum/messages', () =>
+      json(
+        {
+          ...forumMessages[0],
+          kind: 'COMMENT',
+          id: 99,
+          content: 'Mensaje de prueba',
+          createdAt: '2026-11-03T09:00:00',
+        },
+        201,
+      ),
+    )
     this.on('GET', '/api/notifications', () => json(page(notifications)))
     this.on('GET', '/api/notifications/unread-count', () =>
       json({ count: notifications.filter((item) => !item.read).length }),

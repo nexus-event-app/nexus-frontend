@@ -1,13 +1,10 @@
 import { useState } from 'react'
-import { Link } from '@/shared/i18n/router'
 import { useNavigate } from '@/shared/i18n/useNavigate'
-import { commentAnchor } from '@/features/notifications/utils/notificationEntry'
 import { useRequireLogin } from '@/features/auth/hooks/useRequireLogin'
 import ActionMenu from '@/shared/components/ActionMenu'
 import Alert from '@/shared/components/Alert'
 import Avatar from '@/shared/components/Avatar'
 import AuthorLink from '@/features/profile/components/AuthorLink'
-import Badge from '@/shared/components/Badge'
 import Button from '@/shared/components/Button'
 import ConfirmDialog from '@/shared/components/ConfirmDialog'
 import Icon from '@/shared/components/Icon'
@@ -76,20 +73,6 @@ export default function DiscussionArticle({ discussion, commentCount, onChange, 
           <span className="text-sm font-bold uppercase tracking-[0.15em] text-accent">
             {discussionCategories.labelOf(discussion.category)}
           </span>
-          {discussion.acceptedCommentId && (
-            <>
-              <Badge tone="green">
-                <Icon name="check-circle" className="h-3.5 w-3.5" />
-                {t('forum.detail.resolved')}
-              </Badge>
-              <Link
-                to={`#${commentAnchor(discussion.acceptedCommentId)}`}
-                className="link inline-flex min-h-[2.75rem] items-center text-sm sm:min-h-0"
-              >
-                {t('forum.detail.seeAnswer')}
-              </Link>
-            </>
-          )}
         </p>
         <h1 className="mt-3 text-balance text-2xl font-bold leading-tight tracking-tight text-ink sm:text-3xl">
           {discussion.title}
@@ -164,11 +147,18 @@ export default function DiscussionArticle({ discussion, commentCount, onChange, 
         />
         {manageable && (
           <>
-            <Button variant="secondary" size="sm" className="sm:ml-auto" onClick={() => setEditing(true)}>
-              <Icon name="pencil" className="h-4 w-4" />
-              {t('forum.detail.edit')}
-            </Button>
-            <Button variant="ghost" size="sm" onClick={() => setConfirmingDelete(true)}>
+            {discussion.titled !== false && (
+              <Button variant="secondary" size="sm" className="sm:ml-auto" onClick={() => setEditing(true)}>
+                <Icon name="pencil" className="h-4 w-4" />
+                {t('forum.detail.edit')}
+              </Button>
+            )}
+            <Button
+              variant="ghost"
+              size="sm"
+              className={discussion.titled === false ? 'sm:ml-auto' : undefined}
+              onClick={() => setConfirmingDelete(true)}
+            >
               <Icon name="trash" className="h-4 w-4" />
               {t('forum.detail.delete')}
             </Button>

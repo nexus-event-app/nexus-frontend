@@ -101,7 +101,7 @@ export default {
       error: 'No hemos podido cargar el foro',
       emptyTitle: 'El foro está esperando su primera discusión',
       emptyText: 'Abre un tema y empieza la conversación.',
-      create: 'Crear una discusión',
+      create: 'Escribir en el foro',
     },
     testimonials: {
       eyebrow: 'Ánimo, que se puede',
@@ -216,7 +216,7 @@ export default {
       error: 'No hem pogut carregar el fòrum',
       emptyTitle: 'El fòrum espera la seva primera discussió',
       emptyText: 'Obre un tema i comença la conversa.',
-      create: 'Crea una discussió',
+      create: 'Escriu al fòrum',
     },
     testimonials: {
       eyebrow: 'Ànim, que es pot',
@@ -331,7 +331,7 @@ export default {
       error: 'We couldn’t load the forum',
       emptyTitle: 'The forum is waiting for its first discussion',
       emptyText: 'Start a topic and begin the conversation.',
-      create: 'Start a discussion',
+      create: 'Write in the forum',
     },
     testimonials: {
       eyebrow: 'You can do this',

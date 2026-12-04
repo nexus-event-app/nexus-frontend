@@ -1,4 +1,11 @@
-import { formatDate, formatDateTime, formatMonthYear, formatRelative, formatShortDate } from '@/shared/utils/date'
+import {
+  formatDate,
+  formatDateTime,
+  formatMonthYear,
+  formatRelative,
+  formatShortDate,
+  formatTime,
+} from '@/shared/utils/date'
 
 const FORMATTERS = {
   long: formatDate,
@@ -6,6 +13,7 @@ const FORMATTERS = {
   datetime: formatDateTime,
   monthYear: formatMonthYear,
   relative: formatRelative,
+  time: formatTime,
 }
 
 export default function Time({ value, format = 'long', className }) {

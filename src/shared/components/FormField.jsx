@@ -9,6 +9,7 @@ export default function FormField({
   error,
   hint,
   required = false,
+  hideLabel = false,
   adornment,
   className,
   children,
@@ -21,7 +22,7 @@ export default function FormField({
 
   return (
     <p className={className}>
-      <label htmlFor={id} className="mb-1.5 block text-sm font-semibold text-ink">
+      <label htmlFor={id} className={hideLabel ? 'sr-only' : 'mb-1.5 block text-sm font-semibold text-ink'}>
         {label}
         {required && (
           <span className="text-red-700 dark:text-red-400" aria-hidden="true">

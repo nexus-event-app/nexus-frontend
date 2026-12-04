@@ -8,7 +8,6 @@ export const paths = {
   jobDetail: (item) => buildSlugPath('/empleo', item),
   savedJobs: '/empleo/guardadas',
   forum: '/foro',
-  forumNew: '/foro/nueva',
   discussionDetail: (item) => buildSlugPath('/foro', item),
   testimonials: '/testimonios',
   profile: (person) =>

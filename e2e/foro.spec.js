@@ -1,96 +1,104 @@
-import { comments, discussions } from './data.js'
+import { forumMessages } from './data.js'
 import { expect, expectAccessible, test } from './fixtures.js'
 
-const DISCUSSION = '/foro/21-por-donde-empiezo-con-java'
-const json = (body) => ({ status: 200, contentType: 'application/json', body: JSON.stringify(body) })
+const json = (body, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(body) })
 
-test.describe('Mejor respuesta', () => {
-  test('quien preguntó marca la mejor respuesta y la discusión queda resuelta', async ({ page, api, signedIn }) => {
-    expect(signedIn.id).toBe(discussions[0].authorId)
-    api.on('PUT', '/api/discussions/21/accepted-answer', () => json({ ...discussions[0], acceptedCommentId: 5 }))
-    await page.goto(DISCUSSION)
-
-    const accept = page.getByRole('button', { name: /Marcar como mejor respuesta \(respuesta de Marta Ejemplo\)/ })
-    await accept.click()
-
-    await expect(page.getByRole('button', { name: /Quitar mejor respuesta/ })).toHaveAttribute('aria-pressed', 'true')
-    await expect(page.getByText('Resuelta')).toBeVisible()
-    await expect
-      .poll(() => api.calls.find((call) => call.path === '/api/discussions/21/accepted-answer')?.body)
-      .toBe(JSON.stringify({ commentId: 5 }))
-    await expect(page.locator('#comentario-5')).toContainText('Mejor respuesta')
-    await expect(
-      page
-        .getByRole('region', { name: /Respuestas/ })
-        .getByRole('article')
-        .first(),
-    ).toHaveAttribute('id', 'comentario-5')
+test.describe('Foro como chat', () => {
+  test('abre en Presentaciones con los temas a la izquierda', async ({ page, isMobile }) => {
+    await page.goto('/foro')
+    const channels = page.getByRole('navigation', { name: 'Temas del foro' })
+    await expect(channels.getByRole('link', { name: /^Presentaciones/ })).toHaveAttribute('aria-current', 'page')
+    await expect(channels.getByRole('link', { name: 'Todos los temas' })).toHaveCount(0)
+    const chat = page.getByRole('list', { name: 'Mensajes de Presentaciones' })
+    await expect(chat).toContainText(forumMessages[0].content)
+    if (!isMobile) {
+      const nav = await channels.boundingBox()
+      const list = await chat.boundingBox()
+      expect(nav.x + nav.width).toBeLessThanOrEqual(list.x)
+    }
   })
 
-  test('las demás personas ven la mejor respuesta pero no pueden cambiarla', async ({ page, api }) => {
-    api.on('GET', '/api/discussions/21', () => json({ ...discussions[0], acceptedCommentId: 6 }))
-    await page.goto(DISCUSSION)
+  test('sin cuenta se lee pero para escribir hay que entrar', async ({ page }) => {
+    await page.goto('/foro')
+    await expect(page.getByRole('list', { name: 'Mensajes de Presentaciones' })).toContainText('¡Bienvenida!')
+    await expect(page.getByRole('textbox')).toHaveCount(0)
+    await expect(page.getByText(/Para escribir y dar me gusta, entra con tu cuenta/)).toBeVisible()
+  })
 
-    await expect(
-      page
-        .getByRole('region', { name: /Respuestas/ })
-        .getByRole('article')
-        .first(),
-    ).toHaveAttribute('id', `comentario-${comments[1].id}`)
+  test('con cuenta se escribe directamente sin formulario de nueva discusión', async ({ page, api, signedIn }) => {
+    expect(signedIn.id).toBeTruthy()
+    api.on('POST', '/api/forum/messages', () =>
+      json(
+        {
+          ...forumMessages[0],
+          id: 24,
+          discussionId: 24,
+          discussionSlug: 'me-presento',
+          content: 'Me presento: aprendo React y busco equipo',
+          createdAt: '2026-11-03T09:00:00',
+        },
+        201,
+      ),
+    )
+    await page.goto('/foro')
+    const box = page.getByRole('textbox', { name: 'Escribe un mensaje en Presentaciones' })
+    await box.fill('Me presento: aprendo React y busco equipo')
+    await box.press('Enter')
+
+    await expect(page.getByRole('list', { name: 'Mensajes de Presentaciones' })).toContainText(
+      'Me presento: aprendo React y busco equipo',
+    )
+    await expect(box).toHaveValue('')
+    const sent = api.calls.find((call) => call.method === 'POST' && call.path === '/api/forum/messages')
+    expect(JSON.parse(sent.body)).toMatchObject({ category: 'PRESENTACIONES', replyToKind: null, replyToId: null })
+  })
+
+  test('responder cita el mensaje y se envía como respuesta', async ({ page, api, signedIn }) => {
+    expect(signedIn.id).toBeTruthy()
+    await page.goto('/foro')
+    await page.getByRole('button', { name: 'Responder a Marta Ejemplo' }).click()
+    await expect(page.getByText(/Respondiendo a/)).toContainText('Marta Ejemplo')
+    const box = page.getByRole('textbox', { name: 'Escribe un mensaje en Presentaciones' })
+    await expect(box).toBeFocused()
+    await box.fill('¡Gracias, Marta!')
+    await box.press('Enter')
+    await expect
+      .poll(() => api.calls.find((call) => call.method === 'POST' && call.path === '/api/forum/messages')?.body)
+      .toContain('"replyToKind":"COMMENT","replyToId":50')
+  })
+
+  test('cambiar de tema abre su chat y la dirección antigua de nueva discusión lleva al foro', async ({
+    page,
+    api,
+  }) => {
+    await page.goto('/foro')
+    await page
+      .getByRole('navigation', { name: 'Temas del foro' })
+      .getByRole('link', { name: /^Proyectos/ })
+      .click()
+    await expect(page).toHaveURL(/\/foro\?categoria=proyectos$/)
+    await expect(page.getByRole('heading', { name: 'Proyectos', level: 2 })).toBeVisible()
+    await expect(page.getByText('Aún no hay mensajes en Proyectos')).toBeVisible()
+    await expect.poll(() => api.calls.some((call) => call.path === '/api/forum/channels/PROYECTOS/messages')).toBe(true)
+
+    await page.goto('/foro/nueva?categoria=ayuda-tecnica')
+    await expect(page).toHaveURL(/\/foro\?categoria=ayuda-tecnica$/)
+  })
+
+  test('las conversaciones antiguas siguen abriendo por su dirección', async ({ page }) => {
+    await page.goto('/foro/21-por-donde-empiezo-con-java')
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('¿Por dónde empiezo con Java?')
     await expect(page.getByRole('button', { name: /mejor respuesta/ })).toHaveCount(0)
-    await page.getByRole('link', { name: 'Ver la mejor respuesta' }).click()
-    await expect(page.locator('#comentario-6')).toBeFocused()
-    await page.evaluate(() => window.scrollTo(0, 0))
+    await expect(page.getByRole('link', { name: /Ir al chat de Ayuda técnica/ })).toHaveAttribute(
+      'href',
+      '/foro?categoria=ayuda-tecnica',
+    )
     await expectAccessible(page)
   })
 
-  test('el listado del foro señala las discusiones resueltas', async ({ page, api }) => {
-    api.on('GET', '/api/discussions', () =>
-      json({
-        content: [{ ...discussions[0], acceptedCommentId: 5 }],
-        page: 0,
-        size: 12,
-        totalElements: 1,
-        totalPages: 1,
-        last: true,
-      }),
-    )
+  test('el chat enseña las normas del foro', async ({ page }) => {
     await page.goto('/foro')
-    await expect(page.getByRole('article').filter({ hasText: '¿Por dónde empiezo con Java?' })).toContainText(
-      'Resuelta',
-    )
-  })
-
-  test('los temas van a la izquierda y abren su lista de hilos', async ({ page, api, isMobile }) => {
-    await page.goto('/foro')
-    const channels = page.getByRole('navigation', { name: 'Temas del foro' })
-    await expect(channels.getByRole('link', { name: 'Todos los temas' })).toHaveAttribute('aria-current', 'page')
-    if (!isMobile) {
-      const nav = await channels.boundingBox()
-      const list = await page.getByRole('region', { name: 'Todos los temas' }).boundingBox()
-      expect(nav.x + nav.width).toBeLessThanOrEqual(list.x)
-    }
-    await channels.getByRole('link', { name: 'Proyectos' }).click()
-    await expect(page).toHaveURL(/\/foro\?categoria=proyectos$/)
-    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Foro: proyectos')
-    await expect(channels.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('aria-current', 'page')
-    await expect(page.getByRole('main').getByRole('link', { name: 'Nueva discusión' })).toHaveAttribute(
-      'href',
-      /\/foro\/nueva\?categoria=proyectos$/,
-    )
-    await expect
-      .poll(() =>
-        api.calls.some((call) => call.path === '/api/discussions' && call.query.get('category') === 'PROYECTOS'),
-      )
-      .toBe(true)
-  })
-
-  test('el listado pide diez hilos por página y enseña las normas', async ({ page, api }) => {
-    await page.goto('/foro')
-    await expect(page.getByRole('complementary', { name: 'Normas del foro' })).toBeVisible()
-    await expect(page.getByRole('main').getByRole('search').getByRole('button')).toHaveCount(0)
-    await expect
-      .poll(() => api.calls.some((call) => call.path === '/api/discussions' && call.query.get('size') === '10'))
-      .toBe(true)
+    await page.getByRole('link', { name: 'Normas del foro' }).first().click()
+    await expect(page).toHaveURL(/#normas-del-foro$/)
   })
 })

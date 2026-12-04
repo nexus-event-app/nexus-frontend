@@ -179,6 +179,55 @@ export const comments = [
   },
 ]
 
+export const forumMessages = [
+  {
+    kind: 'DISCUSSION',
+    id: 23,
+    discussionId: 23,
+    discussionSlug: 'hola-soy-lucia',
+    title: null,
+    content: 'Hola, soy Lucía. Acabo de terminar un bootcamp de frontend y busco mi primer empleo tech.',
+    category: 'PRESENTACIONES',
+    demoUrl: null,
+    repoUrl: null,
+    authorId: 7,
+    authorName: 'Lucía Prueba',
+    authorAvatarUrl: null,
+    authorDeleted: false,
+    held: false,
+    likesCount: 2,
+    likedByCurrentUser: false,
+    replyTo: null,
+    createdAt: DATE,
+  },
+  {
+    kind: 'COMMENT',
+    id: 50,
+    discussionId: 23,
+    discussionSlug: 'hola-soy-lucia',
+    title: null,
+    content: '¡Bienvenida! Yo también vengo de un bootcamp, si quieres repasamos tu portfolio.',
+    category: 'PRESENTACIONES',
+    demoUrl: null,
+    repoUrl: null,
+    authorId: 9,
+    authorName: 'Marta Ejemplo',
+    authorAvatarUrl: null,
+    authorDeleted: false,
+    held: false,
+    likesCount: 0,
+    likedByCurrentUser: false,
+    replyTo: {
+      kind: 'DISCUSSION',
+      id: 23,
+      authorName: 'Lucía Prueba',
+      authorDeleted: false,
+      excerpt: 'Hola, soy Lucía. Acabo de terminar un bootcamp de frontend…',
+    },
+    createdAt: '2026-11-02T10:05:00',
+  },
+]
+
 export const notifications = [
   {
     id: 101,
@@ -195,7 +244,7 @@ export const notifications = [
   },
   {
     id: 102,
-    type: 'ACCEPTED_ANSWER',
+    type: 'REPLY',
     actorId: 3,
     actorName: 'Pablo Ejemplo',
     actorAvatarUrl: null,

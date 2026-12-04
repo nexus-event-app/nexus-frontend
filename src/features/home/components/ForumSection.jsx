@@ -35,7 +35,7 @@ export default function ForumSection() {
               icon="chat"
               title={t('home.forum.emptyTitle')}
               description={t('home.forum.emptyText')}
-              action={<ButtonLink to={paths.forumNew}>{t('home.forum.create')}</ButtonLink>}
+              action={<ButtonLink to={paths.forum}>{t('home.forum.create')}</ButtonLink>}
             />
           ) : (
             <ul className="grid grid-cols-[minmax(0,1fr)] gap-4 lg:grid-cols-3">

@@ -53,7 +53,7 @@ function OwnDiscussions() {
             <EmptyRow
               text={t('profile.view.noDiscussionsOwn')}
               action={
-                <ButtonLink to={paths.forumNew} variant="secondary" className="shrink-0 rounded-full">
+                <ButtonLink to={paths.forum} variant="secondary" className="shrink-0 rounded-full">
                   {t('profile.view.startDiscussion')}
                 </ButtonLink>
               }

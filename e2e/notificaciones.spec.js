@@ -19,11 +19,11 @@ test.describe('Notificaciones', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Notificaciones' })).toBeVisible()
     await expect(page.getByRole('status')).toHaveText('Tienes 1 notificación sin leer.')
     await expect(
-      page.getByRole('link', { name: 'Marta Ejemplo ha respondido a tu discusión «¿Por dónde empiezo con Java?»' }),
+      page.getByRole('link', { name: 'Marta Ejemplo ha respondido a tu mensaje «¿Por dónde empiezo con Java?»' }),
     ).toBeVisible()
     await expect(
       page.getByRole('link', {
-        name: 'Pablo Ejemplo ha marcado tu respuesta como la mejor en «Consejos para mi portfolio»',
+        name: 'Pablo Ejemplo te ha respondido en «Consejos para mi portfolio»',
       }),
     ).toBeVisible()
     await expectAccessible(page)

@@ -12,7 +12,6 @@ import { useAction } from '@/shared/hooks/useAction'
 import { useToast } from '@/shared/hooks/useToast'
 import { commentAnchor } from '@/features/notifications/utils/notificationEntry'
 import { commentService } from '../services/commentService'
-import { discussionService } from '../services/discussionService'
 import { useCanManage } from '../hooks/useCanManage'
 import CommentForm from './CommentForm'
 import CommentItem from './CommentItem'
@@ -21,12 +20,7 @@ import { Link } from '@/shared/i18n/router'
 import Icon from '@/shared/components/Icon'
 import { paths } from '@/shared/config/paths'
 
-function sortComments(comments, acceptedId) {
-  const accepted = comments.find((comment) => comment.id === acceptedId)
-  return accepted ? [accepted, ...comments.filter((comment) => comment !== accepted)] : comments
-}
-
-export default function CommentsSection({ discussion, comments, onDiscussionChange, className }) {
+export default function CommentsSection({ discussion, comments, className }) {
   const discussionId = discussion.id
   const { t } = useI18n()
   const { isAuthenticated, user } = useAuth()
@@ -36,8 +30,6 @@ export default function CommentsSection({ discussion, comments, onDiscussionChan
   const [pendingDelete, setPendingDelete] = useState(null)
   const { data, error, reload, mutate } = comments
   const { hash } = useLocation()
-  const canAccept = isAuthenticated && user?.id === discussion.authorId
-  const acceptedId = discussion.acceptedCommentId ?? null
 
   const loaded = Boolean(data)
   useEffect(() => {
@@ -47,15 +39,6 @@ export default function CommentsSection({ discussion, comments, onDiscussionChan
     target.scrollIntoView({ block: 'start' })
     target.focus({ preventScroll: true })
   }, [loaded, hash])
-
-  const [toggleAccepted, acceptPending] = useAction(async (comment) => {
-    const accepting = comment.id !== acceptedId
-    const updated = accepting
-      ? await discussionService.acceptAnswer(discussionId, comment.id)
-      : await discussionService.clearAcceptedAnswer(discussionId)
-    onDiscussionChange(updated)
-    toast.success(accepting ? t('forum.comments.acceptedToast') : t('forum.comments.unacceptedToast'))
-  })
 
   const [toggleLike, likePending] = useAction(async (comment) => {
     const updated = await commentService.toggleLike(comment.id)
@@ -67,7 +50,6 @@ export default function CommentsSection({ discussion, comments, onDiscussionChan
     async (comment) => {
       await commentService.remove(comment.id)
       mutate((items) => items.filter((item) => item.id !== comment.id))
-      if (comment.id === acceptedId) onDiscussionChange({ ...discussion, acceptedCommentId: null })
       setPendingDelete(null)
     },
     { successMessage: t('forum.comments.deleted') },
@@ -105,15 +87,11 @@ export default function CommentsSection({ discussion, comments, onDiscussionChan
       )}
       {data && data.length > 0 && (
         <ul className="relative mt-5 space-y-2.5 before:absolute before:bottom-6 before:left-[2.125rem] before:top-6 before:w-0.5 before:bg-slate-200 sm:before:left-10">
-          {sortComments(data, acceptedId).map((comment) => (
+          {data.map((comment) => (
             <li key={comment.id} className="relative">
               <CommentItem
                 id={commentAnchor(comment.id)}
                 comment={comment}
-                accepted={comment.id === acceptedId}
-                canAccept={canAccept}
-                acceptPending={acceptPending}
-                onToggleAccepted={toggleAccepted}
                 canDelete={canManage(comment.authorId)}
                 likePending={likePending}
                 onToggleLike={handleToggleLike}

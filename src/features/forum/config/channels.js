@@ -1,3 +1,8 @@
+import { discussionCategories } from '@/shared/config/catalogs'
+import { paths } from '@/shared/config/paths'
+
+export const DEFAULT_CHANNEL = 'PRESENTACIONES'
+
 export const CHANNEL_GROUPS = [
   { id: 'community', channels: ['PRESENTACIONES', 'GENERAL', 'EXPERIENCIAS', 'NETWORKING'] },
   { id: 'learn', channels: ['AYUDA_TECNICA', 'RECURSOS'] },
@@ -23,4 +28,9 @@ export function channelStyle(category) {
 
 export function isShowcase(category) {
   return SHOWCASE_CHANNELS.includes(category)
+}
+
+export function channelHref(category) {
+  if (!category || category === DEFAULT_CHANNEL) return paths.forum
+  return `${paths.forum}?categoria=${discussionCategories.slugOf(category)}`
 }

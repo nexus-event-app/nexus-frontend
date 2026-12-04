@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { validateComment, validateDiscussion } from './validators'
+import { validateChatMessage, validateComment, validateDiscussion } from './validators'
 
 describe('validateDiscussion', () => {
   it('acepta una discusión completa', () => {
@@ -46,5 +46,16 @@ describe('validateComment', () => {
     expect(validateComment({ content: 'ok' })).toHaveProperty('content')
     expect(validateComment({ content: 'Gracias' })).toEqual({})
     expect(validateComment({ content: 'x'.repeat(5001) })).toHaveProperty('content')
+  })
+
+  it('un mensaje del chat no puede ir vacío ni pasar de 5.000 caracteres', () => {
+    expect(validateChatMessage({ content: '   ' }).content).toBe('Escribe algo antes de enviar.')
+    expect(validateChatMessage({ content: 'a'.repeat(5001) }).content).toMatch(/5\.000/)
+    expect(validateChatMessage({ content: 'Hola' })).toEqual({})
+  })
+
+  it('los enlaces del chat deben ser direcciones https', () => {
+    expect(validateChatMessage({ content: 'Mi web', demoUrl: 'javascript:alert(1)' }).demoUrl).toBeDefined()
+    expect(validateChatMessage({ content: 'Mi web', repoUrl: 'https://github.com/ana/web' })).toEqual({})
   })
 })

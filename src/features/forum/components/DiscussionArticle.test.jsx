@@ -14,7 +14,6 @@ const DISCUSSION = {
   authorName: 'Lucía',
   commentCount: 0,
   likesCount: 3,
-  acceptedCommentId: null,
   createdAt: '2026-11-18T10:00:00',
 }
 

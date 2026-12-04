@@ -22,7 +22,7 @@ describe('NotificationItem', () => {
     const onOpen = vi.fn()
     renderWithProviders(<NotificationItem notification={notification} onOpen={onOpen} />)
 
-    const link = screen.getByRole('link', { name: 'Marta Ejemplo ha respondido a tu discusión «¿Por dónde empiezo?»' })
+    const link = screen.getByRole('link', { name: 'Marta Ejemplo ha respondido a tu mensaje «¿Por dónde empiezo?»' })
     expect(link).toHaveAttribute('href', '/foro/21-por-donde-empiezo#comentario-5')
     expect(screen.getByText('Sin leer')).toBeInTheDocument()
 

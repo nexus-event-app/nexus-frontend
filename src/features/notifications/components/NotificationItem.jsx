@@ -9,7 +9,7 @@ import { notificationEntry } from '../utils/notificationEntry'
 export default function NotificationItem({ notification, onOpen }) {
   const { t } = useI18n()
   const { text, href } = notificationEntry(notification)
-  const accepted = notification.type === 'ACCEPTED_ANSWER'
+  const isReply = notification.type === 'REPLY'
 
   return (
     <article
@@ -24,10 +24,10 @@ export default function NotificationItem({ notification, onOpen }) {
           aria-hidden="true"
           className={cx(
             'absolute -bottom-1 -right-1 flex h-5 w-5 items-center justify-center rounded-full ring-2 ring-surface',
-            accepted ? 'bg-emerald-600 text-white' : 'bg-accent text-white',
+            isReply ? 'bg-emerald-600 text-white' : 'bg-accent text-white',
           )}
         >
-          <Icon name={accepted ? 'check' : 'chat'} className="h-3 w-3" />
+          <Icon name={isReply ? 'reply' : 'chat'} className="h-3 w-3" />
         </span>
       </span>
       <p className="min-w-0">

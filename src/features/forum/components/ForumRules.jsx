@@ -1,14 +1,15 @@
 import Eyebrow from '@/shared/components/Eyebrow'
 import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
+import { cx } from '@/shared/utils/classNames'
 
 const RULES = ['respect', 'tech', 'help', 'banned', 'practices']
 
-export default function ForumRules({ className }) {
+export default function ForumRules({ id, className }) {
   const { t } = useI18n()
 
   return (
-    <aside aria-labelledby="forum-rules-heading" className={className}>
+    <aside id={id} aria-labelledby="forum-rules-heading" className={cx('scroll-mt-24', className)}>
       <Eyebrow>{t('forum.rules.eyebrow')}</Eyebrow>
       <article
         aria-labelledby="forum-rules-heading"

@@ -13,7 +13,6 @@ const DISCUSSION = {
   authorName: 'Lucía',
   commentCount: 2,
   likesCount: 3,
-  acceptedCommentId: null,
   createdAt: new Date().toISOString().slice(0, 19),
 }
 
@@ -29,7 +28,6 @@ describe('DiscussionCard', () => {
   })
 
   it.each([
-    [{ acceptedCommentId: 5, commentCount: 12 }, 'Resuelta'],
     [{ commentCount: 6 }, 'Popular'],
     [{ likesCount: 10 }, 'Popular'],
     [{ commentCount: 0 }, 'Sin respuesta'],

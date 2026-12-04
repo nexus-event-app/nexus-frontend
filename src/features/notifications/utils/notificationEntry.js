@@ -6,7 +6,7 @@ export function commentAnchor(commentId) {
 }
 
 export function notificationEntry(notification) {
-  const key = notification.type === 'ACCEPTED_ANSWER' ? 'notifications.acceptedAnswer' : 'notifications.comment'
+  const key = notification.type === 'REPLY' ? 'notifications.reply' : 'notifications.comment'
   const discussionPath = paths.discussionDetail({ id: notification.discussionId, slug: notification.discussionSlug })
   return {
     text: translate(key, {

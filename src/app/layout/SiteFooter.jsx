@@ -120,7 +120,7 @@ export default function SiteFooter() {
                 <FooterLink to={paths.notifications}>{t('notifications.title')}</FooterLink>
               </li>
               <li>
-                <FooterLink to={paths.forumNew}>{t('common.footer.newDiscussion')}</FooterLink>
+                <FooterLink to={paths.forum}>{t('common.footer.newDiscussion')}</FooterLink>
               </li>
             </>
           ) : (

@@ -6,6 +6,7 @@ const OPTIONS = {
   short: { day: 'numeric', month: 'short', year: 'numeric' },
   datetime: { day: 'numeric', month: 'short', year: 'numeric', hour: '2-digit', minute: '2-digit' },
   monthYear: { month: 'long', year: 'numeric' },
+  time: { hour: '2-digit', minute: '2-digit' },
 }
 
 const formatters = new Map()
@@ -36,6 +37,11 @@ export function formatShortDate(value) {
 export function formatDateTime(value) {
   const date = toDate(value)
   return date ? formatter('datetime').format(date) : ''
+}
+
+export function formatTime(value) {
+  const date = toDate(value)
+  return date ? formatter('time').format(date) : ''
 }
 
 export function toLocalDateTimeInput(value) {

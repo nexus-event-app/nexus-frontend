@@ -1,5 +1,7 @@
 import { lazy } from 'react'
-import { Route, Routes } from 'react-router-dom'
+import { Route, Routes, useLocation } from 'react-router-dom'
+import { Navigate } from '@/shared/i18n/router'
+import { paths } from '@/shared/config/paths'
 import RequireAdmin from '@/features/auth/components/RequireAdmin'
 import RequireAuth from '@/features/auth/components/RequireAuth'
 import AdminLayout from '@/features/admin/components/AdminLayout'
@@ -16,7 +18,6 @@ const JobsListPage = lazy(() => import('@/features/jobs/pages/JobsListPage'))
 const JobDetailPage = lazy(() => import('@/features/jobs/pages/JobDetailPage'))
 const SavedJobsPage = lazy(() => import('@/features/jobs/pages/SavedJobsPage'))
 const ForumPage = lazy(() => import('@/features/forum/pages/ForumPage'))
-const NewDiscussionPage = lazy(() => import('@/features/forum/pages/NewDiscussionPage'))
 const DiscussionDetailPage = lazy(() => import('@/features/forum/pages/DiscussionDetailPage'))
 const ProfilePage = lazy(() => import('@/features/profile/pages/ProfilePage'))
 const EditProfilePage = lazy(() => import('@/features/profile/pages/EditProfilePage'))
@@ -53,6 +54,11 @@ const AdminImportPage = lazy(() => import('@/features/admin/pages/AdminImportPag
 const AdminReportsPage = lazy(() => import('@/features/admin/pages/AdminReportsPage'))
 const AdminEventsPage = lazy(() => import('@/features/admin/pages/AdminEventsPage'))
 const AdminGuidesPage = lazy(() => import('@/features/admin/pages/AdminGuidesPage'))
+
+function ForumNewRedirect() {
+  const { search } = useLocation()
+  return <Navigate to={`${paths.forum}${search}`} replace />
+}
 
 const PUBLIC_LANGUAGES = [
   { prefix: '/', lang: DEFAULT_LANGUAGE },
@@ -93,7 +99,7 @@ function publicRoutes({ prefix, lang }) {
         }
       />
       <Route path={forum} element={<ForumPage />} />
-      <Route path={`${forum}/${routeSubsegment('foro', 'nueva', lang)}`} element={withAuth(<NewDiscussionPage />)} />
+      <Route path={`${forum}/${routeSubsegment('foro', 'nueva', lang)}`} element={<ForumNewRedirect />} />
       <Route path={`${forum}/:idSlug`} element={<DiscussionDetailPage />} />
       <Route path={seg('testimonios')} element={<TestimonialsPage />} />
       <Route path={seg('buscar')} element={<SearchPage />} />
