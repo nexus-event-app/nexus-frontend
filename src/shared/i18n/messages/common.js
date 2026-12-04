@@ -55,8 +55,7 @@ export default {
     footer: {
       contactLink: 'Contacta con nosotros',
       emailHelp: '¿No te llega el correo? Mira en la carpeta de spam o escríbenos a',
-      description:
-        'Eventos, ofertas de empleo, foro y rutas de aprendizaje para quienes dan el primer paso en el mundo tech.',
+      description: 'Eventos, ofertas de empleo, foro y rutas de aprendizaje para quienes dan sus primeros pasos.',
       explore: 'Explorar',
       exploreLabel: 'Pie de página: explorar',
       account: 'Tu cuenta',
@@ -151,8 +150,7 @@ export default {
     footer: {
       contactLink: 'Contacta amb nosaltres',
       emailHelp: 'No et arriba el correu? Mira a la carpeta de correu brossa o escriu-nos a',
-      description:
-        'Esdeveniments, ofertes de feina, fòrum i rutes d’aprenentatge per a qui fa el primer pas en el món tech.',
+      description: 'Esdeveniments, ofertes de feina, fòrum i rutes d’aprenentatge per a qui fa els primers passos.',
       explore: 'Explora',
       exploreLabel: 'Peu de pàgina: explora',
       account: 'El teu compte',
@@ -247,7 +245,7 @@ export default {
     footer: {
       contactLink: 'Get in touch',
       emailHelp: 'Didn’t get the email? Check your spam folder or write to us at',
-      description: 'Events, job offers, forum and learning paths for people taking their first step into tech.',
+      description: 'Events, job offers, forum and learning paths for people taking their first steps.',
       explore: 'Explore',
       exploreLabel: 'Footer: explore',
       account: 'Your account',

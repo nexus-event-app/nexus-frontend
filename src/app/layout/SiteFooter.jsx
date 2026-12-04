@@ -20,24 +20,37 @@ function FooterLink({ to, children }) {
   return (
     <Link
       to={to}
-      className="group inline-flex min-h-[2.75rem] items-center gap-1.5 text-brand-100 transition-colors hover:text-white sm:min-h-0 sm:py-1.5"
+      className="group relative inline-flex min-h-[2.75rem] items-center text-brand-100 transition-colors hover:text-white sm:min-h-0 sm:py-1.5"
     >
       {children}
       <Icon
         name="arrow-right"
-        className="h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
+        className="absolute -right-5 h-3.5 w-3.5 -translate-x-1 opacity-0 transition-all duration-200 group-hover:translate-x-0 group-hover:opacity-100"
       />
     </Link>
   )
 }
 
-function ColumnTitle({ children, className }) {
+function ColumnTitle({ centered = false, children }) {
   return (
-    <h2 className={cx('flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-white', className)}>
-      <span aria-hidden="true" className="flex h-4 w-4 items-center justify-center rounded-full bg-white/15">
-        <span className="h-1.5 w-1.5 rounded-full bg-brand-200" />
+    <h2
+      className={cx(
+        'flex items-center text-xs font-bold uppercase tracking-[0.2em] text-white',
+        centered && 'sm:justify-center',
+      )}
+    >
+      <span className={cx('flex items-center gap-2', centered && 'sm:relative sm:-mr-[0.2em]')}>
+        <span
+          aria-hidden="true"
+          className={cx(
+            'flex h-4 w-4 items-center justify-center rounded-full bg-white/15',
+            centered && 'sm:absolute sm:right-full sm:mr-2',
+          )}
+        >
+          <span className="h-1.5 w-1.5 rounded-full bg-brand-200" />
+        </span>
+        {children}
       </span>
-      {children}
     </h2>
   )
 }
@@ -89,7 +102,7 @@ export default function SiteFooter() {
       </section>
 
       <nav aria-label={t('common.footer.exploreLabel')} className="w-fit lg:justify-self-center">
-        <ColumnTitle className="sm:justify-center">{t('common.footer.explore')}</ColumnTitle>
+        <ColumnTitle centered>{t('common.footer.explore')}</ColumnTitle>
         <ul className="mt-3 grid grid-cols-[auto_auto] gap-x-10 sm:gap-x-14">
           {mainNavigation.map((item) => (
             <li key={item.to}>
