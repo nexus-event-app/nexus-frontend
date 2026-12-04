@@ -4,7 +4,7 @@ import { useRequest } from '@/shared/hooks/useRequest'
 import { discussionService } from '../services/discussionService'
 
 const FILTER_KEYS = ['categoria', 'q']
-const FORUM_PAGE_SIZE = 4
+const FORUM_PAGE_SIZE = 10
 
 export function useDiscussionsList() {
   const query = useListQuery(FILTER_KEYS)

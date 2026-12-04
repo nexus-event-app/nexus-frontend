@@ -3,6 +3,7 @@ import { Link } from '@/shared/i18n/router'
 import { useNavigate } from '@/shared/i18n/useNavigate'
 import { commentAnchor } from '@/features/notifications/utils/notificationEntry'
 import { useRequireLogin } from '@/features/auth/hooks/useRequireLogin'
+import ActionMenu from '@/shared/components/ActionMenu'
 import Alert from '@/shared/components/Alert'
 import Avatar from '@/shared/components/Avatar'
 import AuthorLink from '@/features/profile/components/AuthorLink'
@@ -122,6 +123,31 @@ export default function DiscussionArticle({ discussion, commentCount, onChange, 
         </button>
       )}
 
+      {(discussion.demoUrl || discussion.repoUrl) && (
+        <ActionMenu className="mt-5">
+          {discussion.demoUrl && (
+            <a
+              href={discussion.demoUrl}
+              rel="noopener noreferrer nofollow ugc"
+              className="btn btn-secondary inline-flex items-center gap-2"
+            >
+              <Icon name="external" className="h-4 w-4" />
+              {t('forum.detail.demo')}
+            </a>
+          )}
+          {discussion.repoUrl && (
+            <a
+              href={discussion.repoUrl}
+              rel="noopener noreferrer nofollow ugc"
+              className="btn btn-secondary inline-flex items-center gap-2"
+            >
+              <Icon name="code" className="h-4 w-4" />
+              {t('forum.detail.code')}
+            </a>
+          )}
+        </ActionMenu>
+      )}
+
       <footer className="mt-6 flex flex-wrap items-center gap-2 border-t border-slate-200 pt-4">
         <LikeButton
           count={discussion.likesCount}
@@ -153,7 +179,13 @@ export default function DiscussionArticle({ discussion, commentCount, onChange, 
       {editing && (
         <Modal title={t('forum.detail.editTitle')} size="md" onClose={() => setEditing(false)}>
           <DiscussionForm
-            initialValues={{ title: discussion.title, content: discussion.content, category: discussion.category }}
+            initialValues={{
+              title: discussion.title,
+              content: discussion.content,
+              category: discussion.category,
+              demoUrl: discussion.demoUrl ?? '',
+              repoUrl: discussion.repoUrl ?? '',
+            }}
             submitLabel={t('forum.detail.save')}
             onSubmit={handleUpdate}
             onCancel={() => setEditing(false)}

@@ -38,11 +38,14 @@ export const newsCategories = catalog('newsCategories', [
 ])
 
 export const discussionCategories = catalog('discussionCategories', [
-  ['AYUDA_TECNICA', 'Ayuda técnica', 'blue'],
-  ['RECURSOS', 'Recursos', 'green'],
-  ['EXPERIENCIAS', 'Experiencias', 'violet'],
-  ['NETWORKING', 'Networking', 'pink'],
-  ['GENERAL', 'General', 'slate'],
+  ['PRESENTACIONES', 'Presentaciones', 'violet'],
+  ['GENERAL', 'General', 'indigo'],
+  ['EXPERIENCIAS', 'Experiencias', 'amber'],
+  ['NETWORKING', 'Networking', 'green'],
+  ['AYUDA_TECNICA', 'Ayuda técnica', 'red'],
+  ['RECURSOS', 'Recursos', 'blue'],
+  ['PROYECTOS', 'Proyectos', 'pink'],
+  ['PORTFOLIO', 'Portfolio', 'green'],
 ])
 
 export const jobLevels = catalog('jobLevels', [

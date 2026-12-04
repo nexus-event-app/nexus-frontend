@@ -10,6 +10,9 @@ export default {
       GENERAL: 'General',
     },
     discussionCategories: {
+      PRESENTACIONES: 'Presentaciones',
+      PROYECTOS: 'Proyectos',
+      PORTFOLIO: 'Portfolio',
       AYUDA_TECNICA: 'Ayuda técnica',
       RECURSOS: 'Recursos',
       EXPERIENCIAS: 'Experiencias',
@@ -37,6 +40,9 @@ export default {
       GENERAL: 'General',
     },
     discussionCategories: {
+      PRESENTACIONES: 'Presentacions',
+      PROYECTOS: 'Projectes',
+      PORTFOLIO: 'Portfoli',
       AYUDA_TECNICA: 'Ajuda tècnica',
       RECURSOS: 'Recursos',
       EXPERIENCIAS: 'Experiències',
@@ -64,6 +70,9 @@ export default {
       GENERAL: 'General',
     },
     discussionCategories: {
+      PRESENTACIONES: 'Introductions',
+      PROYECTOS: 'Projects',
+      PORTFOLIO: 'Portfolio',
       AYUDA_TECNICA: 'Technical help',
       RECURSOS: 'Resources',
       EXPERIENCIAS: 'Experiences',

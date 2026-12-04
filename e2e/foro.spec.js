@@ -61,31 +61,36 @@ test.describe('Mejor respuesta', () => {
     )
   })
 
-  test('«Nueva discusión» va a la altura de los filtros y las normas a la del número de discusiones', async ({
-    page,
-    isMobile,
-  }) => {
-    test.skip(isMobile, 'En el móvil va todo en una columna')
+  test('los temas van a la izquierda y abren su lista de hilos', async ({ page, api, isMobile }) => {
     await page.goto('/foro')
-    const filters = await page.getByRole('main').getByRole('search').boundingBox()
-    const button = await page.getByRole('main').getByRole('link', { name: 'Nueva discusión' }).boundingBox()
-    const count = await page
-      .getByRole('status')
-      .filter({ hasText: /discusi/ })
-      .boundingBox()
-    const rules = await page.getByRole('complementary', { name: 'Normas del foro' }).boundingBox()
-    expect(button.y).toBeGreaterThanOrEqual(filters.y - 1)
-    expect(button.y + button.height).toBeLessThanOrEqual(filters.y + filters.height + 1)
-    expect(button.x).toBeGreaterThan(filters.x + filters.width)
-    expect(Math.abs(rules.y - count.y)).toBeLessThan(24)
+    const channels = page.getByRole('navigation', { name: 'Temas del foro' })
+    await expect(channels.getByRole('link', { name: 'Todos los temas' })).toHaveAttribute('aria-current', 'page')
+    if (!isMobile) {
+      const nav = await channels.boundingBox()
+      const list = await page.getByRole('region', { name: 'Todos los temas' }).boundingBox()
+      expect(nav.x + nav.width).toBeLessThanOrEqual(list.x)
+    }
+    await channels.getByRole('link', { name: 'Proyectos' }).click()
+    await expect(page).toHaveURL(/\/foro\?categoria=proyectos$/)
+    await expect(page.getByRole('heading', { level: 1 })).toHaveText('Foro: proyectos')
+    await expect(channels.getByRole('link', { name: 'Proyectos' })).toHaveAttribute('aria-current', 'page')
+    await expect(page.getByRole('main').getByRole('link', { name: 'Nueva discusión' })).toHaveAttribute(
+      'href',
+      /\/foro\/nueva\?categoria=proyectos$/,
+    )
+    await expect
+      .poll(() =>
+        api.calls.some((call) => call.path === '/api/discussions' && call.query.get('category') === 'PROYECTOS'),
+      )
+      .toBe(true)
   })
 
-  test('el listado pide cuatro discusiones por página y enseña las normas al lado', async ({ page, api }) => {
+  test('el listado pide diez hilos por página y enseña las normas', async ({ page, api }) => {
     await page.goto('/foro')
     await expect(page.getByRole('complementary', { name: 'Normas del foro' })).toBeVisible()
     await expect(page.getByRole('main').getByRole('search').getByRole('button')).toHaveCount(0)
     await expect
-      .poll(() => api.calls.some((call) => call.path === '/api/discussions' && call.query.get('size') === '4'))
+      .poll(() => api.calls.some((call) => call.path === '/api/discussions' && call.query.get('size') === '10'))
       .toBe(true)
   })
 })

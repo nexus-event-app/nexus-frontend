@@ -61,4 +61,29 @@ describe('DiscussionArticle', () => {
     expect(current.location.pathname).toBe('/login')
     expect(current.location.search).toBe('?redirect=%2Fforo%2F21-por-donde-empiezo')
   })
+
+  it('un proyecto enseña sus enlaces de demo y de código', () => {
+    renderWithProviders(
+      <DiscussionArticle
+        discussion={{
+          ...DISCUSSION,
+          category: 'PROYECTOS',
+          demoUrl: 'https://recetario.example.com',
+          repoUrl: 'https://github.com/ejemplo/recetario',
+        }}
+        commentCount={0}
+        onChange={vi.fn()}
+      />,
+    )
+    expect(screen.getByRole('link', { name: 'Ver demo' })).toHaveAttribute('href', 'https://recetario.example.com')
+    expect(screen.getByRole('link', { name: 'Ver el código' })).toHaveAttribute(
+      'href',
+      'https://github.com/ejemplo/recetario',
+    )
+  })
+
+  it('sin enlaces no sale ningún botón de proyecto', () => {
+    renderWithProviders(<DiscussionArticle discussion={DISCUSSION} commentCount={0} onChange={vi.fn()} />)
+    expect(screen.queryByRole('link', { name: 'Ver demo' })).not.toBeInTheDocument()
+  })
 })

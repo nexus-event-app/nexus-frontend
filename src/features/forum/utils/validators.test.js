@@ -20,6 +20,27 @@ describe('validateDiscussion', () => {
   })
 })
 
+describe('validateDiscussion con enlaces de proyecto', () => {
+  const base = { title: 'Mi primer proyecto', content: 'Lo terminé tras el bootcamp.' }
+
+  it('en Proyectos y Portfolio los enlaces deben empezar por https://', () => {
+    const errors = validateDiscussion({
+      ...base,
+      category: 'PROYECTOS',
+      demoUrl: 'javascript:alert(1)',
+      repoUrl: 'github.com/yo',
+    })
+    expect(Object.keys(errors).sort()).toEqual(['demoUrl', 'repoUrl'])
+    expect(validateDiscussion({ ...base, category: 'PORTFOLIO', demoUrl: 'https://mi-web.dev', repoUrl: '' })).toEqual(
+      {},
+    )
+  })
+
+  it('en los demás temas no se miran los enlaces', () => {
+    expect(validateDiscussion({ ...base, category: 'GENERAL', demoUrl: 'mal' })).toEqual({})
+  })
+})
+
 describe('validateComment', () => {
   it('pide entre 3 y 5000 caracteres', () => {
     expect(validateComment({ content: 'ok' })).toHaveProperty('content')

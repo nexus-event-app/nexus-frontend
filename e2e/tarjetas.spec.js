@@ -28,9 +28,9 @@ test.describe('La flecha de las tarjetas lleva a su página', () => {
     await expect(page).toHaveURL(/\/noticias\/\d+-[^/?]*$/)
   })
 
-  test('discusión del foro', async ({ page }) => {
-    await page.goto('/foro')
-    await clickArrowOf(page, page.getByRole('main').getByRole('article').first())
+  test('discusión del foro en la portada', async ({ page }) => {
+    await page.goto('/')
+    await clickArrowOf(page, page.getByRole('region', { name: 'Nuestro foro' }).getByRole('article').first())
     await expect(page).toHaveURL(/\/foro\/\d+-/)
   })
 

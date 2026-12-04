@@ -1,4 +1,6 @@
+import { useSearchParams } from 'react-router-dom'
 import { useNavigate } from '@/shared/i18n/useNavigate'
+import { discussionCategories } from '@/shared/config/catalogs'
 import VerifyEmailNotice from '@/features/auth/components/VerifyEmailNotice'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import Breadcrumbs from '@/shared/components/Breadcrumbs'
@@ -13,13 +15,21 @@ import { discussionService } from '../services/discussionService'
 import { siteConfig } from '@/shared/config/site'
 import { useI18n } from '@/shared/i18n/useI18n'
 
-const INITIAL_VALUES = { title: '', content: '', category: 'AYUDA_TECNICA' }
+const DEFAULT_CATEGORY = 'AYUDA_TECNICA'
 
 export default function NewDiscussionPage() {
   const { t } = useI18n()
   const navigate = useNavigate()
   const { user } = useAuth()
   const toast = useToast()
+  const [searchParams] = useSearchParams()
+  const initialValues = {
+    title: '',
+    content: '',
+    category: discussionCategories.fromSlug(searchParams.get('categoria')) || DEFAULT_CATEGORY,
+    demoUrl: '',
+    repoUrl: '',
+  }
 
   const handleSubmit = async (payload) => {
     const created = await discussionService.create(payload)
@@ -64,7 +74,7 @@ export default function NewDiscussionPage() {
           <DiscussionForm
             aria-labelledby="new-discussion-form"
             className="mt-5 min-w-0 self-start rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:p-8 lg:col-start-1 lg:row-start-4"
-            initialValues={INITIAL_VALUES}
+            initialValues={initialValues}
             submitLabel={t('forum.new.submit')}
             buttonSize="lg"
             onSubmit={handleSubmit}

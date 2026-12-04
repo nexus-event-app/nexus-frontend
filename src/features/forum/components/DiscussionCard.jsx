@@ -10,19 +10,12 @@ import { useInView } from '@/shared/hooks/useInView'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { excerpt } from '@/shared/utils/text'
+import { channelStyle } from '../config/channels'
 import { authorOf } from '../utils/author'
 
 const EXCERPT_LENGTH = 320
 const POPULAR_REPLIES = 5
 const POPULAR_LIKES = 10
-
-const CATEGORY_STYLES = {
-  AYUDA_TECNICA: { icon: 'code', tile: 'bg-blue-50 text-blue-700 dark:bg-blue-500/15 dark:text-blue-200' },
-  RECURSOS: { icon: 'bookmark', tile: 'bg-green-50 text-green-700 dark:bg-green-500/15 dark:text-green-200' },
-  EXPERIENCIAS: { icon: 'star', tile: 'bg-violet-50 text-violet-700 dark:bg-violet-500/15 dark:text-violet-200' },
-  NETWORKING: { icon: 'users', tile: 'bg-pink-50 text-pink-700 dark:bg-pink-500/15 dark:text-pink-200' },
-  GENERAL: { icon: 'chat', tile: 'bg-slate-100 text-ink-soft' },
-}
 
 function statusOf(discussion) {
   if (discussion.acceptedCommentId) return { key: 'resolved', tone: 'green', icon: 'check-circle' }
@@ -37,7 +30,7 @@ export default function DiscussionCard({ discussion, headingLevel = 'h3' }) {
   const { t } = useI18n()
   const Heading = headingLevel
   const [ref, inView] = useInView()
-  const category = CATEGORY_STYLES[discussion.category] ?? CATEGORY_STYLES.GENERAL
+  const category = channelStyle(discussion.category)
   const status = statusOf(discussion)
   const author = authorOf(discussion, t)
 

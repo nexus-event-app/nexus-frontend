@@ -4,13 +4,16 @@ export default {
     user: 'Usuario',
     deletedAccount: 'Cuenta eliminada',
     list: {
+      pickTitle: 'Elige un hilo para leerlo',
+      pickText: 'Toca cualquier hilo de la lista y se abrirá aquí, con sus respuestas.',
       seoTitle: 'Foro de programación para principiantes',
       eyebrow: 'Pregunta y comparte',
       heading: 'Foro',
       categoryHeading: 'Foro: {category}',
       seoDescription:
-        'Preguntas, recursos y experiencias de la comunidad tech junior. Resuelve tus dudas y ayuda a otras personas a crecer.',
-      description: 'Resuelve tus dudas, comparte lo que aprendes y ayuda a otras personas que empiezan como tú.',
+        'Foro de la comunidad tech junior: presentaciones, proyectos, portfolio, ayuda técnica y recursos para conseguir tu primer empleo tech.',
+      description:
+        'Preséntate, comparte tus proyectos y tu portfolio, resuelve tus dudas y encuentra recursos para tu primer empleo tech.',
       newDiscussion: 'Nueva discusión',
       searchLabel: 'Buscar discusiones',
       searchPlaceholder: 'Buscar en el foro…',
@@ -23,6 +26,11 @@ export default {
       createFirst: 'Crear la primera discusión',
       count_one: '{count} discusión',
       count_other: '{count} discusiones',
+    },
+    channels: {
+      label: 'Temas del foro',
+      all: 'Todos los temas',
+      groups: { community: 'Comunidad', learn: 'Aprender', showcase: 'Escaparate' },
     },
     filter: { label: 'Filtrar discusiones por categoría', all: 'Todas' },
     card: {
@@ -48,6 +56,11 @@ export default {
       held: 'Gracias. Tu discusión la revisará el equipo antes de publicarse.',
     },
     detail: {
+      moreIn: 'Más hilos de {channel}',
+      backTo: 'Volver a {channel}',
+      demo: 'Ver demo',
+      code: 'Ver el código',
+      links: 'Enlaces del proyecto',
       heldTitle: 'Pendiente de revisión',
       heldText:
         'Contiene palabras que el equipo revisa a mano. De momento solo la ves tú: se publicará en cuanto la aprueben.',
@@ -72,6 +85,9 @@ export default {
       unliked: 'Has quitado tu me gusta.',
     },
     form: {
+      demoUrl: 'Enlace a la demo (opcional)',
+      repoUrl: 'Enlace al código (opcional)',
+      linksHint: 'Empieza por https://, por ejemplo tu web o tu repositorio de GitHub.',
       title: 'Título',
       titlePlaceholder: 'Resume tu duda o tema en una frase',
       category: 'Categoría',
@@ -110,6 +126,7 @@ export default {
       unacceptedToast: 'La discusión vuelve a estar sin resolver.',
     },
     validation: {
+      link: 'El enlace debe empezar por https:// y ser una dirección web válida.',
       title: 'El título debe tener entre 5 y 200 caracteres.',
       content: 'El contenido debe tener entre 10 y 10.000 caracteres.',
       category: 'Elige una categoría.',
@@ -141,13 +158,16 @@ export default {
     user: 'Usuari',
     deletedAccount: 'Compte eliminat',
     list: {
+      pickTitle: 'Tria un fil per llegir-lo',
+      pickText: 'Toca qualsevol fil de la llista i s’obrirà aquí, amb les respostes.',
       seoTitle: 'Fòrum de programació per a principiants',
       eyebrow: 'Pregunta i comparteix',
       heading: 'Fòrum',
       categoryHeading: 'Fòrum: {category}',
       seoDescription:
-        'Preguntes, recursos i experiències de la comunitat tech júnior. Resol els teus dubtes i ajuda altres persones a créixer.',
-      description: 'Resol els teus dubtes, comparteix el que aprens i ajuda altres persones que comencen com tu.',
+        'Fòrum de la comunitat tech junior: presentacions, projectes, portfoli, ajuda tècnica i recursos per aconseguir la teva primera feina tech.',
+      description:
+        'Presenta’t, comparteix els teus projectes i el teu portfoli, resol els dubtes i troba recursos per a la teva primera feina tech.',
       newDiscussion: 'Nova discussió',
       searchLabel: 'Cerca discussions',
       searchPlaceholder: 'Cerca al fòrum…',
@@ -160,6 +180,11 @@ export default {
       createFirst: 'Crea la primera discussió',
       count_one: '{count} discussió',
       count_other: '{count} discussions',
+    },
+    channels: {
+      label: 'Temes del fòrum',
+      all: 'Tots els temes',
+      groups: { community: 'Comunitat', learn: 'Aprendre', showcase: 'Aparador' },
     },
     filter: { label: 'Filtra les discussions per categoria', all: 'Totes' },
     card: {
@@ -185,6 +210,11 @@ export default {
       held: 'Gràcies. L’equip revisarà la teva discussió abans de publicar-la.',
     },
     detail: {
+      moreIn: 'Més fils de {channel}',
+      backTo: 'Torna a {channel}',
+      demo: 'Veure la demo',
+      code: 'Veure el codi',
+      links: 'Enllaços del projecte',
       heldTitle: 'Pendent de revisió',
       heldText: 'Conté paraules que l’equip revisa a mà. De moment només la veus tu: es publicarà quan l’aprovin.',
       back: 'Torna al fòrum',
@@ -208,6 +238,9 @@ export default {
       unliked: 'Has tret el teu m’agrada.',
     },
     form: {
+      demoUrl: 'Enllaç a la demo (opcional)',
+      repoUrl: 'Enllaç al codi (opcional)',
+      linksHint: 'Comença per https://, per exemple la teva web o el teu repositori de GitHub.',
       title: 'Títol',
       titlePlaceholder: 'Resumeix el teu dubte o tema en una frase',
       category: 'Categoria',
@@ -246,6 +279,7 @@ export default {
       unacceptedToast: 'La discussió torna a estar sense resoldre.',
     },
     validation: {
+      link: 'L’enllaç ha de començar per https:// i ser una adreça web vàlida.',
       title: 'El títol ha de tenir entre 5 i 200 caràcters.',
       content: 'El contingut ha de tenir entre 10 i 10.000 caràcters.',
       category: 'Tria una categoria.',
@@ -278,14 +312,16 @@ export default {
     user: 'User',
     deletedAccount: 'Deleted account',
     list: {
+      pickTitle: 'Pick a thread to read it',
+      pickText: 'Tap any thread in the list and it will open here with its replies.',
       seoTitle: 'Programming forum for beginners',
       eyebrow: 'Ask and share',
       heading: 'Forum',
       categoryHeading: 'Forum: {category}',
       seoDescription:
-        'Questions, resources and experiences from the junior tech community. Get your questions answered and help others grow.',
+        'Junior tech community forum: introductions, projects, portfolios, tech help and resources to land your first tech job.',
       description:
-        'Get your questions answered, share what you learn and help other people who are starting out like you.',
+        'Introduce yourself, share your projects and portfolio, get answers and find resources for your first tech job.',
       newDiscussion: 'New discussion',
       searchLabel: 'Search discussions',
       searchPlaceholder: 'Search the forum…',
@@ -298,6 +334,11 @@ export default {
       createFirst: 'Start the first discussion',
       count_one: '{count} discussion',
       count_other: '{count} discussions',
+    },
+    channels: {
+      label: 'Forum topics',
+      all: 'All topics',
+      groups: { community: 'Community', learn: 'Learn', showcase: 'Showcase' },
     },
     filter: { label: 'Filter discussions by category', all: 'All' },
     card: {
@@ -323,6 +364,11 @@ export default {
       held: 'Thanks. The team will review your discussion before it’s published.',
     },
     detail: {
+      moreIn: 'More threads in {channel}',
+      backTo: 'Back to {channel}',
+      demo: 'See demo',
+      code: 'See the code',
+      links: 'Project links',
       heldTitle: 'Pending review',
       heldText:
         'It contains words the team reviews by hand. For now only you can see it: it will be published once approved.',
@@ -346,6 +392,9 @@ export default {
       unliked: 'You removed your like.',
     },
     form: {
+      demoUrl: 'Demo link (optional)',
+      repoUrl: 'Code link (optional)',
+      linksHint: 'Starts with https://, for example your website or your GitHub repository.',
       title: 'Title',
       titlePlaceholder: 'Sum up your question or topic in one sentence',
       category: 'Category',
@@ -384,6 +433,7 @@ export default {
       unacceptedToast: 'The discussion is unsolved again.',
     },
     validation: {
+      link: 'The link must start with https:// and be a valid web address.',
       title: 'The title must be between 5 and 200 characters.',
       content: 'The content must be between 10 and 10,000 characters.',
       category: 'Choose a category.',

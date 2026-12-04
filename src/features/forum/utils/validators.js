@@ -1,6 +1,9 @@
 import { translate } from '@/shared/i18n/translate'
+import { isShowcase } from '../config/channels'
 
-export function validateDiscussion({ title, content, category }) {
+const LINK_PATTERN = /^https:\/\/[^\s/]+\.[^\s/]+(\/\S*)?$/
+
+export function validateDiscussion({ title, content, category, demoUrl = '', repoUrl = '' }) {
   const errors = {}
   const titleLength = title.trim().length
   const contentLength = content.trim().length
@@ -9,6 +12,10 @@ export function validateDiscussion({ title, content, category }) {
     errors.content = translate('forum.validation.content')
   }
   if (!category) errors.category = translate('forum.validation.category')
+  if (isShowcase(category)) {
+    if (demoUrl.trim() && !LINK_PATTERN.test(demoUrl.trim())) errors.demoUrl = translate('forum.validation.link')
+    if (repoUrl.trim() && !LINK_PATTERN.test(repoUrl.trim())) errors.repoUrl = translate('forum.validation.link')
+  }
   return errors
 }
 
