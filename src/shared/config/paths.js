@@ -20,6 +20,7 @@ export const paths = {
   learning: '/rutas',
   learningPath: (id) => `/rutas/${id}`,
   glossary: '/glosario',
+  game: '/la-c-de-commit',
   guides: '/guias',
   guideDetail: (guide) => `/guias/${guide.slug}`,
   events: '/eventos',

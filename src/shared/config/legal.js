@@ -9,5 +9,5 @@ export const legalConfig = {
   address: env('VITE_LEGAL_ADDRESS'),
   email: env('VITE_LEGAL_EMAIL'),
   hostingProvider: env('VITE_LEGAL_HOSTING_PROVIDER'),
-  lastUpdated: '4 de diciembre de 2026',
+  lastUpdated: '1 de diciembre de 2026',
 }
