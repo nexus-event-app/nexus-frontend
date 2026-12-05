@@ -1,0 +1,609 @@
+import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
+import Icon from '@/shared/components/Icon'
+import { LogoMark } from '@/shared/components/Logo'
+import ShareButton from '@/shared/components/ShareButton'
+import { countEvent } from '@/shared/analytics/pageViews'
+import { useI18n } from '@/shared/i18n/useI18n'
+import { cx } from '@/shared/utils/classNames'
+import { LEVEL_IDS, questionsFor } from '../data/levels'
+import { useGameProgress } from '../hooks/useGameProgress'
+import { useSpeech } from '../hooks/useSpeech'
+import {
+  HOURGLASS_SECONDS,
+  MODES,
+  SECONDS_PER_LETTER,
+  currentIndex,
+  gameReducer,
+  isOpen,
+  openIndexes,
+  neededToPass,
+  startGame,
+  summarize,
+  verdictOf,
+} from '../utils/letterGame'
+import { playCorrectSound, playMoveSound, playWrongSound } from '../utils/sounds'
+import Hourglass from './Hourglass'
+import Keyboard3D from './Keyboard3D'
+import QuestionCard, { PRIMARY_BUTTON, SECONDARY_BUTTON } from './QuestionCard'
+
+const TICK = 100
+const FLIGHT_TIME = 700
+const REVEAL_STEP = 420
+function prefersReducedMotion() {
+  return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
+}
+
+function firstOpenLevel(passed) {
+  return LEVEL_IDS.find((id) => !passed.includes(id)) ?? LEVEL_IDS.at(-1)
+}
+
+function px(frame) {
+  return Object.fromEntries(
+    Object.entries(frame).map(([key, value]) => [
+      key,
+      typeof value === 'number' && key !== 'offset' ? `${value}px` : value,
+    ]),
+  )
+}
+
+function flightFrames(from, to) {
+  const square = Math.min(from.height, 7.5 * 16)
+  return [
+    { left: from.left, top: from.top, width: from.width, height: from.height, transform: 'perspective(40rem)' },
+    {
+      offset: 0.3,
+      left: from.left + from.width / 2 - square / 2,
+      top: from.top + from.height / 2 - square / 2,
+      width: square,
+      height: square,
+      transform: 'perspective(40rem) rotateX(-18deg) rotateY(24deg) translateZ(3rem)',
+    },
+    {
+      left: to.left,
+      top: to.top,
+      width: to.width,
+      height: to.height,
+      transform: 'perspective(40rem) rotateX(36deg) rotateY(0) translateZ(0)',
+    },
+  ].map(px)
+}
+
+function Switch({ id, label, help, checked, onChange }) {
+  return (
+    <p className="flex items-center justify-between gap-4">
+      <span>
+        <span id={`${id}-label`} className="block font-semibold text-ink">
+          {label}
+        </span>
+        <span id={`${id}-help`} className="block text-sm text-ink-muted">
+          {help}
+        </span>
+      </span>
+      <button
+        type="button"
+        role="switch"
+        aria-checked={checked}
+        aria-labelledby={`${id}-label`}
+        aria-describedby={`${id}-help`}
+        onClick={() => onChange(!checked)}
+        className="relative inline-flex h-11 w-14 shrink-0 items-center justify-center rounded-full"
+      >
+        <span
+          aria-hidden="true"
+          className={cx(
+            'h-7 w-12 rounded-full transition-colors',
+            checked ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-600',
+          )}
+        />
+        <span
+          aria-hidden="true"
+          className={cx(
+            'absolute left-2 top-1/2 h-5 w-5 -translate-y-1/2 rounded-full bg-white shadow transition-transform',
+            checked && 'translate-x-5',
+          )}
+        />
+      </button>
+    </p>
+  )
+}
+
+function Pill({ tone, children }) {
+  return (
+    <li className="inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-slate-200 bg-surface px-4 font-bold text-ink shadow-card">
+      {children}
+      <span aria-hidden="true" className={cx('order-first grid h-6 w-6 place-items-center rounded-full', tone)} />
+    </li>
+  )
+}
+
+export default function LetterGame() {
+  const { t, lang } = useI18n()
+  const { passed, markPassed } = useGameProgress()
+  const speech = useSpeech(lang)
+  const { speak, stop } = speech
+  const [levelId, setLevelId] = useState(() => firstOpenLevel(passed))
+  const [mode, setMode] = useState(MODES[0])
+  const [voice, setVoice] = useState(false)
+  const [sounds, setSounds] = useState(true)
+  const [playing, setPlaying] = useState(false)
+  const [landed, setLanded] = useState({})
+  const [flight, setFlight] = useState(null)
+  const [revealed, setRevealed] = useState(0)
+  const [reviewing, setReviewing] = useState(null)
+  const [flipped, setFlipped] = useState(null)
+  const lastCardRect = useRef(null)
+  const [reducedMotion] = useState(prefersReducedMotion)
+  const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
+  const [game, dispatch] = useReducer(gameReducer, undefined, () => startGame([], MODES[0]))
+  const cardRef = useRef(null)
+  const boardRef = useRef(null)
+  const flightRef = useRef(null)
+  const keyElements = useRef(new Map())
+  const shownRef = useRef(null)
+  const countedRef = useRef(false)
+
+  const finished = playing && game.finished
+  const index = currentIndex(game)
+  const choosing = playing && !finished && game.choosing
+  const question = playing && !finished && !game.choosing ? questions[index] : null
+  const entry = question ? game.entries[index] : null
+  const hint = question ? t(`game.hint.${question.hint}`, { letter: question.letter }) : ''
+  const totals = summarize(questions, game.entries)
+  const needed = neededToPass(questions.length)
+  const revealCount = reducedMotion ? questions.length : revealed
+  const revealDone = finished && revealCount >= questions.length
+  const passedLevel = revealDone && totals.correct >= needed
+  const nextLevel = LEVEL_IDS[LEVEL_IDS.indexOf(levelId) + 1]
+
+  const land = useCallback((position) => setLanded((current) => ({ ...current, [position]: Date.now() })), [])
+
+  const keyRef = useCallback((letter, element) => {
+    if (element) keyElements.current.set(letter, element)
+    else keyElements.current.delete(letter)
+  }, [])
+
+  useEffect(() => {
+    if (!playing || finished || choosing || speech.speaking) return undefined
+    let last = Date.now()
+    const timer = setInterval(() => {
+      const now = Date.now()
+      dispatch({ type: 'tick', elapsed: now - last })
+      last = now
+    }, TICK)
+    return () => clearInterval(timer)
+  }, [playing, finished, choosing, speech.speaking])
+
+  useLayoutEffect(() => {
+    if (!playing) return
+    const { index: previous, turn } = shownRef.current ?? {}
+    if (turn === game.turn) return
+    shownRef.current = { index: game.finished || game.choosing ? null : currentIndex(game), turn: game.turn }
+    if (previous === undefined || previous === null) return
+    if (sounds) playMoveSound()
+    const target = keyElements.current.get(questions[previous]?.letter)
+    const from = cardRef.current?.getBoundingClientRect() ?? lastCardRect.current
+    const to = target?.getBoundingClientRect()
+    const canFly = from && to && typeof target.animate === 'function' && !prefersReducedMotion()
+    if (!canFly) {
+      land(previous)
+      return
+    }
+    const sent = game.entries[previous]
+    setFlight((current) => {
+      if (current) land(current.index)
+      return { index: previous, text: sent.status === 'answered' ? sent.answer : '', from, to, turn: game.turn }
+    })
+  }, [game, playing, questions, land, sounds])
+
+  useLayoutEffect(() => {
+    if (cardRef.current) lastCardRect.current = cardRef.current.getBoundingClientRect()
+  })
+
+  useLayoutEffect(() => {
+    const element = flightRef.current
+    if (!flight || !element) return undefined
+    const animation = element.animate(flightFrames(flight.from, flight.to), {
+      duration: FLIGHT_TIME,
+      easing: 'cubic-bezier(0.55, 0, 0.25, 1)',
+      fill: 'forwards',
+    })
+    animation.onfinish = () => {
+      land(flight.index)
+      setFlight(null)
+    }
+    return () => {
+      animation.onfinish = null
+      animation.cancel()
+    }
+  }, [flight, land])
+
+  useEffect(() => {
+    if (!question) return
+    if (voice) speak({ src: question.audio, text: `${hint}. ${question.text}` })
+  }, [game.turn, question, hint, voice, speak])
+
+  useEffect(() => {
+    if (!choosing) return
+    const [first] = openIndexes(game)
+    keyElements.current.get(questions[first]?.letter)?.querySelector('button')?.focus({ preventScroll: true })
+  }, [choosing, game, questions])
+
+  useEffect(() => {
+    if (!finished) return undefined
+    stop()
+    if (reducedMotion) return undefined
+    const timer = setInterval(() => {
+      setRevealed((count) => {
+        if (count + 1 >= questions.length) clearInterval(timer)
+        return Math.min(questions.length, count + 1)
+      })
+    }, REVEAL_STEP)
+    return () => clearInterval(timer)
+  }, [finished, questions.length, stop, reducedMotion])
+
+  useEffect(() => {
+    if (!finished || !sounds || reducedMotion || revealed === 0) return
+    const position = revealed - 1
+    const verdict = verdictOf(questions[position], game.entries[position])
+    if (verdict === 'correct') playCorrectSound()
+    if (verdict === 'wrong') playWrongSound()
+  }, [finished, sounds, reducedMotion, revealed, questions, game.entries])
+
+  useEffect(() => {
+    if (!revealDone || countedRef.current) return
+    countedRef.current = true
+    if (passedLevel) markPassed(levelId)
+    countEvent(`c-de-commit-${passedLevel ? 'supera' : 'no-supera'}-${levelId}-${mode}`)
+  }, [revealDone, passedLevel, levelId, mode, markPassed])
+
+  const start = (nextLevelId = levelId) => {
+    const nextQuestions = questionsFor(lang, nextLevelId)
+    countedRef.current = false
+    shownRef.current = null
+    countEvent(`c-de-commit-empieza-${nextLevelId}-${mode}`)
+    speech.unlock()
+    setLevelId(nextLevelId)
+    setLanded({})
+    setFlight(null)
+    setRevealed(0)
+    setReviewing(null)
+    setFlipped(null)
+    dispatch({ type: 'start', questions: nextQuestions, mode })
+    setPlaying(true)
+    const reduce = prefersReducedMotion()
+    requestAnimationFrame(() =>
+      boardRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }),
+    )
+  }
+
+  const pickKey = (letter) => {
+    if (flipped !== letter) {
+      setFlipped(letter)
+      return
+    }
+    setFlipped(null)
+    dispatch({ type: 'pick', index: questions.findIndex((item) => item.letter === letter) })
+  }
+
+  const finishGame = () => {
+    stop()
+    dispatch({ type: 'finish' })
+  }
+
+  const keys = questions.map((item, position) => {
+    const itemEntry = game.entries[position]
+    const verdict = verdictOf(item, itemEntry)
+    const isRevealed = finished && position < revealCount
+    const hasLanded = Boolean(landed[position])
+    let look = 'empty'
+    let state = 'empty'
+    if (isRevealed) {
+      look = verdict
+      state = verdict
+    } else if (playing && itemEntry?.status === 'answered') {
+      state = 'answered'
+      if (hasLanded) look = 'answered'
+    } else if (playing && itemEntry?.status === 'skipped' && hasLanded) {
+      look = 'blank'
+      state = 'blank'
+    }
+    return {
+      letter: item.letter,
+      look,
+      state,
+      answer: playing && itemEntry?.status === 'answered' && (hasLanded || isRevealed) ? itemEntry.answer : '',
+      landing: hasLanded && flight === null && !finished && landed[position] === Math.max(...Object.values(landed)),
+      revealing: isRevealed && !revealDone,
+      reviewable: revealDone && verdict !== 'correct',
+      pickable: choosing && isOpen(itemEntry),
+      flipped: choosing && flipped === item.letter,
+    }
+  })
+
+  const reviewLetters = keys.filter((item) => item.reviewable).map((item) => item.letter)
+  const reviewIndex = questions.findIndex((item) => item.letter === reviewing)
+  const reviewQuestion = reviewIndex === -1 ? null : questions[reviewIndex]
+  const reviewEntry = reviewIndex === -1 ? null : game.entries[reviewIndex]
+  const moveReview = (step) => {
+    const position = reviewLetters.indexOf(reviewing)
+    setReviewing(reviewLetters[(position + step + reviewLetters.length) % reviewLetters.length])
+  }
+
+  const levelLabel = t(`game.levels.${levelId}`)
+
+  return (
+    <section
+      ref={boardRef}
+      aria-labelledby="game-board"
+      className="mx-auto mt-8 grid w-full max-w-6xl scroll-mt-24 grid-cols-[minmax(0,1fr)] justify-items-center gap-8"
+    >
+      <h2 id="game-board" className="sr-only">
+        {t('game.board', { level: levelLabel })}
+      </h2>
+
+      {!playing && (
+        <article className="grid w-full max-w-2xl gap-5 rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:p-8">
+          <header className="flex flex-wrap items-center justify-between gap-3">
+            <h3 className="text-2xl font-bold text-ink">{t('game.rules.title')}</h3>
+            <p className="inline-flex min-h-[2.25rem] items-center rounded-full bg-accent-soft px-3 text-sm font-bold text-accent-strong">
+              {t('game.rules.level', { level: levelLabel })}
+            </p>
+          </header>
+          <ol className="grid gap-3 text-ink-soft">
+            {[
+              t('game.rules.letters', { count: questions.length }),
+              t('game.rules.answer'),
+              t('game.rules.time', { seconds: SECONDS_PER_LETTER, warning: HOURGLASS_SECONDS }),
+              t('game.rules.round', { warning: HOURGLASS_SECONDS }),
+              t('game.rules.reveal'),
+              nextLevel
+                ? t('game.rules.pass', { needed, total: questions.length, level: t(`game.levels.${nextLevel}`) })
+                : t('game.rules.passLast', { needed, total: questions.length }),
+            ].map((rule, position) => (
+              <li key={rule} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 leading-relaxed">
+                <span
+                  aria-hidden="true"
+                  className="grid h-7 w-7 place-items-center rounded-lg bg-accent-soft text-sm font-bold text-accent-strong"
+                >
+                  {position + 1}
+                </span>
+                {rule}
+              </li>
+            ))}
+          </ol>
+          <fieldset className="grid gap-2 border-t border-slate-200 pt-5">
+            <legend className="float-left mb-3 w-full text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
+              {t('game.rules.mode')}
+            </legend>
+            <ul className="grid gap-2 sm:grid-cols-2">
+              {MODES.map((item) => (
+                <li key={item}>
+                  <label
+                    className={cx(
+                      'flex min-h-[3.5rem] cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-600/30',
+                      mode === item ? 'border-brand-600 bg-accent-soft' : 'border-slate-200 hover:border-accent-line',
+                    )}
+                  >
+                    <input
+                      type="radio"
+                      name="game-mode"
+                      value={item}
+                      checked={mode === item}
+                      onChange={() => setMode(item)}
+                      className="h-5 w-5 accent-brand-600"
+                    />
+                    <span>
+                      <span className="block font-bold text-ink">{t(`game.rules.modes.${item}.name`)}</span>
+                      <span className="block text-sm text-ink-muted">{t(`game.rules.modes.${item}.text`)}</span>
+                    </span>
+                  </label>
+                </li>
+              ))}
+            </ul>
+          </fieldset>
+          {speech.supported && (
+            <Switch
+              id="game-voice"
+              label={t('game.rules.voiceLabel')}
+              help={t('game.rules.voiceHelp')}
+              checked={voice}
+              onChange={setVoice}
+            />
+          )}
+          <Switch
+            id="game-sounds"
+            label={t('game.rules.soundsLabel')}
+            help={t('game.rules.soundsHelp')}
+            checked={sounds}
+            onChange={setSounds}
+          />
+          <menu className="flex flex-wrap items-center justify-between gap-3">
+            <li>
+              <ShareButton title={t('game.title')} text={t('game.share.invite')} />
+            </li>
+            <li>
+              <button type="button" onClick={() => start()} className={cx(PRIMARY_BUTTON, 'min-h-[3.25rem] text-lg')}>
+                <Icon name="play" className="h-5 w-5" />
+                {t('game.rules.start')}
+              </button>
+            </li>
+          </menu>
+        </article>
+      )}
+
+      {question && (
+        <article
+          ref={cardRef}
+          className="grid w-full max-w-2xl grid-cols-[minmax(0,1fr)_auto] items-center gap-x-2 sm:gap-x-6"
+        >
+          <QuestionCard
+            key={game.turn}
+            question={question}
+            hint={hint}
+            speech={speech}
+            onAnswer={(text) => dispatch({ type: 'answer', text })}
+            onSkip={() => dispatch({ type: 'skip' })}
+          />
+          <Hourglass remaining={entry.remaining} running={!speech.speaking} />
+        </article>
+      )}
+
+      {finished && (
+        <article aria-live="polite" className="grid w-full max-w-2xl justify-items-center gap-4 text-center">
+          {revealDone && (
+            <>
+              <h3 className="text-3xl font-bold text-ink">
+                {passedLevel ? t('game.result.passed') : t('game.result.almost')}
+              </h3>
+              <ul className="flex flex-wrap justify-center gap-2">
+                <Pill tone="bg-emerald-700">{t('game.correctCount', { count: totals.correct })}</Pill>
+                <Pill tone="bg-orange-700">{t('game.wrongCount', { count: totals.wrong })}</Pill>
+                <li className="inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-slate-200 bg-surface pl-1.5 pr-4 font-bold text-ink shadow-card">
+                  <LogoMark className="h-7 w-7" />
+                  {t('game.blankCount', { count: totals.blank })}
+                </li>
+              </ul>
+              <p className="text-ink-muted">
+                {passedLevel
+                  ? nextLevel
+                    ? t('game.result.unlocked', { level: t(`game.levels.${nextLevel}`) })
+                    : t('game.result.allDone')
+                  : t('game.result.needed', { needed })}
+              </p>
+              <menu className="flex flex-wrap justify-center gap-2">
+                {passedLevel && nextLevel && (
+                  <li>
+                    <button type="button" onClick={() => start(nextLevel)} className={PRIMARY_BUTTON}>
+                      {t('game.result.playNext', { level: t(`game.levels.${nextLevel}`) })}
+                    </button>
+                  </li>
+                )}
+                <li>
+                  <button
+                    type="button"
+                    onClick={() => start(levelId)}
+                    className={passedLevel && nextLevel ? SECONDARY_BUTTON : PRIMARY_BUTTON}
+                  >
+                    {t('game.result.retry')}
+                  </button>
+                </li>
+                <li>
+                  <ShareButton
+                    title={t('game.title')}
+                    text={t('game.share.score', { correct: totals.correct, total: questions.length })}
+                  />
+                </li>
+              </menu>
+              {reviewQuestion ? (
+                <aside
+                  aria-label={t('game.review.letter', { letter: reviewQuestion.letter })}
+                  className="grid w-full animate-card-in gap-3 rounded-3xl border border-slate-200 bg-surface p-5 text-left shadow-pop"
+                >
+                  <header className="flex items-start justify-between gap-3">
+                    <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.16em] text-accent">
+                      <span
+                        aria-hidden="true"
+                        className="grid h-10 w-10 place-items-center rounded-xl bg-brand-600 text-xl tracking-normal text-white"
+                      >
+                        {reviewQuestion.letter}
+                      </span>
+                      {t(`game.hint.${reviewQuestion.hint}`, { letter: reviewQuestion.letter })}
+                    </p>
+                    <button
+                      type="button"
+                      aria-label={t('game.review.close')}
+                      onClick={() => setReviewing(null)}
+                      className="grid h-11 w-11 shrink-0 place-items-center rounded-full text-ink-muted transition-colors hover:bg-canvas hover:text-ink"
+                    >
+                      <Icon name="close" className="h-5 w-5" />
+                    </button>
+                  </header>
+                  <p className="text-lg leading-snug text-ink">{reviewQuestion.text}</p>
+                  <p className="text-ink-muted">
+                    {reviewEntry?.status === 'answered' ? (
+                      <>
+                        {t('game.review.yours')} <s>{reviewEntry.answer}</s>
+                      </>
+                    ) : (
+                      t('game.review.blank')
+                    )}
+                  </p>
+                  <p className="text-lg text-ink">
+                    {t('game.review.answer')}{' '}
+                    <strong className="rounded-lg bg-emerald-50 px-2 py-0.5 font-bold text-emerald-800 dark:bg-emerald-950 dark:text-emerald-200">
+                      {reviewQuestion.solution}
+                    </strong>
+                  </p>
+                  {reviewLetters.length > 1 && (
+                    <menu className="flex justify-between gap-2">
+                      <li>
+                        <button type="button" onClick={() => moveReview(-1)} className={SECONDARY_BUTTON}>
+                          <Icon name="arrow-left" className="h-4 w-4" />
+                          {
+                            reviewLetters[
+                              (reviewLetters.indexOf(reviewing) - 1 + reviewLetters.length) % reviewLetters.length
+                            ]
+                          }
+                        </button>
+                      </li>
+                      <li>
+                        <button type="button" onClick={() => moveReview(1)} className={SECONDARY_BUTTON}>
+                          {reviewLetters[(reviewLetters.indexOf(reviewing) + 1) % reviewLetters.length]}
+                          <Icon name="arrow-right" className="h-4 w-4" />
+                        </button>
+                      </li>
+                    </menu>
+                  )}
+                </aside>
+              ) : (
+                reviewLetters.length > 0 && (
+                  <p className="flex items-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-sm font-semibold text-accent-strong">
+                    <Icon name="eye" className="h-5 w-5 shrink-0" />
+                    {t('game.review.hint')}
+                  </p>
+                )
+              )}
+            </>
+          )}
+        </article>
+      )}
+
+      <Keyboard3D
+        keys={keys}
+        reviewing={reviewing}
+        onReview={setReviewing}
+        onPick={pickKey}
+        keyRef={keyRef}
+        className="w-full"
+      />
+
+      {playing && !finished && (
+        <button
+          type="button"
+          onClick={finishGame}
+          className="inline-flex min-h-[2.75rem] items-center gap-1.5 rounded-full border-2 border-slate-200 bg-surface px-4 text-sm font-bold text-ink transition-colors hover:border-red-300 hover:text-red-700 dark:border-slate-600 dark:hover:border-red-400 dark:hover:text-red-300"
+        >
+          <Icon name="close" className="h-4 w-4" />
+          {t('game.endGame')}
+        </button>
+      )}
+
+      {flight && (
+        <span
+          ref={flightRef}
+          aria-hidden="true"
+          className={cx(
+            'pointer-events-none fixed left-0 top-0 z-50 grid place-items-center overflow-hidden rounded-2xl p-2 text-center font-bold shadow-pop',
+            flight.text ? 'border-2 border-accent-line bg-surface text-ink' : 'bg-transparent',
+          )}
+        >
+          {flight.text ? (
+            <span className="line-clamp-2 break-all">{flight.text}</span>
+          ) : (
+            <LogoMark className="h-full w-full" />
+          )}
+        </span>
+      )}
+    </section>
+  )
+}

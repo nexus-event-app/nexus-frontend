@@ -55,6 +55,15 @@ export default {
       benefitForum: 'Pregunta y responde en el foro',
       join: 'Crear mi cuenta',
     },
+    game: {
+      eyebrow: 'Aprende jugando',
+      title: 'Repasa conceptos jugando',
+      description:
+        'Pon a prueba lo que sabes de programación con La C de commit: rellena un teclado 3D con una pregunta por letra, en tres niveles.',
+      examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
+      features: { letters: 'Una pregunta por letra', voice: 'Con voz', free: 'Gratis y sin registro' },
+      cta: 'Jugar a La C de commit',
+    },
     guides: {
       eyebrow: 'Guías rápidas',
       title: 'Aprende algo nuevo cada día',
@@ -174,6 +183,15 @@ export default {
       benefitForum: 'Pregunta i respon al fòrum',
       join: 'Crear el meu compte',
     },
+    game: {
+      eyebrow: 'Aprèn jugant',
+      title: 'Repassa conceptes jugant',
+      description:
+        'Posa a prova el que saps de programació amb La C de commit: omple un teclat 3D amb una pregunta per lletra, en tres nivells.',
+      examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
+      features: { letters: 'Una pregunta per lletra', voice: 'Amb veu', free: 'Gratuït i sense registre' },
+      cta: 'Juga a La C de commit',
+    },
     guides: {
       eyebrow: 'Guies ràpides',
       title: 'Aprèn una cosa nova cada dia',
@@ -292,6 +310,15 @@ export default {
       benefitJobs: 'Save jobs to review later',
       benefitForum: 'Ask and answer in the forum',
       join: 'Create my account',
+    },
+    game: {
+      eyebrow: 'Learn by playing',
+      title: 'Review concepts by playing',
+      description:
+        'Test what you know about coding with C is for Commit: fill a 3D keyboard with one question per letter, across three levels.',
+      examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
+      features: { letters: 'One question per letter', voice: 'With voice', free: 'Free, no sign-up' },
+      cta: 'Play C is for Commit',
     },
     guides: {
       eyebrow: 'Quick guides',

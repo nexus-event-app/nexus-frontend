@@ -6,6 +6,7 @@ import contact from './contact'
 import errors from './errors'
 import events from './events'
 import forum from './forum'
+import game from './game'
 import glossary from './glossary'
 import guides from './guides'
 import home from './home'
@@ -37,6 +38,7 @@ const modules = {
   contact,
   notifications,
   learning,
+  game,
   glossary,
   guides,
   reports,

@@ -134,6 +134,25 @@ export default {
             transform: 'translate3d(0, 0, var(--depth)) rotateX(6deg) rotateY(-8deg) rotateZ(var(--tilt))',
           },
         },
+        'key-land': {
+          '0%': { opacity: '0', transform: 'translateZ(2.5rem) scale(1.4)' },
+          '60%': { opacity: '1', transform: 'translateZ(-0.4rem) scale(0.95)' },
+          '100%': { opacity: '1', transform: 'translateZ(0) scale(1)' },
+        },
+        'key-flip': {
+          '0%': { transform: 'rotateX(0)' },
+          '50%': { transform: 'rotateX(90deg)' },
+          '100%': { transform: 'rotateX(0)' },
+        },
+        'card-in': {
+          '0%': { opacity: '0', transform: 'perspective(60rem) translateY(-1.5rem) rotateX(18deg) scale(0.96)' },
+          '100%': { opacity: '1', transform: 'perspective(60rem) translateY(0) rotateX(0) scale(1)' },
+        },
+        'hourglass-shake': {
+          '0%, 70%, 100%': { transform: 'rotate(0)' },
+          '80%': { transform: 'rotate(-10deg)' },
+          '90%': { transform: 'rotate(8deg)' },
+        },
         'sway-3d': {
           '0%, 100%': { transform: 'rotateY(-7deg) rotateX(3deg) translateY(0)' },
           '50%': { transform: 'rotateY(7deg) rotateX(-3deg) translateY(-4px)' },
@@ -165,6 +184,10 @@ export default {
         chevron: 'chevron 2.2s ease-in-out infinite',
         'stick-3d': 'stick-3d 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'sway-3d': 'sway-3d 6s ease-in-out infinite',
+        'key-land': 'key-land 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'key-flip': 'key-flip 0.5s ease-in-out both',
+        'card-in': 'card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'hourglass-shake': 'hourglass-shake 1s ease-in-out infinite',
         stick: 'stick 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },
