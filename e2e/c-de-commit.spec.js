@@ -21,7 +21,7 @@ for (const theme of ['light', 'dark']) {
       await expectAccessible(page)
 
       await page.getByRole('button', { name: 'Terminar la partida' }).click()
-      await expect(page.getByRole('heading', { name: '¡Casi lo tienes!' })).toBeVisible()
+      await expect(page.getByRole('heading', { name: '¡Casi lo tienes!' })).toBeVisible({ timeout: 20_000 })
       await keyboard.getByRole('button', { name: /B: fallada/ }).click()
       await expect(page.getByRole('complementary', { name: 'Ver la pregunta de la B' })).toContainText('bug')
       await expectAccessible(page)

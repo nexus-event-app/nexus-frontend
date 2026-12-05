@@ -21,13 +21,14 @@ import {
   summarize,
   verdictOf,
 } from '../utils/letterGame'
+import { playCorrectSound, playWrongSound } from '../utils/sounds'
 import Hourglass from './Hourglass'
 import Keyboard3D from './Keyboard3D'
 import QuestionCard, { PRIMARY_BUTTON, SECONDARY_BUTTON } from './QuestionCard'
 
 const TICK = 100
 const FLIGHT_TIME = 700
-const REVEAL_STEP = 110
+const REVEAL_STEP = 420
 function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 }
@@ -237,6 +238,14 @@ export default function LetterGame() {
     }, REVEAL_STEP)
     return () => clearInterval(timer)
   }, [finished, questions.length, stop, reducedMotion])
+
+  useEffect(() => {
+    if (!finished || reducedMotion || revealed === 0) return
+    const position = revealed - 1
+    const verdict = verdictOf(questions[position], game.entries[position])
+    if (verdict === 'correct') playCorrectSound()
+    if (verdict === 'wrong') playWrongSound()
+  }, [finished, reducedMotion, revealed, questions, game.entries])
 
   useEffect(() => {
     if (!revealDone || countedRef.current) return
