@@ -73,7 +73,7 @@ function KeyFace({ look, answer, landing, revealing }) {
   )
 }
 
-export default function Keyboard3D({ keys, reviewing, onReview, keyRef, className }) {
+export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, className }) {
   const { t } = useI18n()
   const byLetter = new Map(keys.map((item) => [item.letter, item]))
 
@@ -95,7 +95,18 @@ export default function Keyboard3D({ keys, reviewing, onReview, keyRef, classNam
         ref={(element) => keyRef?.(letter, element)}
         className="relative h-[var(--key)] w-[var(--key)] shrink-0 rounded-[18%]"
       >
-        {item.reviewable ? (
+        {item.pickable ? (
+          <button
+            type="button"
+            onClick={() => onPick(letter)}
+            className="relative block h-full w-full rounded-[inherit] ring-4 ring-amber-300 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-white motion-safe:animate-pulse"
+          >
+            <KeyFace {...item} />
+            <span className="sr-only">
+              {label}. {t('game.choose.key', { letter })}
+            </span>
+          </button>
+        ) : item.reviewable ? (
           <button
             type="button"
             aria-pressed={reviewing === letter}

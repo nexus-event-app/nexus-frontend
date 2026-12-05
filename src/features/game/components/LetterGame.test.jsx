@@ -107,6 +107,28 @@ describe('LetterGame', () => {
     expect(within(next).getByText('CSS')).toBeInTheDocument()
   })
 
+  it('al llegar a la última letra deja elegir qué tecla con el logo volver a intentar', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<LetterGame />)
+    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    for (const letter of 'CDEFGHIJKLMNÑOPQRSTUVWXYZ') {
+      await user.type(screen.getByLabelText(`Tu respuesta para la letra ${letter}`), 'algo{Enter}')
+    }
+
+    expect(screen.getByRole('heading', { name: 'Ahora eliges tú' })).toBeInTheDocument()
+    expect(screen.getByText('2 teclas por intentar')).toBeInTheDocument()
+    expect(screen.queryByLabelText(/Tu respuesta/)).not.toBeInTheDocument()
+    expect(within(keyboard()).getByRole('button', { name: /Intentar otra vez la A/ })).toHaveFocus()
+
+    await user.click(within(keyboard()).getByRole('button', { name: /Intentar otra vez la B/ }))
+    expect(screen.getByText('Con la B')).toBeInTheDocument()
+    await user.type(screen.getByLabelText('Tu respuesta para la letra B'), 'bug{Enter}')
+    expect(screen.getByText('1 tecla por intentar')).toBeInTheDocument()
+    expect(within(keyboard()).queryByRole('button', { name: /Intentar otra vez la B/ })).not.toBeInTheDocument()
+  })
+
   it('al superar un nivel ofrece el siguiente y la próxima partida empieza en él', async () => {
     window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
     renderWithProviders(<LetterGame />)

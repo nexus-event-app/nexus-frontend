@@ -41,22 +41,19 @@ export function startGame(questions, mode) {
     order,
     step: 0,
     turn: 0,
+    choosing: false,
+    secondRound: false,
     entries: questions.map(() => ({ status: 'pending', answer: '', remaining: LETTER_TIME })),
     finished: order.length === 0,
   }
 }
 
-function isOpen(entry) {
+export function isOpen(entry) {
   return (entry.status === 'pending' || entry.status === 'skipped') && entry.remaining > 0
 }
 
-export function nextStep(game) {
-  const { order, step, entries } = game
-  for (let offset = 1; offset <= order.length; offset++) {
-    const candidate = (step + offset) % order.length
-    if (isOpen(entries[order[candidate]])) return candidate
-  }
-  return -1
+export function openIndexes(game) {
+  return game.order.filter((index) => isOpen(game.entries[index]))
 }
 
 export function currentIndex(game) {
@@ -67,12 +64,19 @@ function settle(game, entry) {
   const index = currentIndex(game)
   const entries = game.entries.map((item, position) => (position === index ? { ...item, ...entry } : item))
   const updated = { ...game, entries, turn: game.turn + 1 }
-  const step = nextStep(updated)
-  return step === -1 ? { ...updated, finished: true } : { ...updated, step }
+  if (!game.secondRound && game.step + 1 < game.order.length) return { ...updated, step: game.step + 1 }
+  if (openIndexes(updated).length === 0) return { ...updated, finished: true }
+  return { ...updated, choosing: true, secondRound: true }
+}
+
+function pick(game, index) {
+  if (!game.choosing || !isOpen(game.entries[index])) return game
+  return { ...game, choosing: false, step: game.order.indexOf(index), turn: game.turn + 1 }
 }
 
 export function gameReducer(game, action) {
   if (game.finished && action.type !== 'start') return game
+  if (game.choosing && action.type !== 'pick' && action.type !== 'finish' && action.type !== 'start') return game
   const entry = game.entries?.[currentIndex(game)]
   switch (action.type) {
     case 'start':
@@ -91,6 +95,8 @@ export function gameReducer(game, action) {
       }
       return settle(game, { status: entry.status === 'pending' ? 'skipped' : entry.status, remaining: 0 })
     }
+    case 'pick':
+      return pick(game, action.index)
     case 'finish':
       return { ...game, finished: true }
     default:

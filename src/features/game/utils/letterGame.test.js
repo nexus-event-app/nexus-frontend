@@ -9,6 +9,7 @@ import {
   isCorrect,
   neededToPass,
   normalizeAnswer,
+  openIndexes,
   playOrder,
   startGame,
   summarize,
@@ -80,15 +81,27 @@ describe('La C de commit', () => {
     expect(letterOf(game)).toBe('C')
   })
 
-  it('al llegar a la Z vuelve a las letras en blanco con el tiempo que les quedaba', () => {
+  it('al llegar a la Z deja elegir qué letra en blanco intentar, con el tiempo que le quedaba', () => {
     let game = startGame(questions, 'alphabet')
     game = gameReducer(game, { type: 'tick', elapsed: 4000 })
     game = gameReducer(game, { type: 'skip' })
+    game = gameReducer(game, { type: 'skip' })
     while (letterOf(game) !== 'Z') game = gameReducer(game, { type: 'answer', text: 'algo' })
     game = gameReducer(game, { type: 'answer', text: 'algo' })
-    expect(game.finished).toBe(false)
-    expect(letterOf(game)).toBe('A')
+    expect(game).toMatchObject({ finished: false, choosing: true })
+    expect(openIndexes(game)).toEqual([0, 1])
+    expect(gameReducer(game, { type: 'skip' })).toBe(game)
+
+    game = gameReducer(game, { type: 'pick', index: 1 })
+    expect(game.choosing).toBe(false)
+    expect(letterOf(game)).toBe('B')
+    game = gameReducer(game, { type: 'answer', text: 'bug' })
+    expect(game.choosing).toBe(true)
+
+    game = gameReducer(game, { type: 'pick', index: 0 })
     expect(game.entries[0].remaining).toBe(LETTER_TIME - 4000)
+    game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME })
+    expect(game.finished).toBe(true)
   })
 
   it('si se acaba el tiempo de una letra se queda en blanco para siempre', () => {

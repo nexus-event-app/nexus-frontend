@@ -14,6 +14,8 @@ import {
   SECONDS_PER_LETTER,
   currentIndex,
   gameReducer,
+  isOpen,
+  openIndexes,
   neededToPass,
   startGame,
   summarize,
@@ -138,7 +140,8 @@ export default function LetterGame() {
 
   const finished = playing && game.finished
   const index = currentIndex(game)
-  const question = playing && !finished ? questions[index] : null
+  const choosing = playing && !finished && game.choosing
+  const question = playing && !finished && !game.choosing ? questions[index] : null
   const entry = question ? game.entries[index] : null
   const hint = question ? t(`game.hint.${question.hint}`, { letter: question.letter }) : ''
   const totals = summarize(questions, game.entries)
@@ -156,7 +159,7 @@ export default function LetterGame() {
   }, [])
 
   useEffect(() => {
-    if (!playing || finished || speech.speaking) return undefined
+    if (!playing || finished || choosing || speech.speaking) return undefined
     let last = Date.now()
     const timer = setInterval(() => {
       const now = Date.now()
@@ -164,13 +167,13 @@ export default function LetterGame() {
       last = now
     }, TICK)
     return () => clearInterval(timer)
-  }, [playing, finished, speech.speaking])
+  }, [playing, finished, choosing, speech.speaking])
 
   useLayoutEffect(() => {
     if (!playing) return
     const { index: previous, turn } = shownRef.current ?? {}
     if (turn === game.turn) return
-    shownRef.current = { index: game.finished ? null : currentIndex(game), turn: game.turn }
+    shownRef.current = { index: game.finished || game.choosing ? null : currentIndex(game), turn: game.turn }
     if (previous === undefined || previous === null) return
     const target = keyElements.current.get(questions[previous]?.letter)
     const from = cardRef.current?.getBoundingClientRect()
@@ -209,6 +212,12 @@ export default function LetterGame() {
     if (!question) return
     if (voice) speak({ src: question.audio, text: `${hint}. ${question.text}` })
   }, [game.turn, question, hint, voice, speak])
+
+  useEffect(() => {
+    if (!choosing) return
+    const [first] = openIndexes(game)
+    keyElements.current.get(questions[first]?.letter)?.querySelector('button')?.focus({ preventScroll: true })
+  }, [choosing, game, questions])
 
   useEffect(() => {
     if (!finished) return undefined
@@ -279,6 +288,7 @@ export default function LetterGame() {
       landing: hasLanded && flight === null && !finished && landed[position] === Math.max(...Object.values(landed)),
       revealing: isRevealed && !revealDone,
       reviewable: revealDone && verdict !== 'correct',
+      pickable: choosing && isOpen(itemEntry),
     }
   })
 
@@ -383,6 +393,21 @@ export default function LetterGame() {
               </button>
             </li>
           </menu>
+        </article>
+      )}
+
+      {choosing && (
+        <article
+          ref={cardRef}
+          aria-live="polite"
+          className="grid w-full max-w-2xl animate-card-in justify-items-center gap-3 rounded-3xl border-2 border-amber-300 bg-surface p-5 text-center shadow-pop sm:p-6"
+        >
+          <h3 className="text-2xl font-bold text-ink">{t('game.choose.title')}</h3>
+          <p className="max-w-lg leading-relaxed text-ink-soft">{t('game.choose.text')}</p>
+          <p className="inline-flex min-h-[2.25rem] items-center gap-2 rounded-full bg-accent-soft pl-1 pr-3 text-sm font-bold text-accent-strong">
+            <LogoMark className="h-7 w-7" />
+            {t('game.choose.left', { count: openIndexes(game).length })}
+          </p>
         </article>
       )}
 
@@ -523,7 +548,14 @@ export default function LetterGame() {
         </article>
       )}
 
-      <Keyboard3D keys={keys} reviewing={reviewing} onReview={setReviewing} keyRef={keyRef} className="w-full" />
+      <Keyboard3D
+        keys={keys}
+        reviewing={reviewing}
+        onReview={setReviewing}
+        onPick={(letter) => dispatch({ type: 'pick', index: questions.findIndex((item) => item.letter === letter) })}
+        keyRef={keyRef}
+        className="w-full"
+      />
 
       {playing && !finished && (
         <button
