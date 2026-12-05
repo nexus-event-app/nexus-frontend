@@ -107,7 +107,7 @@ describe('LetterGame', () => {
     expect(within(next).getByText('CSS')).toBeInTheDocument()
   })
 
-  it('al llegar a la última letra deja elegir qué tecla con el logo volver a intentar', async () => {
+  it('al pasar la última letra las teclas en blanco parpadean: un toque las gira y otro abre su pregunta', async () => {
     const user = userEvent.setup()
     renderWithProviders(<LetterGame />)
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
@@ -117,16 +117,19 @@ describe('LetterGame', () => {
       await user.type(screen.getByLabelText(`Tu respuesta para la letra ${letter}`), 'algo{Enter}')
     }
 
-    expect(screen.getByRole('heading', { name: 'Ahora eliges tú' })).toBeInTheDocument()
-    expect(screen.getByText('2 teclas por intentar')).toBeInTheDocument()
     expect(screen.queryByLabelText(/Tu respuesta/)).not.toBeInTheDocument()
-    expect(within(keyboard()).getByRole('button', { name: /Intentar otra vez la A/ })).toHaveFocus()
+    expect(screen.queryByRole('heading', { level: 3 })).not.toBeInTheDocument()
+    const flipA = within(keyboard()).getByRole('button', { name: 'A: en blanco. Dar la vuelta' })
+    expect(flipA).toHaveFocus()
+    expect(within(keyboard()).getByRole('button', { name: 'B: en blanco. Dar la vuelta' })).toBeInTheDocument()
 
-    await user.click(within(keyboard()).getByRole('button', { name: /Intentar otra vez la B/ }))
+    await user.click(within(keyboard()).getByRole('button', { name: 'B: en blanco. Dar la vuelta' }))
+    expect(screen.queryByText('Con la B')).not.toBeInTheDocument()
+    await user.click(within(keyboard()).getByRole('button', { name: 'B: en blanco. Responder la B' }))
     expect(screen.getByText('Con la B')).toBeInTheDocument()
     await user.type(screen.getByLabelText('Tu respuesta para la letra B'), 'bug{Enter}')
-    expect(screen.getByText('1 tecla por intentar')).toBeInTheDocument()
-    expect(within(keyboard()).queryByRole('button', { name: /Intentar otra vez la B/ })).not.toBeInTheDocument()
+    expect(within(keyboard()).queryByRole('button', { name: /^B:/ })).not.toBeInTheDocument()
+    expect(within(keyboard()).getByRole('button', { name: 'A: en blanco. Dar la vuelta' })).toBeInTheDocument()
   })
 
   it('al superar un nivel ofrece el siguiente y la próxima partida empieza en él', async () => {

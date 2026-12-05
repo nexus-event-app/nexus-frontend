@@ -99,11 +99,27 @@ export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, 
           <button
             type="button"
             onClick={() => onPick(letter)}
-            className="relative block h-full w-full rounded-[inherit] ring-4 ring-amber-300 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-white motion-safe:animate-pulse"
+            className={cx(
+              'relative block h-full w-full rounded-[inherit] ring-2 ring-amber-300 transition-transform hover:-translate-y-1 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-white',
+              !item.flipped && 'motion-safe:animate-pulse',
+            )}
           >
-            <KeyFace {...item} />
+            <span
+              className="relative block h-full w-full rounded-[inherit] transition-transform duration-500 [transform-style:preserve-3d]"
+              style={{ transform: item.flipped ? 'rotateY(180deg)' : 'none' }}
+            >
+              <span className="absolute inset-0 rounded-[inherit] [backface-visibility:hidden]">
+                <KeyFace {...item} />
+              </span>
+              <span
+                aria-hidden="true"
+                className="absolute inset-0 grid place-items-center rounded-[inherit] bg-amber-300 text-[clamp(0.9rem,2.2vw,1.75rem)] font-bold text-[#0f172a] shadow-[0_0.4rem_0_#b45309,0_0.6rem_0.8rem_rgba(0,0,0,0.35)] [backface-visibility:hidden] [transform:rotateY(180deg)]"
+              >
+                {letter}
+              </span>
+            </span>
             <span className="sr-only">
-              {label}. {t('game.choose.key', { letter })}
+              {label}. {item.flipped ? t('game.choose.answer', { letter }) : t('game.choose.flip')}
             </span>
           </button>
         ) : item.reviewable ? (

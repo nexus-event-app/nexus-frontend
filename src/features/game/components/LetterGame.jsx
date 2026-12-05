@@ -128,6 +128,8 @@ export default function LetterGame() {
   const [flight, setFlight] = useState(null)
   const [revealed, setRevealed] = useState(0)
   const [reviewing, setReviewing] = useState(null)
+  const [flipped, setFlipped] = useState(null)
+  const lastCardRect = useRef(null)
   const [reducedMotion] = useState(prefersReducedMotion)
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
   const [game, dispatch] = useReducer(gameReducer, undefined, () => startGame([], MODES[0]))
@@ -176,7 +178,7 @@ export default function LetterGame() {
     shownRef.current = { index: game.finished || game.choosing ? null : currentIndex(game), turn: game.turn }
     if (previous === undefined || previous === null) return
     const target = keyElements.current.get(questions[previous]?.letter)
-    const from = cardRef.current?.getBoundingClientRect()
+    const from = cardRef.current?.getBoundingClientRect() ?? lastCardRect.current
     const to = target?.getBoundingClientRect()
     const canFly = from && to && typeof target.animate === 'function' && !prefersReducedMotion()
     if (!canFly) {
@@ -189,6 +191,10 @@ export default function LetterGame() {
       return { index: previous, text: sent.status === 'answered' ? sent.answer : '', from, to, turn: game.turn }
     })
   }, [game, playing, questions, land])
+
+  useLayoutEffect(() => {
+    if (cardRef.current) lastCardRect.current = cardRef.current.getBoundingClientRect()
+  })
 
   useLayoutEffect(() => {
     const element = flightRef.current
@@ -250,12 +256,22 @@ export default function LetterGame() {
     setFlight(null)
     setRevealed(0)
     setReviewing(null)
+    setFlipped(null)
     dispatch({ type: 'start', questions: nextQuestions, mode })
     setPlaying(true)
     const reduce = prefersReducedMotion()
     requestAnimationFrame(() =>
       boardRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }),
     )
+  }
+
+  const pickKey = (letter) => {
+    if (flipped !== letter) {
+      setFlipped(letter)
+      return
+    }
+    setFlipped(null)
+    dispatch({ type: 'pick', index: questions.findIndex((item) => item.letter === letter) })
   }
 
   const finishGame = () => {
@@ -289,6 +305,7 @@ export default function LetterGame() {
       revealing: isRevealed && !revealDone,
       reviewable: revealDone && verdict !== 'correct',
       pickable: choosing && isOpen(itemEntry),
+      flipped: choosing && flipped === item.letter,
     }
   })
 
@@ -393,21 +410,6 @@ export default function LetterGame() {
               </button>
             </li>
           </menu>
-        </article>
-      )}
-
-      {choosing && (
-        <article
-          ref={cardRef}
-          aria-live="polite"
-          className="grid w-full max-w-2xl animate-card-in justify-items-center gap-3 rounded-3xl border-2 border-amber-300 bg-surface p-5 text-center shadow-pop sm:p-6"
-        >
-          <h3 className="text-2xl font-bold text-ink">{t('game.choose.title')}</h3>
-          <p className="max-w-lg leading-relaxed text-ink-soft">{t('game.choose.text')}</p>
-          <p className="inline-flex min-h-[2.25rem] items-center gap-2 rounded-full bg-accent-soft pl-1 pr-3 text-sm font-bold text-accent-strong">
-            <LogoMark className="h-7 w-7" />
-            {t('game.choose.left', { count: openIndexes(game).length })}
-          </p>
         </article>
       )}
 
@@ -552,7 +554,7 @@ export default function LetterGame() {
         keys={keys}
         reviewing={reviewing}
         onReview={setReviewing}
-        onPick={(letter) => dispatch({ type: 'pick', index: questions.findIndex((item) => item.letter === letter) })}
+        onPick={pickKey}
         keyRef={keyRef}
         className="w-full"
       />

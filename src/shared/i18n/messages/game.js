@@ -30,7 +30,7 @@ const texts = {
           'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente»: la tecla se queda con nuestro logo.',
         time: 'Tienes {seconds} segundos por letra y no verás el cronómetro: cuando queden {warning}, el reloj de arena empezará a moverse. Si se acaba el tiempo, la letra se queda en blanco.',
         round:
-          'Al llegar a la última letra, eliges tú qué tecla con nuestro logo quieres volver a intentar: cada una conserva los segundos que le quedaban.',
+          'Al pasar la última letra, las teclas que dejaste con «Siguiente» se quedan parpadeando con nuestro logo. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta, con los segundos que le quedaban.',
         reveal:
           'Al terminar se destapa el teclado: verde si aciertas y naranja si fallas. Pulsa una tecla naranja o con el logo para ver su pregunta y la respuesta.',
         pass: 'Acierta {needed} de {total} para pasar al {level}.',
@@ -45,11 +45,8 @@ const texts = {
         start: 'Empezar a jugar',
       },
       choose: {
-        title: 'Ahora eliges tú',
-        text: 'Pulsa una tecla con nuestro logo para volver a intentarla. Cada una conserva los segundos que le quedaban.',
-        key: 'Intentar otra vez la {letter}',
-        left_one: '{count} tecla por intentar',
-        left_other: '{count} teclas por intentar',
+        flip: 'Dar la vuelta',
+        answer: 'Responder la {letter}',
       },
       board: 'Partida · {level}',
       hint: { starts: 'Con la {letter}', contains: 'Lleva la {letter}' },
@@ -136,7 +133,7 @@ const texts = {
           'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent»: la tecla es queda amb el nostre logo.',
         time: 'Tens {seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps, la lletra es queda en blanc.',
         round:
-          'En arribar a l’última lletra, tries tu quina tecla amb el nostre logo vols tornar a provar: cadascuna conserva els segons que li quedaven.',
+          'En passar l’última lletra, les tecles que has deixat amb «Següent» es queden parpellejant amb el nostre logo. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta, amb els segons que li quedaven.',
         reveal:
           'En acabar es destapa el teclat: verd si l’encertes i taronja si falles. Prem una tecla taronja o amb el logo per veure’n la pregunta i la resposta.',
         pass: 'Encerta’n {needed} de {total} per passar al {level}.',
@@ -151,11 +148,8 @@ const texts = {
         start: 'Comença a jugar',
       },
       choose: {
-        title: 'Ara tries tu',
-        text: 'Prem una tecla amb el nostre logo per tornar-la a provar. Cadascuna conserva els segons que li quedaven.',
-        key: 'Tornar a provar la {letter}',
-        left_one: '{count} tecla per provar',
-        left_other: '{count} tecles per provar',
+        flip: 'Girar-la',
+        answer: 'Respondre la {letter}',
       },
       board: 'Partida · {level}',
       hint: { starts: 'Amb la {letter}', contains: 'Porta la {letter}' },
@@ -240,7 +234,7 @@ const texts = {
         answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”: the key keeps our logo.',
         time: 'You have {seconds} seconds per letter and you won’t see the clock: when {warning} are left, the hourglass starts moving. If time runs out, the letter stays blank.',
         round:
-          'After the last letter, you choose which key with our logo to try again: each one keeps the seconds it had left.',
+          'After the last letter, the keys you left with “Next” keep blinking with our logo. Press one to flip it and see its letter, and press it again to answer its question, with the seconds it had left.',
         reveal:
           'At the end the keyboard is revealed: green if you got it right and orange if not. Press an orange key or one with our logo to see its question and the answer.',
         pass: 'Get {needed} out of {total} right to move on to {level}.',
@@ -255,11 +249,8 @@ const texts = {
         start: 'Start playing',
       },
       choose: {
-        title: 'Now you choose',
-        text: 'Press a key with our logo to try it again. Each one keeps the seconds it had left.',
-        key: 'Try {letter} again',
-        left_one: '{count} key left to try',
-        left_other: '{count} keys left to try',
+        flip: 'Flip it',
+        answer: 'Answer {letter}',
       },
       board: 'Game · {level}',
       hint: { starts: 'With {letter}', contains: 'Includes {letter}' },
