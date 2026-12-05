@@ -4,17 +4,26 @@ for (const theme of ['light', 'dark']) {
   test.describe(`La C de commit en tema ${theme === 'light' ? 'claro' : 'oscuro'}`, () => {
     test.use({ colorScheme: theme })
 
-    test('se juega con el teclado, marca aciertos y fallos y cumple WCAG 2.2 AA', async ({ page }) => {
+    test('las respuestas caen en el teclado, se destapan al final y cumple WCAG 2.2 AA', async ({ page }) => {
       await page.goto('/la-c-de-commit')
+      await expect(page.getByRole('heading', { level: 1, name: 'La C de commit' })).toBeVisible()
+      await expectAccessible(page)
       await page.getByRole('button', { name: 'Empezar a jugar' }).click()
       await expect(page.getByText('Con la A')).toBeVisible()
       await page.getByLabel('Tu respuesta para la letra A').fill('API')
       await page.keyboard.press('Enter')
-      await expect(page.getByText('A: acertada')).toBeAttached()
+      const keyboard = page.getByRole('figure', { name: 'Teclado de respuestas' })
+      await expect(keyboard.getByText('API')).toBeVisible()
       await page.getByLabel('Tu respuesta para la letra B').fill('error')
       await page.keyboard.press('Enter')
-      await expect(page.getByText('B: fallada')).toBeAttached()
-      await expect(page.getByLabel('Tu respuesta para la letra C')).toBeFocused()
+      await page.getByRole('button', { name: 'Siguiente' }).click()
+      await expect(page.getByLabel('Tu respuesta para la letra D')).toBeFocused()
+      await expectAccessible(page)
+
+      await page.getByRole('button', { name: 'Terminar la partida' }).click()
+      await expect(page.getByRole('heading', { name: '¡Casi lo tienes!' })).toBeVisible()
+      await keyboard.getByRole('button', { name: /B: fallada/ }).click()
+      await expect(page.getByRole('complementary', { name: 'Ver la pregunta de la B' })).toContainText('bug')
       await expectAccessible(page)
     })
   })

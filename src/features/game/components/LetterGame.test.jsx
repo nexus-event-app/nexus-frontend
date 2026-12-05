@@ -2,162 +2,114 @@ import { act, screen, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
-import { playCorrectSound, playWrongSound } from '../utils/sounds'
 import { countEvent } from '@/shared/analytics/pageViews'
 import LetterGame from './LetterGame'
 
-vi.mock('../utils/sounds', () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }))
 vi.mock('@/shared/analytics/pageViews', () => ({ countEvent: vi.fn() }))
-vi.mock('../data/levels', async (importOriginal) => {
-  const levels = await importOriginal()
-  return { ...levels, THEMES: levels.THEME_CATALOG, PLAYABLE_LEVEL_IDS: levels.ALL_LEVEL_IDS }
-})
+
+const keyboard = () => screen.getByRole('figure', { name: 'Teclado de respuestas' })
+
+function reduceMotion() {
+  const original = window.matchMedia
+  window.matchMedia = (query) => ({ ...original(query), matches: query.includes('reduce') })
+  return () => {
+    window.matchMedia = original
+  }
+}
 
 describe('LetterGame', () => {
+  let restoreMotion
+
   beforeEach(() => {
     window.localStorage.clear()
     vi.clearAllMocks()
+    restoreMotion = reduceMotion()
   })
 
-  it('empieza en el nivel 1 con los niveles siguientes bloqueados', () => {
+  afterEach(() => {
+    restoreMotion()
+    vi.useRealTimers()
+  })
+
+  it('explica las normas antes de empezar y solo pide la dificultad y la voz', () => {
     renderWithProviders(<LetterGame />)
-    expect(screen.getByRole('button', { name: /Nivel 1 · Primeros pasos/ })).toHaveAttribute('aria-pressed', 'true')
-    expect(screen.getByRole('button', { name: /Nivel 2 · Junior/ })).toBeDisabled()
-    expect(screen.getByRole('button', { name: /Nivel 3 · Pro/ })).toBeDisabled()
-    expect(screen.getByText('Acierta 25 de 27 para desbloquear el siguiente nivel.')).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Antes de empezar' })).toBeInTheDocument()
+    expect(screen.getByText('Juegas el Nivel 1 · Primeros pasos')).toBeInTheDocument()
+    expect(screen.getByText(/Tienes 11 segundos por letra/)).toBeInTheDocument()
+    expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Junior.')).toBeInTheDocument()
+    expect(screen.getByRole('radio', { name: /Fácil/ })).toBeChecked()
+    expect(screen.getByRole('radio', { name: /Difícil/ })).not.toBeChecked()
+    expect(within(keyboard()).getByText('A: sin responder')).toBeInTheDocument()
   })
 
-  it('marca en verde el acierto, en rojo el fallo y deja pendiente la letra que pasas', async () => {
+  it('en fácil va de la A a la Z y cada respuesta o «Siguiente» cae en su tecla', async () => {
     const user = userEvent.setup()
     renderWithProviders(<LetterGame />)
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
 
     expect(screen.getByText('Con la A')).toBeInTheDocument()
     await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
-    const letters = screen.getByRole('list', { name: 'Letras de la C' })
-    expect(within(letters).getByText('A: acertada')).toBeInTheDocument()
+    expect(within(keyboard()).getByText('A: respondida')).toBeInTheDocument()
+    expect(within(keyboard()).getByText('api')).toBeInTheDocument()
 
-    await user.type(await screen.findByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
-    expect(within(letters).getByText('B: fallada')).toBeInTheDocument()
-
-    await screen.findByLabelText('Tu respuesta para la letra C')
-    await user.click(screen.getByRole('button', { name: 'Saltar' }))
-    expect(await screen.findByText('Con la D')).toBeInTheDocument()
-    expect(within(letters).getByText('C: pendiente')).toBeInTheDocument()
-    expect(screen.getByText('1 acierto')).toBeInTheDocument()
-    expect(screen.getByText('1 fallo')).toBeInTheDocument()
+    expect(screen.getByLabelText('Tu respuesta para la letra B')).toHaveFocus()
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(within(keyboard()).getByText('B: en blanco')).toBeInTheDocument()
+    expect(screen.getByText('Con la C')).toBeInTheDocument()
+    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-basics-alphabet')
   })
 
-  it('«Terminar la partida» enseña el resultado y deja ver las respuestas sin contestar', async () => {
+  it('en difícil sigue el orden del teclado', async () => {
     const user = userEvent.setup()
     renderWithProviders(<LetterGame />)
+    await user.click(screen.getByRole('radio', { name: /Difícil/ }))
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
-    expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra A' }))
-    expect(screen.getByText('Respuesta correcta:')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra B' }))
-    expect(screen.getByText('Con la B')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Cambiar de nivel' }))
-    expect(screen.getByRole('heading', { name: 'Prepara tu partida' })).toBeInTheDocument()
-    expect(screen.queryByRole('textbox')).not.toBeInTheDocument()
+    expect(screen.getByText('Con la Q')).toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(screen.getByText('Con la W')).toBeInTheDocument()
   })
 
-  it('suena al acertar y al fallar, y se puede silenciar', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<LetterGame />)
-    expect(screen.getByRole('switch', { name: 'Sonidos de acierto y fallo' })).toHaveAttribute('aria-checked', 'true')
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    await user.type(screen.getByRole('textbox'), 'api{Enter}')
-    expect(playCorrectSound).toHaveBeenCalledTimes(1)
-    expect(screen.getByText('¡Correcto!')).toBeInTheDocument()
-    await user.type(await screen.findByLabelText('Tu respuesta para la letra B'), 'nada{Enter}')
-    expect(playWrongSound).toHaveBeenCalledTimes(1)
-
-    await user.click(screen.getByRole('button', { name: /Terminar la partida/ }))
-    await user.click(screen.getByRole('button', { name: 'Cambiar de nivel' }))
-    await user.click(screen.getByRole('switch', { name: 'Sonidos de acierto y fallo' }))
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    await user.type(screen.getByRole('textbox'), 'api{Enter}')
-    expect(playCorrectSound).toHaveBeenCalledTimes(1)
-  })
-
-  it('cuenta de forma anónima las partidas empezadas', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-basics')
-  })
-
-  it('deja elegir el tema de ciberseguridad y enseña las insignias', async () => {
-    window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
-    const user = userEvent.setup()
-    renderWithProviders(<LetterGame />)
-    expect(screen.getByRole('heading', { name: 'Tus insignias' })).toBeInTheDocument()
-    expect(screen.getByText('1 de 6 conseguidas')).toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: /Ciberseguridad/ }))
-    expect(screen.queryByRole('group', { name: 'Elige el nivel' })).not.toBeInTheDocument()
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    expect(
-      screen.getByText('Programa que detecta y elimina el software malicioso de tu ordenador.'),
-    ).toBeInTheDocument()
-    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-cyber')
-  })
-
-  it('deja jugar el tema de frontend', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: /Frontend/ }))
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    expect(
-      screen.getByText(
-        'Que una web la pueda usar todo el mundo, también con lector de pantalla o solo con el teclado.',
-      ),
-    ).toBeInTheDocument()
-    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-frontend')
-  })
-
-  it('deja jugar el tema de backend', async () => {
-    const user = userEvent.setup()
-    renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: /Backend/ }))
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    expect(
-      screen.getByText(/^Siglas del conjunto de reglas que permite que dos programas se comuniquen/),
-    ).toBeInTheDocument()
-    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-backend')
-  })
-
-  it('con el nivel 1 superado desbloquea el nivel 2', () => {
-    window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
-    renderWithProviders(<LetterGame />)
-    expect(screen.getByRole('button', { name: /Nivel 2 · Junior/ })).toBeEnabled()
-    expect(screen.getByRole('button', { name: /Nivel 3 · Pro/ })).toBeDisabled()
-  })
-})
-
-describe('LetterGame al terminar', () => {
-  beforeEach(() => window.localStorage.clear())
-  afterEach(() => vi.useRealTimers())
-
-  it('deja tocar las letras falladas para ver la respuesta correcta dentro de la C', async () => {
+  it('pasa sola a la siguiente letra cuando se acaban sus 11 segundos', async () => {
     vi.useFakeTimers({ shouldAdvanceTime: true })
     const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
     renderWithProviders(<LetterGame />)
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
-    for (let index = 0; index < 27; index++) {
-      await user.type(screen.getByRole('textbox'), index === 1 ? 'bug{Enter}' : 'nada{Enter}')
-      await act(() => vi.advanceTimersByTimeAsync(500))
-    }
-    expect(screen.getByText('¡Casi lo tienes!')).toBeInTheDocument()
+    await act(() => vi.advanceTimersByTimeAsync(10_000))
+    expect(screen.getByText('Con la A')).toBeInTheDocument()
+    await act(() => vi.advanceTimersByTimeAsync(1_500))
+    expect(screen.getByText('Con la B')).toBeInTheDocument()
+    expect(within(keyboard()).getByText('A: en blanco')).toBeInTheDocument()
+  })
+
+  it('al terminar destapa el teclado y enseña la pregunta y la respuesta de las teclas falladas o en blanco', async () => {
+    const user = userEvent.setup()
+    renderWithProviders(<LetterGame />)
+    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
+    await user.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+
+    expect(screen.getByRole('heading', { name: '¡Casi lo tienes!' })).toBeInTheDocument()
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
-    expect(screen.getByText('26 fallos')).toBeInTheDocument()
-    expect(screen.getByRole('complementary')).toHaveTextContent(
-      '¿Quieres saber las respuestas?Pulsa en la C una letra naranja (fallada) o blanca (sin contestar) y verás la respuesta correcta dentro de la C.',
-    )
-    await user.click(screen.getByRole('button', { name: 'Ver la respuesta de la letra Ñ' }))
-    const board = screen.getByRole('figure')
-    expect(within(board).getByText('Clave secreta que protege una cuenta.')).toBeInTheDocument()
-    expect(within(board).getByText('contraseña')).toBeInTheDocument()
+    expect(screen.getByText('1 fallo')).toBeInTheDocument()
+    expect(screen.getByText('25 en blanco')).toBeInTheDocument()
+    expect(within(keyboard()).getByText('A: acertada')).toBeInTheDocument()
+    expect(within(keyboard()).queryByRole('button', { name: /A: acertada/ })).not.toBeInTheDocument()
+
+    await user.click(within(keyboard()).getByRole('button', { name: /B: fallada/ }))
+    const review = screen.getByRole('complementary', { name: 'Ver la pregunta de la B' })
+    expect(within(review).getByText('error')).toBeInTheDocument()
+    expect(within(review).getByText('bug')).toBeInTheDocument()
+
+    await user.click(within(review).getByRole('button', { name: 'C' }))
+    const next = screen.getByRole('complementary', { name: 'Ver la pregunta de la C' })
+    expect(within(next).getByText('La dejaste en blanco.')).toBeInTheDocument()
+    expect(within(next).getByText('CSS')).toBeInTheDocument()
+  })
+
+  it('al superar un nivel ofrece el siguiente y la próxima partida empieza en él', async () => {
+    window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
+    renderWithProviders(<LetterGame />)
+    expect(screen.getByText('Juegas el Nivel 2 · Junior')).toBeInTheDocument()
   })
 })

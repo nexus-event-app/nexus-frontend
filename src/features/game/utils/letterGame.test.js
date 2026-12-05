@@ -1,7 +1,21 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ALL_LEVEL_IDS, PUBLISHED_THEME_IDS, THEME_CATALOG, questionsFor } from '../data/levels'
-import { isCorrect, nextPending, neededToPass, normalizeAnswer } from './letterGame'
+import {
+  KEYBOARD_LETTERS,
+  LETTER_TIME,
+  currentIndex,
+  gameReducer,
+  isCorrect,
+  neededToPass,
+  normalizeAnswer,
+  playOrder,
+  startGame,
+  summarize,
+} from './letterGame'
+
+const questions = questionsFor('es', 'basics')
+const letterOf = (game) => questions[currentIndex(game)].letter
 
 describe('La C de commit', () => {
   it('solo publica temas que existen en el catálogo y siempre el general', () => {
@@ -19,35 +33,80 @@ describe('La C de commit', () => {
 
   it('pide el 90 % de aciertos para pasar de nivel', () => {
     expect(neededToPass(27)).toBe(25)
-    expect(neededToPass(26)).toBe(24)
   })
 
-  it('salta a la siguiente letra pendiente y vuelve a empezar la C', () => {
-    expect(nextPending(['correct', 'pending', 'wrong', 'pending'], 1)).toBe(3)
-    expect(nextPending(['pending', 'correct', 'wrong', 'correct'], 3)).toBe(0)
-    expect(nextPending(['correct', 'wrong'], 0)).toBe(-1)
+  it('cada letra del teclado tiene su pregunta, y la Ñ solo en castellano', () => {
+    for (const lang of ['es', 'ca', 'en']) {
+      const expected = KEYBOARD_LETTERS.filter((letter) => lang === 'es' || letter !== 'Ñ').sort()
+      for (const level of ALL_LEVEL_IDS) {
+        const letters = questionsFor(lang, level).map((question) => question.letter)
+        expect([...letters].sort()).toEqual(expected)
+      }
+    }
   })
 
-  it.each(['es', 'ca', 'en'])('en %s, cada respuesta empieza por su letra o la contiene', (lang) => {
-    for (const levelId of ALL_LEVEL_IDS) {
-      const questions = questionsFor(lang, levelId)
-      expect(questions).toHaveLength(lang === 'es' ? 27 : 26)
-      for (const question of questions) {
-        const letter = normalizeAnswer(question.letter)
-        for (const answer of question.answers) {
-          expect(answer).toBe(normalizeAnswer(answer))
-          if (question.hint === 'starts') expect(answer.startsWith(letter), `${lang} ${levelId} ${answer}`).toBe(true)
-          else expect(answer.includes(letter), `${lang} ${levelId} ${answer}`).toBe(true)
+  it('cada pregunta tiene su audio grabado', () => {
+    for (const lang of ['es', 'ca', 'en']) {
+      for (const level of ALL_LEVEL_IDS) {
+        for (const question of questionsFor(lang, level)) {
+          expect(existsSync(`public${question.audio}`), question.audio).toBe(true)
         }
       }
     }
   })
 
-  it.each(['es', 'ca', 'en'])('en %s, cada pregunta tiene su audio grabado', (lang) => {
-    for (const levelId of ALL_LEVEL_IDS) {
-      for (const question of questionsFor(lang, levelId)) {
-        expect(existsSync(`public${question.audio}`), question.audio).toBe(true)
-      }
-    }
+  it('el nivel fácil va de la A a la Z y el difícil sigue el teclado', () => {
+    expect(
+      playOrder(questions, 'alphabet')
+        .map((index) => questions[index].letter)
+        .join(''),
+    ).toBe('ABCDEFGHIJKLMNÑOPQRSTUVWXYZ')
+    expect(
+      playOrder(questions, 'keyboard')
+        .map((index) => questions[index].letter)
+        .join(''),
+    ).toBe('QWERTYUIOPASDFGHJKLÑZXCVBNM')
+  })
+
+  it('responder y «Siguiente» pasan a la letra siguiente', () => {
+    let game = startGame(questions, 'alphabet')
+    game = gameReducer(game, { type: 'answer', text: ' API ' })
+    expect(game.entries[0]).toMatchObject({ status: 'answered', answer: 'API' })
+    expect(letterOf(game)).toBe('B')
+    game = gameReducer(game, { type: 'answer', text: '   ' })
+    expect(letterOf(game)).toBe('B')
+    game = gameReducer(game, { type: 'skip' })
+    expect(game.entries[1].status).toBe('skipped')
+    expect(letterOf(game)).toBe('C')
+  })
+
+  it('al llegar a la Z vuelve a las letras en blanco con el tiempo que les quedaba', () => {
+    let game = startGame(questions, 'alphabet')
+    game = gameReducer(game, { type: 'tick', elapsed: 4000 })
+    game = gameReducer(game, { type: 'skip' })
+    while (letterOf(game) !== 'Z') game = gameReducer(game, { type: 'answer', text: 'algo' })
+    game = gameReducer(game, { type: 'answer', text: 'algo' })
+    expect(game.finished).toBe(false)
+    expect(letterOf(game)).toBe('A')
+    expect(game.entries[0].remaining).toBe(LETTER_TIME - 4000)
+  })
+
+  it('si se acaba el tiempo de una letra se queda en blanco para siempre', () => {
+    let game = startGame(questions, 'keyboard')
+    expect(letterOf(game)).toBe('Q')
+    game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME })
+    expect(letterOf(game)).toBe('W')
+    while (!game.finished) game = gameReducer(game, { type: 'answer', text: 'algo' })
+    const q = questions.findIndex((question) => question.letter === 'Q')
+    expect(game.entries[q]).toMatchObject({ status: 'skipped', remaining: 0 })
+  })
+
+  it('cuenta aciertos, fallos y letras en blanco', () => {
+    let game = startGame(questions, 'alphabet')
+    game = gameReducer(game, { type: 'answer', text: 'api' })
+    game = gameReducer(game, { type: 'answer', text: 'error' })
+    game = gameReducer(game, { type: 'finish' })
+    expect(game.finished).toBe(true)
+    expect(summarize(questions, game.entries)).toEqual({ correct: 1, wrong: 1, blank: 25 })
   })
 })

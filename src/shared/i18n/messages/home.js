@@ -59,9 +59,9 @@ export default {
       eyebrow: 'Aprende jugando',
       title: 'Repasa conceptos jugando',
       description:
-        'Pon a prueba lo que sabes de programación con La C de commit: una pregunta por cada letra, de la A a la Z, en tres niveles.',
+        'Pon a prueba lo que sabes de programación con La C de commit: rellena un teclado 3D con una pregunta por letra, en tres niveles.',
       examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
-      features: { letters: 'Una pregunta por letra', voice: 'Con voz y sonidos', free: 'Gratis y sin registro' },
+      features: { letters: 'Una pregunta por letra', voice: 'Con voz', free: 'Gratis y sin registro' },
       cta: 'Jugar a La C de commit',
     },
     guides: {
@@ -187,9 +187,9 @@ export default {
       eyebrow: 'Aprèn jugant',
       title: 'Repassa conceptes jugant',
       description:
-        'Posa a prova el que saps de programació amb La C de commit: una pregunta per cada lletra, de la A a la Z, en tres nivells.',
+        'Posa a prova el que saps de programació amb La C de commit: omple un teclat 3D amb una pregunta per lletra, en tres nivells.',
       examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
-      features: { letters: 'Una pregunta per lletra', voice: 'Amb veu i sons', free: 'Gratuït i sense registre' },
+      features: { letters: 'Una pregunta per lletra', voice: 'Amb veu', free: 'Gratuït i sense registre' },
       cta: 'Juga a La C de commit',
     },
     guides: {
@@ -315,9 +315,9 @@ export default {
       eyebrow: 'Learn by playing',
       title: 'Review concepts by playing',
       description:
-        'Test what you know about coding with C is for Commit: one question for each letter, from A to Z, across three levels.',
+        'Test what you know about coding with C is for Commit: fill a 3D keyboard with one question per letter, across three levels.',
       examples: { basics: 'API, Git, HTML, Linux…', junior: 'JSON, REST, TypeScript…', pro: 'JWT, Redis, SOLID…' },
-      features: { letters: 'One question per letter', voice: 'With voice and sounds', free: 'Free, no sign-up' },
+      features: { letters: 'One question per letter', voice: 'With voice', free: 'Free, no sign-up' },
       cta: 'Play C is for Commit',
     },
     guides: {

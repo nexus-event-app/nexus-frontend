@@ -4,15 +4,7 @@ import Icon from '@/shared/components/Icon'
 import { paths } from '@/shared/config/paths'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
-
-const PREVIEW = ['A', 'B', 'C', 'D', 'E', 'F', 'G', 'H']
-const PREVIEW_TONES = ['correct', 'correct', 'wrong', 'correct', 'current', 'pending', 'pending', 'pending']
-const TONES = {
-  correct: 'bg-emerald-600 text-white',
-  wrong: 'bg-red-600 text-white',
-  current: 'bg-brand-600 text-white scale-110',
-  pending: 'bg-accent-soft text-accent',
-}
+import MiniKeyboard from './MiniKeyboard'
 
 export default function LetterGameTeaser({ className }) {
   const { t } = useI18n()
@@ -25,26 +17,14 @@ export default function LetterGameTeaser({ className }) {
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-ink-muted">{t('game.teaser.text')}</p>
       </hgroup>
-      <p className="grid gap-6 rounded-3xl border border-slate-200 bg-surface p-6 shadow-card sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
-        <span aria-hidden="true" className="flex flex-wrap gap-2">
-          {PREVIEW.map((letter, index) => (
-            <span
-              key={letter}
-              className={cx(
-                'grid h-11 w-11 place-items-center rounded-full text-lg font-bold',
-                TONES[PREVIEW_TONES[index]],
-              )}
-            >
-              {letter}
-            </span>
-          ))}
-        </span>
+      <article className="grid gap-6 rounded-3xl border border-slate-200 bg-surface p-6 shadow-card sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-center">
+        <MiniKeyboard className="justify-self-center lg:justify-self-start" />
         <ButtonLink to={paths.game} size="lg" className="justify-self-start shadow-pop">
           <Icon name="play" className="h-5 w-5" />
           {t('game.teaser.cta')}
           <Icon name="arrow-right" className="h-4 w-4" />
         </ButtonLink>
-      </p>
+      </article>
     </section>
   )
 }

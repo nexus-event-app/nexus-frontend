@@ -1,5 +1,5 @@
 import { LEVEL_IDS } from '@/features/game/data/levels'
-import { letterPosition } from '@/features/game/utils/letterGame'
+import MiniKeyboard from '@/features/game/components/MiniKeyboard'
 import Eyebrow from '@/shared/components/Eyebrow'
 import Icon from '@/shared/components/Icon'
 import Illustration from '@/shared/components/Illustration'
@@ -7,46 +7,12 @@ import { illustrations } from '@/shared/config/illustrations'
 import { paths } from '@/shared/config/paths'
 import { Link } from '@/shared/i18n/router'
 import { useI18n } from '@/shared/i18n/useI18n'
-import { cx } from '@/shared/utils/classNames'
 
-const PREVIEW_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'.split('')
-const PREVIEW_TONES = { 0: 'correct', 1: 'correct', 2: 'wrong', 3: 'correct', 4: 'correct', 5: 'current' }
-const TONES = {
-  correct: 'border-emerald-700 bg-emerald-700 text-white',
-  wrong: 'border-orange-700 bg-orange-700 text-white',
-  current: 'z-10 mt-[2px] border-brand-800 bg-brand-600 text-white ring-4 ring-brand-600/25',
-  pending: 'border-accent-line bg-surface text-accent',
-}
 const FEATURES = [
   { key: 'letters', icon: 'sparkles' },
   { key: 'voice', icon: 'speaker' },
   { key: 'free', icon: 'heart' },
 ]
-
-function MiniWheel({ placeholder }) {
-  return (
-    <figure aria-hidden="true" className="relative m-0 aspect-square w-48 shrink-0 justify-self-center sm:w-64">
-      {PREVIEW_LETTERS.map((letter, index) => (
-        <span
-          key={letter}
-          style={letterPosition(index, PREVIEW_LETTERS.length)}
-          className={cx(
-            'absolute grid aspect-square w-[9%] -translate-x-1/2 -translate-y-1/2 place-items-center rounded-md border-2 text-[0.6rem] font-bold sm:text-[0.7rem]',
-            TONES[PREVIEW_TONES[index] ?? 'pending'],
-          )}
-        >
-          {letter}
-        </span>
-      ))}
-      <span className="absolute inset-[28%] grid place-content-center text-center">
-        <span className="text-5xl font-bold leading-none text-accent">F</span>
-        <span className="mt-2 rounded-full border-2 border-accent-line bg-surface px-3 py-1 text-xs text-ink-muted">
-          {placeholder}
-        </span>
-      </span>
-    </figure>
-  )
-}
 
 export default function HomeGameSection() {
   const { t } = useI18n()
@@ -65,7 +31,7 @@ export default function HomeGameSection() {
       </header>
 
       <article className="grid items-center gap-6 rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:gap-8 sm:p-8 md:grid-cols-[auto_minmax(0,1fr)]">
-        <MiniWheel placeholder={t('game.answerPlaceholder')} />
+        <MiniKeyboard className="justify-self-center" />
         <section aria-labelledby="home-game-game" className="grid gap-4 sm:gap-5">
           <h3 id="home-game-game" className="sr-only text-xl font-bold text-ink sm:not-sr-only">
             {t('game.title')}
