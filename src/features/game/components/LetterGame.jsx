@@ -21,7 +21,7 @@ import {
   summarize,
   verdictOf,
 } from '../utils/letterGame'
-import { playCorrectSound, playWrongSound } from '../utils/sounds'
+import { playCorrectSound, playMoveSound, playWrongSound } from '../utils/sounds'
 import Hourglass from './Hourglass'
 import Keyboard3D from './Keyboard3D'
 import QuestionCard, { PRIMARY_BUTTON, SECONDARY_BUTTON } from './QuestionCard'
@@ -124,6 +124,7 @@ export default function LetterGame() {
   const [levelId, setLevelId] = useState(() => firstOpenLevel(passed))
   const [mode, setMode] = useState(MODES[0])
   const [voice, setVoice] = useState(false)
+  const [sounds, setSounds] = useState(true)
   const [playing, setPlaying] = useState(false)
   const [landed, setLanded] = useState({})
   const [flight, setFlight] = useState(null)
@@ -178,6 +179,7 @@ export default function LetterGame() {
     if (turn === game.turn) return
     shownRef.current = { index: game.finished || game.choosing ? null : currentIndex(game), turn: game.turn }
     if (previous === undefined || previous === null) return
+    if (sounds) playMoveSound()
     const target = keyElements.current.get(questions[previous]?.letter)
     const from = cardRef.current?.getBoundingClientRect() ?? lastCardRect.current
     const to = target?.getBoundingClientRect()
@@ -191,7 +193,7 @@ export default function LetterGame() {
       if (current) land(current.index)
       return { index: previous, text: sent.status === 'answered' ? sent.answer : '', from, to, turn: game.turn }
     })
-  }, [game, playing, questions, land])
+  }, [game, playing, questions, land, sounds])
 
   useLayoutEffect(() => {
     if (cardRef.current) lastCardRect.current = cardRef.current.getBoundingClientRect()
@@ -240,12 +242,12 @@ export default function LetterGame() {
   }, [finished, questions.length, stop, reducedMotion])
 
   useEffect(() => {
-    if (!finished || reducedMotion || revealed === 0) return
+    if (!finished || !sounds || reducedMotion || revealed === 0) return
     const position = revealed - 1
     const verdict = verdictOf(questions[position], game.entries[position])
     if (verdict === 'correct') playCorrectSound()
     if (verdict === 'wrong') playWrongSound()
-  }, [finished, reducedMotion, revealed, questions, game.entries])
+  }, [finished, sounds, reducedMotion, revealed, questions, game.entries])
 
   useEffect(() => {
     if (!revealDone || countedRef.current) return
@@ -352,7 +354,7 @@ export default function LetterGame() {
               t('game.rules.letters', { count: questions.length }),
               t('game.rules.answer'),
               t('game.rules.time', { seconds: SECONDS_PER_LETTER, warning: HOURGLASS_SECONDS }),
-              t('game.rules.round'),
+              t('game.rules.round', { warning: HOURGLASS_SECONDS }),
               t('game.rules.reveal'),
               nextLevel
                 ? t('game.rules.pass', { needed, total: questions.length, level: t(`game.levels.${nextLevel}`) })
@@ -408,6 +410,13 @@ export default function LetterGame() {
               onChange={setVoice}
             />
           )}
+          <Switch
+            id="game-sounds"
+            label={t('game.rules.soundsLabel')}
+            help={t('game.rules.soundsHelp')}
+            checked={sounds}
+            onChange={setSounds}
+          />
           <menu className="flex flex-wrap items-center justify-between gap-3">
             <li>
               <ShareButton title={t('game.title')} text={t('game.share.invite')} />

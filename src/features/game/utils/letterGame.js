@@ -2,6 +2,7 @@ export const PASS_RATIO = 0.9
 export const SECONDS_PER_LETTER = 11
 export const HOURGLASS_SECONDS = 8
 export const LETTER_TIME = SECONDS_PER_LETTER * 1000
+export const RETRY_TIME = HOURGLASS_SECONDS * 1000
 export const MODES = ['alphabet', 'keyboard']
 
 export const KEY_ROWS = [
@@ -65,8 +66,16 @@ function settle(game, entry) {
   const entries = game.entries.map((item, position) => (position === index ? { ...item, ...entry } : item))
   const updated = { ...game, entries, turn: game.turn + 1 }
   if (!game.secondRound && game.step + 1 < game.order.length) return { ...updated, step: game.step + 1 }
-  if (openIndexes(updated).length === 0) return { ...updated, finished: true }
-  return { ...updated, choosing: true, secondRound: true }
+  const ready = game.secondRound ? updated : giveSecondChance(updated)
+  if (openIndexes(ready).length === 0) return { ...ready, finished: true }
+  return { ...ready, choosing: true, secondRound: true }
+}
+
+function giveSecondChance(game) {
+  const entries = game.entries.map((item) =>
+    item.status === 'skipped' ? { ...item, remaining: Math.max(item.remaining, RETRY_TIME) } : item,
+  )
+  return { ...game, entries }
 }
 
 function pick(game, index) {

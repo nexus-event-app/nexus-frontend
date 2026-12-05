@@ -28,9 +28,9 @@ const texts = {
         letters: 'Una pregunta por cada letra del teclado, {count} en total. Cada respuesta cae en su tecla.',
         answer:
           'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente»: la tecla se queda con nuestro logo.',
-        time: 'Tienes {seconds} segundos por letra y no verás el cronómetro: cuando queden {warning}, el reloj de arena empezará a moverse. Si se acaba el tiempo, la letra se queda en blanco.',
+        time: 'Tienes {seconds} segundos por letra y no verás el cronómetro: cuando queden {warning}, el reloj de arena empezará a moverse. Si se acaba el tiempo, la letra se queda en blanco y podrás volver a ella al final.',
         round:
-          'Al pasar la última letra, las teclas que dejaste con «Siguiente» se quedan parpadeando con nuestro logo. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta, con los segundos que le quedaban.',
+          'Al pasar la última letra, las teclas que quedaron en blanco se quedan parpadeando con nuestro logo. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta, con los segundos que le quedaban (al menos {warning}).',
         reveal:
           'Al terminar se destapa el teclado: verde si aciertas y naranja si fallas. Pulsa una tecla naranja o con el logo para ver su pregunta y la respuesta.',
         pass: 'Acierta {needed} de {total} para pasar al {level}.',
@@ -42,6 +42,8 @@ const texts = {
         },
         voiceLabel: 'Leer las preguntas en voz alta',
         voiceHelp: 'Con una voz grabada, en el idioma de la web',
+        soundsLabel: 'Sonidos',
+        soundsHelp: 'Un sonido suave al enviar cada respuesta y, al final, el de acierto o fallo de cada tecla',
         start: 'Empezar a jugar',
       },
       choose: {
@@ -131,9 +133,9 @@ const texts = {
         letters: 'Una pregunta per cada lletra del teclat, {count} en total. Cada resposta cau a la seva tecla.',
         answer:
           'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent»: la tecla es queda amb el nostre logo.',
-        time: 'Tens {seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps, la lletra es queda en blanc.',
+        time: 'Tens {seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps, la lletra es queda en blanc i hi podràs tornar al final.',
         round:
-          'En passar l’última lletra, les tecles que has deixat amb «Següent» es queden parpellejant amb el nostre logo. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta, amb els segons que li quedaven.',
+          'En passar l’última lletra, les tecles que han quedat en blanc es queden parpellejant amb el nostre logo. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta, amb els segons que li quedaven (com a mínim {warning}).',
         reveal:
           'En acabar es destapa el teclat: verd si l’encertes i taronja si falles. Prem una tecla taronja o amb el logo per veure’n la pregunta i la resposta.',
         pass: 'Encerta’n {needed} de {total} per passar al {level}.',
@@ -145,6 +147,8 @@ const texts = {
         },
         voiceLabel: 'Llegir les preguntes en veu alta',
         voiceHelp: 'Amb una veu gravada, en l’idioma del web',
+        soundsLabel: 'Sons',
+        soundsHelp: 'Un so suau en enviar cada resposta i, al final, el d’encert o error de cada tecla',
         start: 'Comença a jugar',
       },
       choose: {
@@ -232,9 +236,9 @@ const texts = {
         level: 'You are playing {level}',
         letters: 'One question for each letter on the keyboard, {count} in total. Each answer lands on its key.',
         answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”: the key keeps our logo.',
-        time: 'You have {seconds} seconds per letter and you won’t see the clock: when {warning} are left, the hourglass starts moving. If time runs out, the letter stays blank.',
+        time: 'You have {seconds} seconds per letter and you won’t see the clock: when {warning} are left, the hourglass starts moving. If time runs out, the letter stays blank and you can come back to it at the end.',
         round:
-          'After the last letter, the keys you left with “Next” keep blinking with our logo. Press one to flip it and see its letter, and press it again to answer its question, with the seconds it had left.',
+          'After the last letter, the keys left blank keep blinking with our logo. Press one to flip it and see its letter, and press it again to answer its question, with the seconds it had left (at least {warning}).',
         reveal:
           'At the end the keyboard is revealed: green if you got it right and orange if not. Press an orange key or one with our logo to see its question and the answer.',
         pass: 'Get {needed} out of {total} right to move on to {level}.',
@@ -246,6 +250,8 @@ const texts = {
         },
         voiceLabel: 'Read the questions aloud',
         voiceHelp: 'With a recorded voice, in the site’s language',
+        soundsLabel: 'Sounds',
+        soundsHelp: 'A soft sound as each answer is sent and, at the end, a right or wrong sound for each key',
         start: 'Start playing',
       },
       choose: {

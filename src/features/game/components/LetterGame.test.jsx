@@ -3,11 +3,11 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { countEvent } from '@/shared/analytics/pageViews'
-import { playCorrectSound, playWrongSound } from '../utils/sounds'
+import { playCorrectSound, playMoveSound, playWrongSound } from '../utils/sounds'
 import LetterGame from './LetterGame'
 
 vi.mock('@/shared/analytics/pageViews', () => ({ countEvent: vi.fn() }))
-vi.mock('../utils/sounds', () => ({ playCorrectSound: vi.fn(), playWrongSound: vi.fn() }))
+vi.mock('../utils/sounds', () => ({ playCorrectSound: vi.fn(), playMoveSound: vi.fn(), playWrongSound: vi.fn() }))
 
 const keyboard = () => screen.getByRole('figure', { name: 'Teclado de respuestas' })
 
@@ -154,6 +154,34 @@ describe('LetterGame', () => {
     await act(() => vi.advanceTimersByTimeAsync(420))
     expect(within(keyboard()).getByText('B: fallada')).toBeInTheDocument()
     expect(playWrongSound).toHaveBeenCalledTimes(1)
+  })
+
+  it('suena al enviar cada respuesta al teclado, y sin sonidos no suena nada', async () => {
+    const user = userEvent.setup()
+    const { unmount } = renderWithProviders(<LetterGame />)
+    expect(screen.getByRole('switch', { name: 'Sonidos' })).toBeChecked()
+    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Siguiente' }))
+    expect(playMoveSound).toHaveBeenCalledTimes(2)
+    unmount()
+
+    vi.clearAllMocks()
+    restoreMotion()
+    restoreMotion = () => {}
+    vi.useFakeTimers({ shouldAdvanceTime: true })
+    const quiet = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    renderWithProviders(<LetterGame />)
+    await quiet.click(screen.getByRole('switch', { name: 'Sonidos' }))
+    await quiet.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await quiet.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
+    await quiet.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
+    await quiet.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+    await act(() => vi.advanceTimersByTimeAsync(2_000))
+    expect(within(keyboard()).getByText('B: fallada')).toBeInTheDocument()
+    expect(playMoveSound).not.toHaveBeenCalled()
+    expect(playCorrectSound).not.toHaveBeenCalled()
+    expect(playWrongSound).not.toHaveBeenCalled()
   })
 
   it('al superar un nivel ofrece el siguiente y la próxima partida empieza en él', async () => {
