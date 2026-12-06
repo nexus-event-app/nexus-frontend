@@ -3,8 +3,6 @@ import { THEMES } from '@/features/game/data/levels'
 import { THEME_LOOKS } from '@/features/game/data/themeLooks'
 import Eyebrow from '@/shared/components/Eyebrow'
 import Icon from '@/shared/components/Icon'
-import Illustration from '@/shared/components/Illustration'
-import { illustrations } from '@/shared/config/illustrations'
 import { paths } from '@/shared/config/paths'
 import { Link } from '@/shared/i18n/router'
 import { useI18n } from '@/shared/i18n/useI18n'
@@ -25,7 +23,7 @@ export default function HomeGameSection() {
 
   return (
     <section aria-labelledby="home-game" className="page-container py-12 sm:py-16">
-      <header className="mb-6 grid gap-5 xl:grid-cols-[minmax(0,1fr)_21rem] xl:items-end">
+      <header className="mb-8 grid gap-6 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-end">
         <hgroup>
           <Eyebrow>{t('home.game.eyebrow')}</Eyebrow>
           <h2 id="home-game" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -33,12 +31,12 @@ export default function HomeGameSection() {
           </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ink-muted">{t('home.game.description')}</p>
         </hgroup>
-        <Illustration {...illustrations.letterGame} className="-mb-6 hidden xl:block" />
+        <MiniKeyboard className="hidden justify-self-center sm:grid" />
       </header>
 
       <article
         aria-labelledby="home-game-name"
-        className="relative isolate grid items-center gap-8 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-br from-brand-700 via-brand-900 to-[#0b0a24] p-5 text-white shadow-[0_1.5rem_3rem_-1.25rem_rgba(30,27,75,0.75)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_auto] lg:gap-10"
+        className="relative isolate grid items-center gap-8 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-br from-brand-700 via-brand-900 to-[#0b0a24] p-5 text-white shadow-[0_1.5rem_3rem_-1.25rem_rgba(30,27,75,0.75)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10"
       >
         <span
           aria-hidden="true"
@@ -54,7 +52,6 @@ export default function HomeGameSection() {
           </h3>
           <p className="max-w-xl text-lg leading-relaxed text-brand-100">{t('game.teaser.text')}</p>
         </header>
-        <MiniKeyboard className="hidden justify-self-center sm:grid lg:col-start-2 lg:row-span-2 lg:row-start-1" />
         <nav aria-labelledby="home-game-themes" className="grid gap-3">
           <h4 id="home-game-themes" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
             {t('game.themes.label')}
