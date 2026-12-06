@@ -100,6 +100,7 @@ const texts = {
       },
       result: {
         title: 'Tu resultado',
+        back: 'Atrás',
         passed: '¡Nivel superado!',
         almost: '¡Casi lo tienes!',
         unlocked: 'Has desbloqueado el {level}.',
@@ -226,6 +227,7 @@ const texts = {
       },
       result: {
         title: 'El teu resultat',
+        back: 'Enrere',
         passed: 'Nivell superat!',
         almost: 'Gairebé ho tens!',
         unlocked: 'Has desbloquejat el {level}.',
@@ -351,6 +353,7 @@ const texts = {
         score: 'I got {correct} out of {total} on C is for Commit in {time}. Can you beat it?',
       },
       result: {
+        back: 'Back',
         title: 'Your result',
         passed: 'Level passed!',
         almost: 'Almost there!',

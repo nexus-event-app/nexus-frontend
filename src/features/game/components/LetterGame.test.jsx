@@ -148,6 +148,10 @@ describe('LetterGame', () => {
     const next = screen.getByRole('complementary', { name: 'Ver la pregunta de la C' })
     expect(within(next).getByText('La dejaste en blanco.')).toBeInTheDocument()
     expect(within(next).getByText('CSS')).toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Atrás' }))
+    expect(screen.getByRole('form', { name: 'Prepara tu partida' })).toBeInTheDocument()
+    expect(screen.queryByRole('heading', { name: '¡Casi lo tienes!' })).not.toBeInTheDocument()
   })
 
   it('al pasar la última letra las teclas en blanco parpadean: un toque las gira y otro abre su pregunta', async () => {

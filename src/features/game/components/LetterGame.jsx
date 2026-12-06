@@ -335,6 +335,17 @@ export default function LetterGame() {
     dispatch({ type: 'finish' })
   }
 
+  const backToSetup = () => {
+    stop()
+    setReviewing(null)
+    setFlight(null)
+    setPlaying(false)
+    const reduce = prefersReducedMotion()
+    requestAnimationFrame(() =>
+      boardRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }),
+    )
+  }
+
   const keys = questions.map((item, position) => {
     const itemEntry = game.entries[position]
     const verdict = verdictOf(item, itemEntry)
@@ -554,6 +565,12 @@ export default function LetterGame() {
                   : t('game.result.needed', { needed })}
               </p>
               <menu className="flex flex-wrap justify-center gap-2">
+                <li>
+                  <button type="button" onClick={backToSetup} className={SECONDARY_BUTTON}>
+                    <Icon name="arrow-left" className="h-4 w-4" />
+                    {t('game.result.back')}
+                  </button>
+                </li>
                 {passedLevel && nextLevel && (
                   <li>
                     <button type="button" onClick={() => start(nextLevel)} className={PRIMARY_BUTTON}>
