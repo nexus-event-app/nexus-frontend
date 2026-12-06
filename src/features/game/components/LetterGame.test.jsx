@@ -1,4 +1,4 @@
-import { act, screen, within } from '@testing-library/react'
+import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
@@ -278,6 +278,24 @@ describe('LetterGame', () => {
     expect(screen.getByText('Con la B')).toBeInTheDocument()
     expect(playTimeoutSound).toHaveBeenCalledTimes(1)
     expect(playSkipSound).not.toHaveBeenCalled()
+  })
+
+  it('con «Leído» las normas desaparecen, no vuelven a salir y se pueden abrir desde la partida', async () => {
+    const user = setup()
+    const { unmount } = renderWithProviders(<LetterGame />)
+    await user.click(screen.getByRole('button', { name: 'Leído' }))
+    expect(screen.queryByRole('heading', { name: 'Normas del juego' })).not.toBeInTheDocument()
+    expect(screen.getByRole('form', { name: 'Prepara tu partida' })).toBeInTheDocument()
+    await waitFor(() => expect(screen.getByRole('button', { name: 'Ver normas' })).toHaveFocus())
+    unmount()
+
+    renderWithProviders(<LetterGame />)
+    expect(screen.queryByRole('heading', { name: 'Normas del juego' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Ver normas' }))
+    expect(screen.getByRole('heading', { name: 'Normas del juego' })).toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: 'Ver normas' })).not.toBeInTheDocument()
+    await user.click(screen.getByRole('button', { name: 'Leído' }))
+    expect(screen.queryByRole('heading', { name: 'Normas del juego' })).not.toBeInTheDocument()
   })
 
   it('al superar un nivel ofrece el siguiente y deja volver a jugar los superados', async () => {

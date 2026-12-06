@@ -7,6 +7,7 @@ import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { LEVEL_IDS, questionsFor } from '../data/levels'
 import { useGameProgress } from '../hooks/useGameProgress'
+import { useRulesRead } from '../hooks/useRulesRead'
 import { useSpeech } from '../hooks/useSpeech'
 import {
   COUNTDOWN_FROM,
@@ -146,6 +147,11 @@ export default function LetterGame() {
   const [playing, setPlaying] = useState(false)
   const [countdown, setCountdown] = useState(null)
   const [celebrating, setCelebrating] = useState(false)
+  const { rulesRead, markRulesRead } = useRulesRead()
+  const [rulesOpen, setRulesOpen] = useState(false)
+  const showRules = !rulesRead || rulesOpen
+  const rulesHeadingRef = useRef(null)
+  const showRulesButtonRef = useRef(null)
   const [landed, setLanded] = useState({})
   const [flight, setFlight] = useState(null)
   const [revealed, setRevealed] = useState(0)
@@ -412,7 +418,8 @@ export default function LetterGame() {
       aria-labelledby="game-board"
       className={cx(
         'mx-auto mt-5 grid w-full max-w-6xl scroll-mt-24 grid-cols-[minmax(0,1fr)] justify-items-center gap-8',
-        !playing && 'gap-4 lg:max-w-7xl lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)] lg:items-stretch',
+        !playing && 'gap-4 lg:max-w-7xl lg:items-stretch',
+        !playing && showRules && 'lg:grid-cols-[minmax(0,1.3fr)_minmax(0,1fr)]',
       )}
     >
       <h2 id="game-board" className="sr-only">
@@ -421,34 +428,45 @@ export default function LetterGame() {
 
       {!playing && (
         <>
-          <GameRules
-            className="h-full w-full"
-            level={levelLabel}
-            rules={[
-              t('game.rules.letters', { count: questions.length }),
-              t('game.rules.answer'),
-              t('game.rules.time', { seconds: SECONDS_PER_LETTER, warning: HOURGLASS_SECONDS }),
-              t('game.rules.round'),
-              t('game.rules.reveal'),
-              t('game.rules.finish'),
-              nextLevel
-                ? t('game.rules.pass', { needed, total: questions.length, level: t(`game.levels.${nextLevel}`) })
-                : t('game.rules.passLast', { needed, total: questions.length }),
-            ]}
-          />
+          {showRules && (
+            <GameRules
+              onRead={() => {
+                markRulesRead()
+                setRulesOpen(false)
+                requestAnimationFrame(() => showRulesButtonRef.current?.focus())
+              }}
+              headingRef={rulesHeadingRef}
+              className="h-full w-full"
+              level={levelLabel}
+              rules={[
+                t('game.rules.letters', { count: questions.length }),
+                t('game.rules.answer'),
+                t('game.rules.time', { seconds: SECONDS_PER_LETTER, warning: HOURGLASS_SECONDS }),
+                t('game.rules.round'),
+                t('game.rules.reveal'),
+                t('game.rules.finish'),
+                nextLevel
+                  ? t('game.rules.pass', { needed, total: questions.length, level: t(`game.levels.${nextLevel}`) })
+                  : t('game.rules.passLast', { needed, total: questions.length }),
+              ]}
+            />
+          )}
           <form
             aria-labelledby="game-setup-title"
             onSubmit={(event) => {
               event.preventDefault()
               start()
             }}
-            className="relative isolate flex w-full flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-b from-brand-900 to-[#0b0a24] pb-5 text-white shadow-[0_1rem_2.5rem_-1rem_rgba(30,27,75,0.7)] sm:pb-6 [&>*:not(header)]:mx-5 sm:[&>*:not(header)]:mx-6"
+            className={cx(
+              'relative isolate flex w-full flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-b from-brand-900 to-[#0b0a24] pb-5 text-white shadow-[0_1rem_2.5rem_-1rem_rgba(30,27,75,0.7)] sm:pb-6 [&>*:not(header)]:mx-5 sm:[&>*:not(header)]:mx-6',
+              !showRules && 'max-w-xl justify-self-center',
+            )}
           >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-16 -left-10 -z-10 h-44 w-44 rounded-full bg-brand-500/30 blur-3xl"
             />
-            <header className="relative isolate overflow-hidden border-b border-white/10 bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 px-5 py-3.5 sm:px-6">
+            <header className="relative isolate flex flex-wrap items-center justify-between gap-3 overflow-hidden border-b border-white/10 bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 px-5 py-3.5 sm:px-6">
               <span
                 aria-hidden="true"
                 className="pointer-events-none absolute -right-10 -top-12 -z-10 h-36 w-36 rounded-full bg-emerald-300/25 blur-2xl"
@@ -456,6 +474,20 @@ export default function LetterGame() {
               <h3 id="game-setup-title" className="text-xl font-bold tracking-tight">
                 {t('game.rules.setup')}
               </h3>
+              {!showRules && (
+                <button
+                  ref={showRulesButtonRef}
+                  type="button"
+                  onClick={() => {
+                    setRulesOpen(true)
+                    requestAnimationFrame(() => rulesHeadingRef.current?.focus())
+                  }}
+                  className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-full bg-white/15 px-4 text-sm font-bold text-white ring-1 ring-white/30 transition-colors hover:bg-white/25 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70"
+                >
+                  <Icon name="document" className="h-4 w-4" />
+                  {t('game.rules.show')}
+                </button>
+              )}
             </header>
             <fieldset className="grid gap-3">
               <legend className="float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200">

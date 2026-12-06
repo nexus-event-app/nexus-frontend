@@ -19,7 +19,7 @@ const LEGEND = [
   { id: 'blank', face: 'shadow-[0_0.25rem_0_#3730a3]', mark: <LogoMark className="h-full w-full" /> },
 ]
 
-export default function GameRules({ level, rules, className }) {
+export default function GameRules({ level, rules, onRead, headingRef, className }) {
   const { t } = useI18n()
 
   return (
@@ -35,7 +35,12 @@ export default function GameRules({ level, rules, className }) {
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-12 -z-10 h-36 w-36 rounded-full bg-amber-400/25 blur-2xl"
         />
-        <h3 id="game-rules-title" className="text-xl font-bold tracking-tight">
+        <h3
+          id="game-rules-title"
+          ref={headingRef}
+          tabIndex={-1}
+          className="text-xl font-bold tracking-tight focus:outline-none"
+        >
           {t('game.rules.title')}
         </h3>
         <p className="inline-flex min-h-[2rem] items-center rounded-full bg-amber-400 px-3 text-sm font-bold text-brand-950">
@@ -55,19 +60,26 @@ export default function GameRules({ level, rules, className }) {
           </li>
         ))}
       </ol>
-      <ul
-        aria-label={t('game.rules.legend.label')}
-        className="mt-auto flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-slate-200 bg-canvas px-5 py-3"
-      >
-        {LEGEND.map((item) => (
-          <li key={item.id} className="flex items-center gap-2 text-sm font-bold text-ink">
-            <span aria-hidden="true" className={cx(KEYCAP, item.face)}>
-              {item.mark}
-            </span>
-            {t(`game.rules.legend.${item.id}`)}
-          </li>
-        ))}
-      </ul>
+      <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-canvas px-5 py-3">
+        <ul aria-label={t('game.rules.legend.label')} className="flex flex-wrap gap-x-5 gap-y-3">
+          {LEGEND.map((item) => (
+            <li key={item.id} className="flex items-center gap-2 text-sm font-bold text-ink">
+              <span aria-hidden="true" className={cx(KEYCAP, item.face)}>
+                {item.mark}
+              </span>
+              {t(`game.rules.legend.${item.id}`)}
+            </li>
+          ))}
+        </ul>
+        <button
+          type="button"
+          onClick={onRead}
+          className="inline-flex min-h-[2.75rem] items-center gap-2 rounded-2xl bg-brand-600 px-4 font-bold text-white shadow-[0_3px_0_#2e1a8a] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-brand-600/40 active:translate-y-[3px] active:shadow-none"
+        >
+          <Icon name="check" className="h-4 w-4 stroke-[3]" />
+          {t('game.rules.read')}
+        </button>
+      </footer>
     </article>
   )
 }

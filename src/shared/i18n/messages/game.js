@@ -49,6 +49,8 @@ const texts = {
           blank: 'Sin contestar',
         },
         setup: 'Prepara tu partida',
+        read: 'Leído',
+        show: 'Ver normas',
         finish:
           'Si acabas antes de los 5 minutos, pulsa «Terminar la partida»: al final verás en un cronómetro cuánto has tardado. ¡Cuanto menos, mejor!',
         pass: 'Acierta {needed} de {total} para pasar al {level}.',
@@ -180,6 +182,8 @@ const texts = {
           blank: 'Sense respondre',
         },
         setup: 'Prepara la teva partida',
+        read: 'Llegit',
+        show: 'Veure normes',
         finish:
           'Si acabes abans dels 5 minuts, prem «Acaba la partida»: al final veuràs en un cronòmetre quant has trigat. Com menys, millor!',
         pass: 'Encerta’n {needed} de {total} per passar al {level}.',
@@ -311,6 +315,8 @@ const texts = {
           blank: 'Not answered',
         },
         setup: 'Set up your game',
+        read: 'Got it',
+        show: 'See the rules',
         finish:
           'If you finish before the 5 minutes are up, press “End the game”: at the end a stopwatch shows how long you took. The faster, the better!',
         pass: 'Get {needed} out of {total} right to move on to {level}.',
