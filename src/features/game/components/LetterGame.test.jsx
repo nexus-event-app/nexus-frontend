@@ -69,7 +69,7 @@ describe('LetterGame', () => {
   it('explica las normas antes de empezar y enseña los niveles y solo pide el modo, la voz y los sonidos', () => {
     renderWithProviders(<LetterGame />)
     expect(screen.getByRole('heading', { name: 'Normas del juego' })).toBeInTheDocument()
-    expect(screen.getByText('Juegas el Nivel 1 · Primeros pasos')).toBeInTheDocument()
+    expect(screen.queryByText(/Juegas el Nivel/)).not.toBeInTheDocument()
     expect(screen.getByText(/11 segundos por letra/)).toBeInTheDocument()
     expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Junior.')).toBeInTheDocument()
     const legend = screen.getByRole('list', { name: 'Qué significa cada tecla' })
@@ -307,7 +307,6 @@ describe('LetterGame', () => {
   it('al superar un nivel ofrece el siguiente y deja volver a jugar los superados', async () => {
     window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
     renderWithProviders(<LetterGame />)
-    expect(screen.getByText('Juegas el Nivel 2 · Junior')).toBeInTheDocument()
     const levels = within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')
     expect(levels[0]).toHaveTextContent('Superado')
     expect(within(levels[1]).getByRole('button')).toHaveAttribute('aria-pressed', 'true')
@@ -316,7 +315,6 @@ describe('LetterGame', () => {
     await userEvent
       .setup({ advanceTimers: vi.advanceTimersByTime })
       .click(within(levels[0]).getByRole('button', { name: /Nivel 1 · Primeros pasos/ }))
-    expect(screen.getByText('Juegas el Nivel 1 · Primeros pasos')).toBeInTheDocument()
     expect(within(levels[0]).getByRole('button')).toHaveAttribute('aria-pressed', 'true')
     expect(levels[0]).toHaveTextContent('Superado')
   })

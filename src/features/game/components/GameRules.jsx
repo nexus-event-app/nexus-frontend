@@ -19,7 +19,7 @@ const LEGEND = [
   { id: 'blank', face: 'shadow-[0_0.25rem_0_#3730a3]', mark: <LogoMark className="h-full w-full" /> },
 ]
 
-export default function GameRules({ level, rules, onRead, headingRef, className }) {
+export default function GameRules({ rules, onRead, headingRef, className }) {
   const { t } = useI18n()
 
   return (
@@ -30,7 +30,7 @@ export default function GameRules({ level, rules, onRead, headingRef, className 
         className,
       )}
     >
-      <header className="relative isolate flex flex-wrap items-center justify-between gap-3 overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-5 py-4 text-white">
+      <header className="relative isolate overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-5 py-4 text-white">
         <span
           aria-hidden="true"
           className="pointer-events-none absolute -right-10 -top-12 -z-10 h-36 w-36 rounded-full bg-amber-400/25 blur-2xl"
@@ -43,9 +43,6 @@ export default function GameRules({ level, rules, onRead, headingRef, className 
         >
           {t('game.rules.title')}
         </h3>
-        <p className="inline-flex min-h-[2rem] items-center rounded-full bg-amber-400 px-3 text-sm font-bold text-brand-950">
-          {t('game.rules.level', { level })}
-        </p>
       </header>
       <ol className="grid gap-2 px-5 py-3.5 text-sm leading-snug text-ink-soft">
         {rules.map((rule, position) => (

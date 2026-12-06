@@ -437,7 +437,6 @@ export default function LetterGame() {
               }}
               headingRef={rulesHeadingRef}
               className="h-full w-full"
-              level={levelLabel}
               rules={[
                 t('game.rules.letters', { count: questions.length }),
                 t('game.rules.answer'),
@@ -632,7 +631,7 @@ export default function LetterGame() {
                   />
                 </li>
               </menu>
-              {reviewQuestion ? (
+              {reviewQuestion && (
                 <aside
                   ref={reviewRef}
                   aria-label={t('game.review.letter', { letter: reviewQuestion.letter })}
@@ -694,13 +693,6 @@ export default function LetterGame() {
                     </menu>
                   )}
                 </aside>
-              ) : (
-                reviewLetters.length > 0 && (
-                  <p className="flex items-center gap-2 rounded-2xl bg-accent-soft px-4 py-3 text-sm font-semibold text-accent-strong">
-                    <Icon name="eye" className="h-5 w-5 shrink-0" />
-                    {t('game.review.hint')}
-                  </p>
-                )
               )}
               <Stopwatch played={game.played} />
               <ul className="flex flex-wrap justify-center gap-2">
@@ -718,6 +710,12 @@ export default function LetterGame() {
                     : t('game.result.allDone')
                   : t('game.result.needed', { needed })}
               </p>
+              {!reviewQuestion && reviewLetters.length > 0 && (
+                <p className="flex items-center gap-3 rounded-2xl border-2 border-amber-400 bg-amber-100 px-5 py-3.5 font-bold text-amber-950 shadow-[0_0.3rem_0_#d97706] dark:border-amber-300 dark:bg-amber-300 dark:text-amber-950">
+                  <Icon name="eye" className="h-6 w-6 shrink-0" />
+                  {t('game.review.hint')}
+                </p>
+              )}
             </>
           )}
         </article>

@@ -34,7 +34,6 @@ const texts = {
       },
       rules: {
         title: 'Normas del juego',
-        level: 'Juegas el {level}',
         letters: 'Una pregunta por cada letra del teclado, {count} en total.',
         answer: 'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente».',
         time: '{seconds} segundos por letra y no verás el cronómetro: cuando queden {warning} segundos, el reloj de arena empezará a moverse. Si se acaba el tiempo sin responder, pasarás a la siguiente letra y podrás volver a ella cuando acabes todas.',
@@ -167,7 +166,6 @@ const texts = {
       },
       rules: {
         title: 'Normes del joc',
-        level: 'Jugues el {level}',
         letters: 'Una pregunta per cada lletra del teclat, {count} en total.',
         answer: 'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent».',
         time: '{seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps sense respondre, passaràs a la lletra següent i hi podràs tornar quan les acabis totes.',
@@ -300,7 +298,6 @@ const texts = {
       },
       rules: {
         title: 'Game rules',
-        level: 'You are playing {level}',
         letters: 'One question for each letter on the keyboard, {count} in total.',
         answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”.',
         time: '{seconds} seconds per letter and you won’t see the clock: when {warning} seconds are left, the hourglass starts moving. If time runs out before you answer, you move on to the next letter and can come back to it once you have gone through them all.',
