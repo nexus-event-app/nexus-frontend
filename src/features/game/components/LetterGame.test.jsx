@@ -89,6 +89,29 @@ describe('LetterGame', () => {
     expect(within(keyboard()).getByText('A: sin responder')).toBeInTheDocument()
   })
 
+  it('deja elegir la temática y cada una tiene sus niveles y sus preguntas', async () => {
+    const user = setup()
+    renderWithProviders(<LetterGame />)
+    const themes = screen.getByRole('group', { name: 'Elige tu temática' })
+    expect(
+      within(themes)
+        .getAllByRole('radio')
+        .map((radio) => radio.labels[0].textContent),
+    ).toEqual(['General', 'Ciberseguridad', 'Frontend', 'Backend'])
+    expect(within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')).toHaveLength(3)
+
+    await user.click(within(themes).getByRole('radio', { name: 'Ciberseguridad' }))
+    const levels = within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')
+    expect(levels).toHaveLength(2)
+    expect(levels[0]).toHaveTextContent('Nivel 1 · Junior')
+    expect(levels[1]).toHaveTextContent('Bloqueado')
+    expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Pro.')).toBeInTheDocument()
+
+    await startPlaying(user)
+    expect(screen.getByRole('heading', { name: /detecta y elimina el software malicioso/ })).toBeInTheDocument()
+    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-cyber-junior-alphabet')
+  })
+
   it('en fácil va de la A a la Z y cada respuesta o «Siguiente» cae en su tecla', async () => {
     const user = setup()
     renderWithProviders(<LetterGame />)

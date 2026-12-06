@@ -3,6 +3,7 @@ import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { MODES } from '../utils/letterGame'
 
+const LEGEND = 'float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200'
 const MODE_KEYS = { alphabet: ['A', 'B', 'C'], keyboard: ['Q', 'W', 'E'] }
 
 function SettingSwitch({ id, label, help, checked, onChange }) {
@@ -38,6 +39,30 @@ function SettingSwitch({ id, label, help, checked, onChange }) {
         />
       </button>
     </p>
+  )
+}
+
+function ThemeOption({ theme, selected, onSelect }) {
+  const { t } = useI18n()
+  return (
+    <li>
+      <label
+        className={cx(
+          'flex min-h-[2.75rem] cursor-pointer items-center gap-2 rounded-xl border-2 px-3 text-sm font-bold transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
+          selected ? 'border-amber-400 bg-white/10' : 'border-white/15 hover:border-white/40',
+        )}
+      >
+        <input
+          type="radio"
+          name="game-theme"
+          value={theme}
+          checked={selected}
+          onChange={() => onSelect(theme)}
+          className="h-4 w-4 shrink-0 accent-amber-400"
+        />
+        {t(`game.themes.${theme}`)}
+      </label>
+    </li>
   )
 }
 
@@ -83,6 +108,9 @@ function ModeOption({ mode, selected, onSelect }) {
 }
 
 export default function GameSetup({
+  themes,
+  theme,
+  onThemeChange,
   mode,
   onModeChange,
   voice,
@@ -134,10 +162,18 @@ export default function GameSetup({
           </button>
         )}
       </header>
+      {themes.length > 1 && (
+        <fieldset className="grid gap-3">
+          <legend className={LEGEND}>{t('game.themes.label')}</legend>
+          <ul className="flex flex-wrap gap-2">
+            {themes.map((item) => (
+              <ThemeOption key={item} theme={item} selected={theme === item} onSelect={onThemeChange} />
+            ))}
+          </ul>
+        </fieldset>
+      )}
       <fieldset className="grid gap-3">
-        <legend className="float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
-          {t('game.rules.mode')}
-        </legend>
+        <legend className={LEGEND}>{t('game.rules.mode')}</legend>
         <ul className="grid grid-cols-2 gap-3">
           {MODES.map((item) => (
             <ModeOption key={item} mode={item} selected={mode === item} onSelect={onModeChange} />
@@ -162,7 +198,7 @@ export default function GameSetup({
       />
       <button
         type="submit"
-        className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 text-lg font-bold text-brand-950 shadow-[0_0.3rem_0_#b45309] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 active:translate-y-[0.3rem] active:shadow-none sm:w-auto sm:self-end"
+        className="inline-flex min-h-[3.25rem] items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 text-lg font-bold text-brand-950 shadow-[0_0.3rem_0_#b45309] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 active:translate-y-[0.3rem] active:shadow-none sm:self-end"
       >
         <Icon name="play" className="h-5 w-5" />
         {t('game.rules.start')}

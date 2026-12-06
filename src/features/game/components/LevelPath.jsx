@@ -1,7 +1,6 @@
 import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
-import { LEVEL_IDS, firstOpenLevel } from '../data/levels'
 
 const LOOKS = {
   current: {
@@ -42,13 +41,16 @@ function Chip({ status }) {
   )
 }
 
-export default function LevelPath({ current, passed, onSelect, className }) {
+export default function LevelPath({ levels, current, passed, onSelect, className }) {
   const { t } = useI18n()
-  const firstOpen = firstOpenLevel(passed)
+  const firstOpen = levels.find((id) => !passed.includes(id))
 
   return (
-    <ol aria-label={t('game.path.label')} className={cx('grid gap-3 sm:grid-cols-3', className)}>
-      {LEVEL_IDS.map((id, index) => {
+    <ol
+      aria-label={t('game.path.label')}
+      className={cx('grid gap-3', levels.length === 2 ? 'sm:grid-cols-2' : 'sm:grid-cols-3', className)}
+    >
+      {levels.map((id, index) => {
         const isPassed = passed.includes(id)
         const unlocked = isPassed || id === firstOpen
         const status = id === current ? 'current' : isPassed ? 'passed' : unlocked ? 'available' : 'locked'

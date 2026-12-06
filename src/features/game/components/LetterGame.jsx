@@ -3,7 +3,7 @@ import Icon from '@/shared/components/Icon'
 import { countEvent } from '@/shared/analytics/pageViews'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
-import { LEVEL_IDS, firstOpenLevel, questionsFor } from '../data/levels'
+import { THEMES, firstOpenLevel, levelsOf, questionsFor } from '../data/levels'
 import { useGameProgress } from '../hooks/useGameProgress'
 import { useRulesRead } from '../hooks/useRulesRead'
 import { useSpeech } from '../hooks/useSpeech'
@@ -61,7 +61,8 @@ export default function LetterGame() {
   const { rulesRead, markRulesRead } = useRulesRead()
   const speech = useSpeech(lang)
   const { speak, stop } = speech
-  const [levelId, setLevelId] = useState(() => firstOpenLevel(passed) ?? LEVEL_IDS.at(-1))
+  const [themeId, setThemeId] = useState(THEMES[0].id)
+  const [levelId, setLevelId] = useState(() => firstOpenLevel(passed, THEMES[0].id) ?? THEMES[0].levels.at(-1))
   const [mode, setMode] = useState(MODES[0])
   const [voice, setVoice] = useState(false)
   const [sounds, setSounds] = useState(true)
@@ -95,7 +96,8 @@ export default function LetterGame() {
   const hint = question ? t(`game.hint.${question.hint}`, { letter: question.letter }) : ''
   const totals = summarize(questions, game.entries)
   const needed = neededToPass(questions.length)
-  const nextLevel = LEVEL_IDS[LEVEL_IDS.indexOf(levelId) + 1]
+  const levels = levelsOf(themeId)
+  const nextLevel = levels[levels.indexOf(levelId) + 1]
   const steps = useMemo(
     () => (finished ? revealSteps(questions, game.entries, game.order) : []),
     [finished, questions, game.entries, game.order],
@@ -265,6 +267,11 @@ export default function LetterGame() {
     scrollToBoard()
   }
 
+  const chooseTheme = (nextThemeId) => {
+    setThemeId(nextThemeId)
+    setLevelId(firstOpenLevel(passed, nextThemeId) ?? levelsOf(nextThemeId).at(-1))
+  }
+
   const readRules = () => {
     markRulesRead()
     setRulesOpen(false)
@@ -326,6 +333,9 @@ export default function LetterGame() {
             />
           )}
           <GameSetup
+            themes={THEMES.map((theme) => theme.id)}
+            theme={themeId}
+            onThemeChange={chooseTheme}
             mode={mode}
             onModeChange={setMode}
             voice={voice}
@@ -339,7 +349,13 @@ export default function LetterGame() {
             onStart={() => start()}
             className={cx(!showRules && 'max-w-xl justify-self-center')}
           />
-          <LevelPath current={levelId} passed={passed} onSelect={setLevelId} className="col-span-full w-full" />
+          <LevelPath
+            levels={levels}
+            current={levelId}
+            passed={passed}
+            onSelect={setLevelId}
+            className="col-span-full w-full"
+          />
         </>
       )}
 

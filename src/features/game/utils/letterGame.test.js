@@ -51,6 +51,31 @@ describe('La C de commit', () => {
     }
   })
 
+  it('ningún juego repite respuesta entre sus niveles', () => {
+    for (const lang of ['es', 'ca', 'en']) {
+      for (const theme of THEME_CATALOG) {
+        const answers = theme.levels.flatMap((level) =>
+          questionsFor(lang, level).flatMap((question) => question.answers),
+        )
+        const repeated = answers.filter((answer, index) => answers.indexOf(answer) !== index)
+        expect(repeated, `${lang} ${theme.id}`).toEqual([])
+      }
+    }
+  })
+
+  it('cada respuesta empieza por su letra o la lleva dentro, como dice la pista', () => {
+    for (const lang of ['es', 'ca', 'en']) {
+      for (const level of ALL_LEVEL_IDS) {
+        for (const question of questionsFor(lang, level)) {
+          const letter = question.letter === 'Ñ' ? 'ñ' : question.letter.toLowerCase()
+          const word = question.letter === 'Ñ' ? question.solution.toLowerCase() : question.answers[0]
+          const fits = question.hint === 'starts' ? word.startsWith(letter) : word.includes(letter)
+          expect(fits, `${lang} ${level} ${question.letter}: ${word}`).toBe(true)
+        }
+      }
+    }
+  })
+
   it('cada pregunta tiene su audio grabado', () => {
     for (const lang of ['es', 'ca', 'en']) {
       for (const level of ALL_LEVEL_IDS) {
@@ -178,6 +203,8 @@ describe('La C de commit', () => {
     expect(firstOpenLevel([])).toBe('basics')
     expect(firstOpenLevel(['basics'])).toBe('junior')
     expect(firstOpenLevel(['basics', 'junior', 'pro'])).toBeUndefined()
+    expect(firstOpenLevel(['basics'], 'cyber')).toBe('cyber-junior')
+    expect(firstOpenLevel(['cyber-junior'], 'cyber')).toBe('cyber-pro')
   })
 
   describe('estado de cada tecla del teclado', () => {
