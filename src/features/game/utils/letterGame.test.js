@@ -1,10 +1,11 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { ALL_LEVEL_IDS, PUBLISHED_THEME_IDS, THEME_CATALOG, questionsFor } from '../data/levels'
+import { ALL_LEVEL_IDS, PUBLISHED_THEME_IDS, THEME_CATALOG, firstOpenLevel, questionsFor } from '../data/levels'
 import {
   KEYBOARD_LETTERS,
   LETTER_TIME,
   RETRY_TIME,
+  boardKeys,
   currentIndex,
   formatPlayTime,
   gameReducer,
@@ -171,5 +172,49 @@ describe('La C de commit', () => {
   it('enseña el tiempo como un cronómetro digital', () => {
     expect(formatPlayTime(0)).toBe('00:00.0')
     expect(formatPlayTime(222_450)).toBe('03:42.4')
+  })
+
+  it('propone el primer nivel sin superar y ninguno cuando están todos superados', () => {
+    expect(firstOpenLevel([])).toBe('basics')
+    expect(firstOpenLevel(['basics'])).toBe('junior')
+    expect(firstOpenLevel(['basics', 'junior', 'pro'])).toBeUndefined()
+  })
+
+  describe('estado de cada tecla del teclado', () => {
+    const base = {
+      questions: questions.slice(0, 3),
+      entries: [
+        { status: 'answered', answer: 'api', remaining: 0 },
+        { status: 'skipped', answer: '', remaining: 4000 },
+        { status: 'answered', answer: 'mal', remaining: 0 },
+      ],
+      playing: true,
+      finished: false,
+      choosing: false,
+      revealed: new Set(),
+      revealDone: false,
+      landed: {},
+      flying: false,
+      flipped: null,
+    }
+
+    it('durante la partida esconde la respuesta hasta que la ficha aterriza en su tecla', () => {
+      const [first, second] = boardKeys({ ...base, landed: { 0: 1, 1: 2 } })
+      expect(first).toMatchObject({ look: 'answered', state: 'answered', answer: 'api', landing: false })
+      expect(second).toMatchObject({ look: 'blank', state: 'blank', landing: true })
+      expect(boardKeys(base)[0]).toMatchObject({ look: 'empty', state: 'answered', answer: '' })
+    })
+
+    it('en la segunda ronda deja elegir solo las teclas abiertas y voltea la elegida', () => {
+      const keys = boardKeys({ ...base, choosing: true, flipped: questions[1].letter })
+      expect(keys.map((key) => key.pickable)).toEqual([false, true, false])
+      expect(keys[1].flipped).toBe(true)
+    })
+
+    it('al destapar muestra el resultado y deja revisar las que no se acertaron', () => {
+      const keys = boardKeys({ ...base, finished: true, revealed: new Set([0, 1, 2]), revealDone: true })
+      expect(keys.map((key) => key.look)).toEqual(['correct', 'blank', 'wrong'])
+      expect(keys.map((key) => key.reviewable)).toEqual([false, true, true])
+    })
   })
 })

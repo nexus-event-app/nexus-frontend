@@ -1,5 +1,5 @@
 import { useCallback, useState } from 'react'
-import { ALL_LEVEL_IDS, LEVEL_IDS } from '../data/levels'
+import { ALL_LEVEL_IDS } from '../data/levels'
 
 export const GAME_STORAGE_KEY = 'primercommit.c-de-commit'
 
@@ -26,13 +26,5 @@ export function useGameProgress() {
     })
   }, [])
 
-  const isUnlocked = useCallback(
-    (levelId) => {
-      const index = LEVEL_IDS.indexOf(levelId)
-      return index <= 0 || passed.includes(LEVEL_IDS[index - 1])
-    },
-    [passed],
-  )
-
-  return { passed, markPassed, isUnlocked }
+  return { passed, markPassed }
 }

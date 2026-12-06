@@ -1,7 +1,7 @@
 import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
-import { LEVEL_IDS } from '../data/levels'
+import { LEVEL_IDS, firstOpenLevel } from '../data/levels'
 
 const LOOKS = {
   current: {
@@ -44,7 +44,7 @@ function Chip({ status }) {
 
 export default function LevelPath({ current, passed, onSelect, className }) {
   const { t } = useI18n()
-  const firstOpen = LEVEL_IDS.find((id) => !passed.includes(id))
+  const firstOpen = firstOpenLevel(passed)
 
   return (
     <ol aria-label={t('game.path.label')} className={cx('grid gap-3 sm:grid-cols-3', className)}>
@@ -73,10 +73,9 @@ export default function LevelPath({ current, passed, onSelect, className }) {
             <span className="flex flex-wrap items-center justify-between gap-x-2 gap-y-1">
               <strong className="font-bold">{t(`game.levels.${id}`)}</strong>
               <span className="flex flex-wrap gap-1">
-                {status === 'current' && <Chip status="current" />}
-                {isPassed && <Chip status="passed" />}
-                {status === 'available' && <Chip status="available" />}
-                {status === 'locked' && <Chip status="locked" />}
+                {(status === 'current' && isPassed ? ['current', 'passed'] : [status]).map((chip) => (
+                  <Chip key={chip} status={chip} />
+                ))}
               </span>
             </span>
             <span className={cx('text-sm', look.examples)}>{t(`home.game.examples.${id}`)}</span>

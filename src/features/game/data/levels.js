@@ -1,22 +1,18 @@
 export const LEVEL_IDS = ['basics', 'junior', 'pro']
 
 export const THEME_CATALOG = [
-  { id: 'general', icon: 'sparkles', levels: LEVEL_IDS },
-  { id: 'cyber', icon: 'shield', levels: ['cyber'] },
-  { id: 'frontend', icon: 'code', levels: ['frontend'] },
-  { id: 'backend', icon: 'server', levels: ['backend'] },
+  { id: 'general', levels: LEVEL_IDS },
+  { id: 'cyber', levels: ['cyber'] },
+  { id: 'frontend', levels: ['frontend'] },
+  { id: 'backend', levels: ['backend'] },
 ]
 
 export const PUBLISHED_THEME_IDS = ['general']
 
-export const THEMES = THEME_CATALOG.filter((theme) => PUBLISHED_THEME_IDS.includes(theme.id))
-
 export const ALL_LEVEL_IDS = THEME_CATALOG.flatMap((theme) => theme.levels)
 
-export const PLAYABLE_LEVEL_IDS = THEMES.flatMap((theme) => theme.levels)
-
-export function themeOf(levelId) {
-  return THEME_CATALOG.find((theme) => theme.levels.includes(levelId)) ?? THEME_CATALOG[0]
+export function firstOpenLevel(passed) {
+  return LEVEL_IDS.find((id) => !passed.includes(id))
 }
 
 const es = {

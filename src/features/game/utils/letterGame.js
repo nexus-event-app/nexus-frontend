@@ -6,7 +6,6 @@ export const RETRY_TIME = HOURGLASS_SECONDS * 1000
 export const MODES = ['alphabet', 'keyboard']
 export const COUNTDOWN_FROM = 3
 export const COUNTDOWN_STEP = 800
-export const COUNTDOWN_TIME = (COUNTDOWN_FROM + 1) * COUNTDOWN_STEP
 
 export const KEY_ROWS = [
   ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],
@@ -130,6 +129,51 @@ export function revealSteps(questions, entries, order) {
   const blanks = order.filter((index) => verdictOf(questions[index], entries[index]) === 'blank')
   const answered = order.filter((index) => verdictOf(questions[index], entries[index]) !== 'blank')
   return [...(blanks.length > 0 ? [blanks] : []), ...answered.map((index) => [index])]
+}
+
+export function boardKeys({
+  questions,
+  entries,
+  playing,
+  finished,
+  choosing,
+  revealed,
+  revealDone,
+  landed,
+  flying,
+  flipped,
+}) {
+  const lastLanding = Math.max(0, ...Object.values(landed))
+  return questions.map((question, position) => {
+    const entry = entries[position]
+    const verdict = verdictOf(question, entry)
+    const isRevealed = finished && revealed.has(position)
+    const hasLanded = Boolean(landed[position])
+    const answered = playing && entry?.status === 'answered'
+    let look = 'empty'
+    let state = 'empty'
+    if (isRevealed) {
+      look = verdict
+      state = verdict
+    } else if (answered) {
+      state = 'answered'
+      if (hasLanded) look = 'answered'
+    } else if (playing && entry?.status === 'skipped' && hasLanded) {
+      look = 'blank'
+      state = 'blank'
+    }
+    return {
+      letter: question.letter,
+      look,
+      state,
+      answer: answered && (hasLanded || isRevealed) ? entry.answer : '',
+      landing: hasLanded && !flying && !finished && landed[position] === lastLanding,
+      revealing: isRevealed && !revealDone,
+      reviewable: revealDone && verdict !== 'correct',
+      pickable: choosing && isOpen(entry),
+      flipped: choosing && flipped === question.letter,
+    }
+  })
 }
 
 export function summarize(questions, entries) {

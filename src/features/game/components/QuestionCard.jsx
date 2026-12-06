@@ -1,11 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
-
-export const PRIMARY_BUTTON =
-  'inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-2xl bg-brand-600 px-5 font-bold text-white shadow-[0_3px_0_#2e1a8a] transition-transform hover:-translate-y-0.5 active:translate-y-[3px] active:shadow-none'
-export const SECONDARY_BUTTON =
-  'inline-flex min-h-[2.75rem] items-center justify-center gap-2 rounded-2xl bg-accent-soft px-5 font-bold text-accent-strong transition-colors hover:bg-accent-tint'
+import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './buttons'
 
 export default function QuestionCard({ question, hint, speech, onAnswer, onSkip }) {
   const { t } = useI18n()
@@ -68,7 +64,7 @@ export default function QuestionCard({ question, hint, speech, onAnswer, onSkip 
           placeholder={t('game.answerPlaceholder')}
           spellCheck={false}
           autoCapitalize="off"
-          className="col-span-2 min-h-[2.75rem] w-full rounded-xl sm:col-span-1 border-2 border-accent-line bg-surface px-4 text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25"
+          className="col-span-2 min-h-[2.75rem] w-full rounded-xl border-2 border-accent-line bg-surface px-4 text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25 sm:col-span-1"
         />
         <button type="submit" className={PRIMARY_BUTTON}>
           {t('game.answer')}
