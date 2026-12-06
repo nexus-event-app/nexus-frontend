@@ -3,18 +3,18 @@ import { LogoMark } from '@/shared/components/Logo'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 
-const KEYCAP = 'relative grid h-9 w-9 shrink-0 place-items-center rounded-[0.6rem] font-bold'
+const KEYCAP = 'relative grid h-7 w-7 shrink-0 sm:h-9 sm:w-9 place-items-center rounded-[0.6rem] font-bold'
 
 const LEGEND = [
   {
     id: 'correct',
     face: 'bg-emerald-100 text-emerald-800 shadow-[0_0.25rem_0_#047857]',
-    mark: <Icon name="check" className="h-5 w-5 stroke-[3]" />,
+    mark: <Icon name="check" className="h-4 w-4 stroke-[3] sm:h-5 sm:w-5" />,
   },
   {
     id: 'wrong',
     face: 'bg-orange-100 text-orange-800 shadow-[0_0.25rem_0_#c2410c]',
-    mark: <Icon name="close" className="h-5 w-5 stroke-[3]" />,
+    mark: <Icon name="close" className="h-4 w-4 stroke-[3] sm:h-5 sm:w-5" />,
   },
   { id: 'blank', face: 'shadow-[0_0.25rem_0_#3730a3]', mark: <LogoMark className="h-full w-full" /> },
 ]
@@ -58,9 +58,15 @@ export default function GameRules({ rules, onRead, headingRef, className }) {
         ))}
       </ol>
       <footer className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-slate-200 bg-canvas px-5 py-3">
-        <ul aria-label={t('game.rules.legend.label')} className="flex flex-wrap gap-x-5 gap-y-3">
+        <ul
+          aria-label={t('game.rules.legend.label')}
+          className="flex w-full flex-nowrap justify-between gap-x-3 sm:w-auto sm:flex-wrap sm:justify-start sm:gap-x-5 sm:gap-y-3"
+        >
           {LEGEND.map((item) => (
-            <li key={item.id} className="flex items-center gap-2 text-sm font-bold text-ink">
+            <li
+              key={item.id}
+              className="flex items-center gap-1.5 text-xs font-bold leading-tight text-ink sm:gap-2 sm:text-sm"
+            >
               <span aria-hidden="true" className={cx(KEYCAP, item.face)}>
                 {item.mark}
               </span>

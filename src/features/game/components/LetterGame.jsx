@@ -497,7 +497,7 @@ export default function LetterGame() {
                   <li key={item}>
                     <label
                       className={cx(
-                        'flex h-full cursor-pointer flex-wrap items-center justify-between gap-3 rounded-2xl border-2 p-4 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
+                        'flex h-full cursor-pointer flex-wrap items-center justify-between gap-3 rounded-2xl border-2 p-3 transition-all sm:p-4 has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
                         mode === item
                           ? 'border-amber-400 bg-white/10 shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)]'
                           : 'border-white/15 hover:border-white/40',
@@ -514,12 +514,12 @@ export default function LetterGame() {
                         />
                         <span className="font-bold">{t(`game.rules.modes.${item}`)}</span>
                       </span>
-                      <span aria-hidden="true" className="flex gap-1.5">
+                      <span aria-hidden="true" className="flex gap-1 sm:gap-1.5">
                         {(item === 'keyboard' ? ['Q', 'W', 'E'] : ['A', 'B', 'C']).map((letter) => (
                           <span
                             key={letter}
                             className={cx(
-                              'grid h-9 w-9 place-items-center rounded-lg font-mono text-base font-bold',
+                              'grid h-7 w-7 place-items-center rounded-lg font-mono text-sm font-bold min-[400px]:h-9 min-[400px]:w-9 min-[400px]:text-base',
                               mode === item
                                 ? 'bg-amber-300 text-brand-950 shadow-[0_0.2rem_0_#b45309]'
                                 : 'bg-white/90 text-brand-950 shadow-[0_0.2rem_0_#64748b]',
