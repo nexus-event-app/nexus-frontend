@@ -10,7 +10,7 @@ export const THEME_CATALOG = [
   { id: 'backend', levels: ['backend-basics', 'backend-junior', 'backend-pro'] },
 ]
 
-export const PUBLISHED_THEME_IDS = ['general', 'cyber', 'frontend', 'backend']
+export const PUBLISHED_THEME_IDS = ['general', 'cyber']
 
 export const THEMES = THEME_CATALOG.filter((theme) => PUBLISHED_THEME_IDS.includes(theme.id))
 

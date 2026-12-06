@@ -1,3 +1,5 @@
+import { GAME_SLUG } from './gameName'
+
 import { buildSlugPath, slugify } from '@/shared/utils/slug'
 
 export const paths = {
@@ -20,7 +22,7 @@ export const paths = {
   learning: '/rutas',
   learningPath: (id) => `/rutas/${id}`,
   glossary: '/glosario',
-  game: '/la-c-de-commit',
+  game: `/${GAME_SLUG.es}`,
   guides: '/guias',
   guideDetail: (guide) => `/guias/${guide.slug}`,
   events: '/eventos',

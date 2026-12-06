@@ -1,3 +1,5 @@
+import { GAME_SLUG } from '../config/gameName'
+
 export const ROUTE_SEGMENTS = {
   noticias: { ca: 'noticies', en: 'news' },
   empleo: { ca: 'feina', en: 'jobs' },
@@ -20,7 +22,7 @@ export const ROUTE_SEGMENTS = {
   eventos: { ca: 'esdeveniments', en: 'events' },
   guias: { ca: 'guies', en: 'guides' },
   contacto: { ca: 'contacte', en: 'contact' },
-  'la-c-de-commit': { ca: 'la-c-de-commit', en: 'c-is-for-commit' },
+  [GAME_SLUG.es]: { ca: GAME_SLUG.ca, en: GAME_SLUG.en },
 }
 
 export const ROUTE_SUBSEGMENTS = {

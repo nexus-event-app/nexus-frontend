@@ -13,6 +13,7 @@ async function load(entry) {
 
 const { localizePath, stripLang, langFromPath } = await load('src/shared/i18n/languages.js')
 const { ROUTE_SEGMENTS, ROUTE_SUBSEGMENTS } = await load('src/shared/i18n/routeSegments.js')
+const { GAME_SLUG } = await load('src/shared/config/gameName.js')
 
 const cases = [
   ['/', '/', '/ca', '/en'],
@@ -31,7 +32,7 @@ const cases = [
   ['/sobre-el-proyecto', '/sobre-el-proyecto', '/ca/sobre-el-projecte', '/en/about'],
   ['/notificaciones', '/notificaciones', '/ca/notificacions', '/en/notifications'],
   ['/rutas', '/rutas', '/ca/rutes', '/en/learning-paths'],
-  ['/la-c-de-commit', '/la-c-de-commit', '/ca/la-c-de-commit', '/en/c-is-for-commit'],
+  [`/${GAME_SLUG.es}`, `/${GAME_SLUG.es}`, `/ca/${GAME_SLUG.ca}`, `/en/${GAME_SLUG.en}`],
   ['/rutas/datos', '/rutas/datos', '/ca/rutes/dades', '/en/learning-paths/data'],
   ['/rutas/ia', '/rutas/ia', '/ca/rutes/ia', '/en/learning-paths/ai'],
   ['/rutas/frontend', '/rutas/frontend', '/ca/rutes/frontend', '/en/learning-paths/frontend'],

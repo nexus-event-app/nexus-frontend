@@ -1,16 +1,11 @@
 import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
+import { THEME_LOOKS } from '../data/themeLooks'
 import { MODES } from '../utils/letterGame'
 
 const LEGEND = 'float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200'
 const MODE_KEYS = { alphabet: ['A', 'B', 'C'], keyboard: ['Q', 'W', 'E'] }
-const THEME_LOOKS = {
-  general: { icon: 'sparkles', tile: 'bg-gradient-to-br from-amber-400 to-orange-500' },
-  cyber: { icon: 'shield', tile: 'bg-gradient-to-br from-emerald-400 to-teal-600' },
-  frontend: { icon: 'code', tile: 'bg-gradient-to-br from-sky-400 to-blue-600' },
-  backend: { icon: 'server', tile: 'bg-gradient-to-br from-fuchsia-400 to-purple-600' },
-}
 
 function SettingSwitch({ id, label, help, checked, onChange }) {
   return (

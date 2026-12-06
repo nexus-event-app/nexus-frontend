@@ -7,6 +7,7 @@ import { paths } from '@/shared/config/paths'
 import { siteConfig } from '@/shared/config/site'
 import { THEME_STORAGE_KEY } from '@/shared/theme/theme'
 import LegalPage from '../components/LegalPage'
+import { GAME_NAME } from '@/shared/config/gameName'
 
 const SECTIONS = [
   {
@@ -85,14 +86,14 @@ const SECTIONS = [
             <tr className="align-top border-t border-slate-200">
               <td className="py-3 pr-4 font-mono text-xs">{GAME_STORAGE_KEY}</td>
               <td className="py-3 pr-4">Almacenamiento local, propio y técnico</td>
-              <td className="py-3 pr-4">Recordar qué niveles de «La C de commit» has superado en este navegador.</td>
+              <td className="py-3 pr-4">Recordar qué niveles de «{GAME_NAME.es}» has superado en este navegador.</td>
               <td className="py-3">Hasta que borres los datos del sitio.</td>
             </tr>
             <tr className="align-top border-t border-slate-200">
               <td className="py-3 pr-4 font-mono text-xs">{RULES_STORAGE_KEY}</td>
               <td className="py-3 pr-4">Almacenamiento local, propio y técnico</td>
               <td className="py-3 pr-4">
-                Recordar que ya has leído las normas de «La C de commit» para no volver a mostrarlas.
+                Recordar que ya has leído las normas de «{GAME_NAME.es}» para no volver a mostrarlas.
               </td>
               <td className="py-3">Hasta que borres los datos del sitio.</td>
             </tr>

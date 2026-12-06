@@ -1,3 +1,5 @@
+import { GAME_NAME } from '../../config/gameName'
+
 export default {
   es: {
     hero: {
@@ -59,7 +61,7 @@ export default {
       eyebrow: 'Aprende jugando',
       title: 'Repasa conceptos jugando',
       description:
-        'Pon a prueba lo que sabes de programación con La C de commit: rellena un teclado 3D con una pregunta por letra, en tres niveles.',
+        'Un juego gratis para repasar lo que aprendes en el bootcamp o preparar tus entrevistas para tu primer empleo tech.',
       examples: {
         basics: 'API, Git, HTML, Linux…',
         junior: 'JSON, REST, TypeScript…',
@@ -74,8 +76,9 @@ export default {
         'backend-junior': 'Docker, CORS, OAuth…',
         'backend-pro': 'ACID, Redis, Kafka…',
       },
+      levelsLabel: 'Tres niveles en cada temática',
       features: { letters: 'Una pregunta por letra', voice: 'Con voz', free: 'Gratis y sin registro' },
-      cta: 'Jugar a La C de commit',
+      cta: `Jugar a ${GAME_NAME.es}`,
     },
     guides: {
       eyebrow: 'Guías rápidas',
@@ -200,7 +203,7 @@ export default {
       eyebrow: 'Aprèn jugant',
       title: 'Repassa conceptes jugant',
       description:
-        'Posa a prova el que saps de programació amb La C de commit: omple un teclat 3D amb una pregunta per lletra, en tres nivells.',
+        'Un joc gratuït per repassar el que aprens al bootcamp o preparar les entrevistes per a la teva primera feina tech.',
       examples: {
         basics: 'API, Git, HTML, Linux…',
         junior: 'JSON, REST, TypeScript…',
@@ -215,8 +218,9 @@ export default {
         'backend-junior': 'Docker, CORS, OAuth…',
         'backend-pro': 'ACID, Redis, Kafka…',
       },
+      levelsLabel: 'Tres nivells a cada temàtica',
       features: { letters: 'Una pregunta per lletra', voice: 'Amb veu', free: 'Gratuït i sense registre' },
-      cta: 'Juga a La C de commit',
+      cta: `Juga a ${GAME_NAME.ca}`,
     },
     guides: {
       eyebrow: 'Guies ràpides',
@@ -340,8 +344,7 @@ export default {
     game: {
       eyebrow: 'Learn by playing',
       title: 'Review concepts by playing',
-      description:
-        'Test what you know about coding with C is for Commit: fill a 3D keyboard with one question per letter, across three levels.',
+      description: 'A free game to review what you learn at bootcamp or get ready for your first tech job interviews.',
       examples: {
         basics: 'API, Git, HTML, Linux…',
         junior: 'JSON, REST, TypeScript…',
@@ -356,8 +359,9 @@ export default {
         'backend-junior': 'Docker, CORS, OAuth…',
         'backend-pro': 'ACID, Redis, Kafka…',
       },
+      levelsLabel: 'Three levels in every topic',
       features: { letters: 'One question per letter', voice: 'With voice', free: 'Free, no sign-up' },
-      cta: 'Play C is for Commit',
+      cta: `Play ${GAME_NAME.en}`,
     },
     guides: {
       eyebrow: 'Quick guides',

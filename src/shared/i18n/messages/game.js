@@ -1,13 +1,15 @@
+import { GAME_NAME } from '../../config/gameName'
+
 const texts = {
   es: {
     game: {
-      seoTitle: 'La C de commit: juego para aprender programación en un teclado 3D',
+      seoTitle: `${GAME_NAME.es}: juego para aprender programación en un teclado 3D`,
       seoDescription:
-        'Juego gratis para aprender programación de la A a la Z: rellena un teclado 3D con términos de Git, HTML, JavaScript, APIs, Docker y más, en tres niveles de principiante a pro.',
+        'Juego gratis para repasar programación y ciberseguridad de la A a la Z: rellena un teclado 3D con términos de Git, HTML, APIs, phishing, VPN y más, en tres niveles de primeros pasos a pro. Ideal si estudias en un bootcamp o buscas tu primer empleo tech.',
       eyebrow: 'Aprende jugando',
-      title: 'La C de commit',
-      intro: 'Un teclado por rellenar con términos de programación.',
-      about: 'Programación y desarrollo web',
+      title: GAME_NAME.es,
+      intro: 'Elige tu temática, general o ciberseguridad, y rellena el teclado con una pregunta por letra.',
+      about: 'Programación, desarrollo web y ciberseguridad',
       levels: {
         basics: 'Nivel 1 · Primeros pasos',
         junior: 'Nivel 2 · Junior',
@@ -113,7 +115,7 @@ const texts = {
         label: 'Tu tiempo',
       },
       share: {
-        score: 'He acertado {correct} de {total} en La C de commit en {time}. ¿Te atreves?',
+        score: `He acertado {correct} de {total} en ${GAME_NAME.es} en {time}. ¿Te atreves?`,
       },
       result: {
         title: 'Tu resultado',
@@ -136,22 +138,22 @@ const texts = {
       },
       teaser: {
         eyebrow: 'Aprende jugando',
-        title: 'La C de commit',
-        text: 'Rellena un teclado 3D con una pregunta por letra. Tres niveles, de primeros pasos a pro.',
-        cta: 'Jugar a La C de commit',
+        title: GAME_NAME.es,
+        text: 'Rellena un teclado 3D con una pregunta por letra. Dos temáticas, general y ciberseguridad, con tres niveles cada una.',
+        cta: `Jugar a ${GAME_NAME.es}`,
       },
-      footerLink: 'La C de commit',
+      footerLink: GAME_NAME.es,
     },
   },
   ca: {
     game: {
-      seoTitle: 'La C de commit: joc per aprendre programació en un teclat 3D',
+      seoTitle: `${GAME_NAME.ca}: joc per aprendre programació en un teclat 3D`,
       seoDescription:
-        'Joc gratuït per aprendre programació de la A a la Z: omple un teclat 3D amb termes de Git, HTML, JavaScript, APIs, Docker i més, en tres nivells de principiant a pro.',
+        'Joc gratuït per repassar programació i ciberseguretat de la A a la Z: omple un teclat 3D amb termes de Git, HTML, APIs, phishing, VPN i més, en tres nivells de primers passos a pro. Ideal si estudies en un bootcamp o busques la teva primera feina tech.',
       eyebrow: 'Aprèn jugant',
-      title: 'La C de commit',
-      intro: 'Un teclat per omplir amb termes de programació.',
-      about: 'Programació i desenvolupament web',
+      title: GAME_NAME.ca,
+      intro: 'Tria la teva temàtica, general o ciberseguretat, i omple el teclat amb una pregunta per lletra.',
+      about: 'Programació, desenvolupament web i ciberseguretat',
       levels: {
         basics: 'Nivell 1 · Primers passos',
         junior: 'Nivell 2 · Júnior',
@@ -257,7 +259,7 @@ const texts = {
         label: 'El teu temps',
       },
       share: {
-        score: 'He encertat {correct} de {total} a La C de commit en {time}. T’hi atreveixes?',
+        score: `He encertat {correct} de {total} a ${GAME_NAME.ca} en {time}. T’hi atreveixes?`,
       },
       result: {
         title: 'El teu resultat',
@@ -280,22 +282,22 @@ const texts = {
       },
       teaser: {
         eyebrow: 'Aprèn jugant',
-        title: 'La C de commit',
-        text: 'Omple un teclat 3D amb una pregunta per lletra. Tres nivells, de primers passos a pro.',
-        cta: 'Juga a La C de commit',
+        title: GAME_NAME.ca,
+        text: 'Omple un teclat 3D amb una pregunta per lletra. Dues temàtiques, general i ciberseguretat, amb tres nivells cadascuna.',
+        cta: `Juga a ${GAME_NAME.ca}`,
       },
-      footerLink: 'La C de commit',
+      footerLink: GAME_NAME.ca,
     },
   },
   en: {
     game: {
-      seoTitle: 'C is for Commit: a game to learn coding on a 3D keyboard',
+      seoTitle: `${GAME_NAME.en}: a game to learn coding on a 3D keyboard`,
       seoDescription:
-        'Free game to learn coding from A to Z: fill a 3D keyboard with Git, HTML, JavaScript, API, Docker terms and more, across three levels from beginner to pro.',
+        'Free game to review coding and cybersecurity from A to Z: fill a 3D keyboard with Git, HTML, API, phishing, VPN terms and more, across three levels from first steps to pro. Ideal if you are at a bootcamp or looking for your first tech job.',
       eyebrow: 'Learn by playing',
-      title: 'C is for Commit',
-      intro: 'A keyboard to fill with coding terms.',
-      about: 'Coding and web development',
+      title: GAME_NAME.en,
+      intro: 'Choose your topic, general or cybersecurity, and fill the keyboard with one question per letter.',
+      about: 'Coding, web development and cybersecurity',
       levels: {
         basics: 'Level 1 · First steps',
         junior: 'Level 2 · Junior',
@@ -401,7 +403,7 @@ const texts = {
         label: 'Your time',
       },
       share: {
-        score: 'I got {correct} out of {total} on C is for Commit in {time}. Can you beat it?',
+        score: `I got {correct} out of {total} on ${GAME_NAME.en} in {time}. Can you beat it?`,
       },
       result: {
         back: 'Back',
@@ -424,11 +426,11 @@ const texts = {
       },
       teaser: {
         eyebrow: 'Learn by playing',
-        title: 'C is for Commit',
-        text: 'Fill a 3D keyboard with one question per letter. Three levels, from first steps to pro.',
-        cta: 'Play C is for Commit',
+        title: GAME_NAME.en,
+        text: 'Fill a 3D keyboard with one question per letter. Two topics, general and cybersecurity, with three levels each.',
+        cta: `Play ${GAME_NAME.en}`,
       },
-      footerLink: 'C is for Commit',
+      footerLink: GAME_NAME.en,
     },
   },
 }

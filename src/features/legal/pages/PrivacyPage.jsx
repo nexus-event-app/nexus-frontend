@@ -6,6 +6,7 @@ import ContactEmail from '../components/ContactEmail'
 import LegalPage from '../components/LegalPage'
 import LegalValue from '../components/LegalValue'
 import OwnerDetails from '../components/OwnerDetails'
+import { GAME_NAME } from '@/shared/config/gameName'
 
 const SECTIONS = [
   {
@@ -63,7 +64,7 @@ const SECTIONS = [
         <li>
           <strong>Estadísticas de visitas:</strong> contamos las páginas que se visitan con GoatCounter, sin cookies y
           sin datos que te identifiquen (solo la página, la web de la que llegas, el país aproximado y el tipo de
-          dispositivo). También contamos, sin identificarte, cuántas partidas de La C de commit se empiezan y cuántos
+          dispositivo). También contamos, sin identificarte, cuántas partidas de {GAME_NAME.es} se empiezan y cuántos
           niveles se superan. Nos sirve para saber qué partes del sitio son útiles. Base legal: nuestro interés legítimo
           en mejorar el sitio (art. 6.1.f RGPD).
         </li>

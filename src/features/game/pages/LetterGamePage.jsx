@@ -1,3 +1,4 @@
+import { useSearchParams } from 'react-router-dom'
 import Breadcrumbs from '@/shared/components/Breadcrumbs'
 import Eyebrow from '@/shared/components/Eyebrow'
 import JsonLd from '@/shared/components/JsonLd'
@@ -11,6 +12,7 @@ import LetterGame from '../components/LetterGame'
 
 export default function LetterGamePage() {
   const { t, lang } = useI18n()
+  const [searchParams] = useSearchParams()
   const structuredData = {
     '@context': 'https://schema.org',
     '@type': 'Quiz',
@@ -42,7 +44,7 @@ export default function LetterGamePage() {
           <p className="mt-2 text-lg leading-relaxed text-ink-muted">{t('game.intro')}</p>
         </hgroup>
       </header>
-      <LetterGame />
+      <LetterGame initialTheme={searchParams.get('tema')} />
     </PageMain>
   )
 }

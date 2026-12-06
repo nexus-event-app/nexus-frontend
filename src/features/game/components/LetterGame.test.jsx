@@ -97,7 +97,7 @@ describe('LetterGame', () => {
       within(themes)
         .getAllByRole('radio')
         .map((radio) => radio.labels[0].textContent),
-    ).toEqual(['General', 'Ciberseguridad', 'Frontend', 'Backend'])
+    ).toEqual(['General', 'Ciberseguridad'])
     expect(within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')).toHaveLength(3)
 
     await user.click(within(themes).getByRole('radio', { name: 'Ciberseguridad' }))
@@ -111,6 +111,17 @@ describe('LetterGame', () => {
     await startPlaying(user)
     expect(screen.getByRole('heading', { name: /detecta y elimina el software malicioso/ })).toBeInTheDocument()
     expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-cyber-basics-alphabet')
+  })
+
+  it('empieza con la temática que llega en el enlace si está publicada', () => {
+    setup()
+    const { unmount } = renderWithProviders(<LetterGame initialTheme="cyber" />)
+    expect(screen.getByRole('radio', { name: 'Ciberseguridad' })).toBeChecked()
+    expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Junior.')).toBeInTheDocument()
+    unmount()
+
+    renderWithProviders(<LetterGame initialTheme="frontend" />)
+    expect(screen.getByRole('radio', { name: 'General' })).toBeChecked()
   })
 
   it('en fácil va de la A a la Z y cada respuesta o «Siguiente» cae en su tecla', async () => {

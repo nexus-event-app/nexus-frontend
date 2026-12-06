@@ -1,6 +1,7 @@
 import { lazy } from 'react'
 import { Route, Routes, useLocation } from 'react-router-dom'
 import { Navigate } from '@/shared/i18n/router'
+import { GAME_SLUG } from '@/shared/config/gameName'
 import { paths } from '@/shared/config/paths'
 import RequireAdmin from '@/features/auth/components/RequireAdmin'
 import RequireAuth from '@/features/auth/components/RequireAuth'
@@ -109,7 +110,7 @@ function publicRoutes({ prefix, lang }) {
       <Route path={seg('rutas')} element={<LearningPathsPage />} />
       <Route path={`${seg('rutas')}/:pathSlug`} element={<LearningPathPage />} />
       <Route path={seg('glosario')} element={<GlossaryPage />} />
-      <Route path={seg('la-c-de-commit')} element={<LetterGamePage />} />
+      <Route path={seg(GAME_SLUG.es)} element={<LetterGamePage />} />
       <Route path={seg('guias')} element={<GuidesListPage />} />
       <Route path={`${seg('guias')}/:slug`} element={<GuideDetailPage />} />
       <Route path={seg('eventos')} element={<EventsPage />} />

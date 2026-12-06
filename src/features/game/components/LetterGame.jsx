@@ -55,14 +55,15 @@ function spokenQuestion(hint, question) {
   return `${hint}. ${question.text}`
 }
 
-export default function LetterGame() {
+export default function LetterGame({ initialTheme }) {
   const { t, lang } = useI18n()
   const { passed, markPassed } = useGameProgress()
   const { rulesRead, markRulesRead } = useRulesRead()
   const speech = useSpeech(lang)
   const { speak, stop } = speech
-  const [themeId, setThemeId] = useState(THEMES[0].id)
-  const [levelId, setLevelId] = useState(() => firstOpenLevel(passed, THEMES[0].id) ?? THEMES[0].levels.at(-1))
+  const startTheme = THEMES.find((theme) => theme.id === initialTheme) ?? THEMES[0]
+  const [themeId, setThemeId] = useState(startTheme.id)
+  const [levelId, setLevelId] = useState(() => firstOpenLevel(passed, startTheme.id) ?? startTheme.levels.at(-1))
   const [mode, setMode] = useState(MODES[0])
   const [voice, setVoice] = useState(false)
   const [sounds, setSounds] = useState(true)
