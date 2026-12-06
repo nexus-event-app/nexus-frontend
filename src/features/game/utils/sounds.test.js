@@ -1,14 +1,24 @@
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
-import { CORRECT_SOUND, WRONG_SOUND, playAnswerSound, playSkipSound } from './sounds'
+import {
+  CORRECT_SOUND,
+  WRONG_SOUND,
+  playAnswerSound,
+  playCountdownSound,
+  playSkipSound,
+  playTimeoutSound,
+} from './sounds'
 
 describe('sonidos de La C de commit', () => {
   it('tiene los archivos de acierto y fallo', () => {
     expect(existsSync(`public${CORRECT_SOUND}`)).toBe(true)
     expect(existsSync(`public${WRONG_SOUND}`)).toBe(true)
   })
-  it('los sonidos de responder y de «Siguiente» no fallan en un navegador sin audio', () => {
+  it('los sonidos de la partida no fallan en un navegador sin audio', () => {
     expect(() => playAnswerSound()).not.toThrow()
     expect(() => playSkipSound()).not.toThrow()
+    expect(() => playTimeoutSound()).not.toThrow()
+    expect(() => playCountdownSound(3)).not.toThrow()
+    expect(() => playCountdownSound(0)).not.toThrow()
   })
 })

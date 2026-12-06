@@ -46,7 +46,7 @@ function tone(audio, { from, to, start, duration, type, peak }) {
   oscillator.stop(start + duration)
 }
 
-function whoosh(audio, { start, duration, from, to, peak }) {
+function whoosh(audio, { start, duration, from, to = from, peak, type = 'bandpass', q = 1.2, attack = 0.03 }) {
   const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * duration), audio.sampleRate)
   const samples = buffer.getChannelData(0)
   for (let index = 0; index < samples.length; index++) {
@@ -55,13 +55,13 @@ function whoosh(audio, { start, duration, from, to, peak }) {
   const source = audio.createBufferSource()
   source.buffer = buffer
   const filter = audio.createBiquadFilter()
-  filter.type = 'bandpass'
-  filter.Q.value = 1.2
+  filter.type = type
+  filter.Q.value = q
   filter.frequency.setValueAtTime(from, start)
   filter.frequency.exponentialRampToValueAtTime(to, start + duration)
   const volume = audio.createGain()
   volume.gain.setValueAtTime(0.0001, start)
-  volume.gain.exponentialRampToValueAtTime(peak, start + 0.03)
+  volume.gain.exponentialRampToValueAtTime(peak, start + attack)
   volume.gain.exponentialRampToValueAtTime(0.0001, start + duration)
   source.connect(filter).connect(volume).connect(audio.destination)
   source.start(start)
@@ -79,20 +79,37 @@ function withAudio(play) {
 
 export function playAnswerSound() {
   withAudio((audio, now) => {
-    tone(audio, { from: 660, to: 990, start: now, duration: 0.08, type: 'sine', peak: 0.09 })
-    whoosh(audio, { start: now + 0.05, duration: 0.16, from: 700, to: 2800, peak: 0.08 })
+    whoosh(audio, { start: now, duration: 0.04, from: 3500, peak: 0.12, type: 'highpass', q: 0.7, attack: 0.002 })
+    tone(audio, { from: 180, to: 90, start: now, duration: 0.06, type: 'sine', peak: 0.1 })
   })
 }
 
 export function playSkipSound() {
   withAudio((audio, now) => {
-    tone(audio, { from: 440, to: 300, start: now, duration: 0.1, type: 'triangle', peak: 0.08 })
-    whoosh(audio, { start: now + 0.06, duration: 0.16, from: 1800, to: 500, peak: 0.06 })
+    whoosh(audio, { start: now, duration: 0.22, from: 2500, to: 600, peak: 0.08, q: 0.8, attack: 0.02 })
   })
 }
 
 export function playTimeoutSound() {
-  playSkipSound()
+  withAudio((audio, now) => {
+    const oscillator = audio.createOscillator()
+    const wobble = audio.createOscillator()
+    const wobbleDepth = audio.createGain()
+    const volume = audio.createGain()
+    oscillator.frequency.setValueAtTime(620, now)
+    oscillator.frequency.exponentialRampToValueAtTime(140, now + 0.45)
+    wobble.frequency.value = 18
+    wobbleDepth.gain.value = 25
+    wobble.connect(wobbleDepth).connect(oscillator.frequency)
+    volume.gain.setValueAtTime(0.0001, now)
+    volume.gain.exponentialRampToValueAtTime(0.08, now + 0.02)
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.45)
+    oscillator.connect(volume).connect(audio.destination)
+    oscillator.start(now)
+    wobble.start(now)
+    oscillator.stop(now + 0.47)
+    wobble.stop(now + 0.47)
+  })
 }
 
 export function playCountdownSound(step) {
