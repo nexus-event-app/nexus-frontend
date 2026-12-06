@@ -144,7 +144,12 @@ export const cyberQuestions = {
       ['U', 'starts', 'Siglas de la dirección de una web; revisarla bien ayuda a detectar páginas falsas.', ['url']],
       ['V', 'starts', 'Fallo de un sistema que alguien podría aprovechar para atacarlo.', ['vulnerabilidad']],
       ['W', 'starts', 'Phishing dirigido a los directivos de una empresa (en inglés).', ['whaling']],
-      ['X', 'contains', 'Servidor intermedio que oculta tu dirección IP al navegar (en inglés).', ['proxy']],
+      [
+        'X',
+        'contains',
+        'Entorno aislado donde se abre un archivo sospechoso sin poner en riesgo el sistema (en inglés).',
+        ['sandbox'],
+      ],
       ['Y', 'starts', 'Herramienta que detecta malware con reglas que buscan patrones en los archivos.', ['yara']],
       [
         'Z',
@@ -406,7 +411,12 @@ export const cyberQuestions = {
       ['U', 'starts', 'Sigles de l’adreça d’un web; revisar-la bé ajuda a detectar pàgines falses.', ['url']],
       ['V', 'starts', 'Error d’un sistema que algú podria aprofitar per atacar-lo.', ['vulnerabilitat']],
       ['W', 'starts', 'Phishing dirigit als directius d’una empresa (en anglès).', ['whaling']],
-      ['X', 'contains', 'Servidor intermedi que amaga la teva adreça IP quan navegues (en anglès).', ['proxy']],
+      [
+        'X',
+        'contains',
+        'Entorn aïllat on s’obre un fitxer sospitós sense posar en risc el sistema (en anglès).',
+        ['sandbox'],
+      ],
       ['Y', 'starts', 'Eina que detecta programari maliciós amb regles que busquen patrons als fitxers.', ['yara']],
       [
         'Z',
@@ -627,7 +637,12 @@ export const cyberQuestions = {
       ],
       ['V', 'starts', 'Flaw in a system that someone could take advantage of to attack it.', ['vulnerability']],
       ['W', 'starts', 'Phishing aimed at the executives of a company.', ['whaling']],
-      ['X', 'contains', 'Intermediate server that hides your IP address while you browse.', ['proxy']],
+      [
+        'X',
+        'contains',
+        'Isolated environment where a suspicious file is opened without putting the system at risk.',
+        ['sandbox'],
+      ],
       ['Y', 'starts', 'Tool that detects malware using rules that look for patterns in files.', ['yara']],
       [
         'Z',

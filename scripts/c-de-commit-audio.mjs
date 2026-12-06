@@ -9,11 +9,6 @@ const VOICES = {
   ca: { languageCode: 'ca-ES', name: 'ca-ES-Standard-B' },
   en: { languageCode: 'en-GB', name: 'en-GB-Chirp3-HD-Leda' },
 }
-const HINTS = {
-  es: { starts: 'Con la', contains: 'Lleva la' },
-  ca: { starts: 'Amb la', contains: 'Porta la' },
-  en: { starts: 'With', contains: 'Includes' },
-}
 const OUTPUT = 'public/audio/c-de-commit'
 const overwrite = process.argv.includes('--todas')
 
@@ -24,11 +19,7 @@ async function load(entry) {
 }
 
 const { ALL_LEVEL_IDS, questionsFor, audioPath } = await load('src/features/game/data/levels.js')
-
-function spokenText(lang, question) {
-  const text = question.text.replace(/_{2,}/g, '…')
-  return `${HINTS[lang][question.hint]} ${question.letter}. ${text}`
-}
+const { spokenQuestion } = await load('src/features/game/utils/spokenQuestion.js')
 
 async function synthesize(lang, text) {
   const headers = { 'Content-Type': 'application/json' }
@@ -50,7 +41,7 @@ for (const lang of Object.keys(VOICES)) {
       const file = join('public', audioPath(lang, levelId, question.letter))
       if (!overwrite && existsSync(file)) continue
       mkdirSync(join(OUTPUT, lang), { recursive: true })
-      writeFileSync(file, await synthesize(lang, spokenText(lang, question)))
+      writeFileSync(file, await synthesize(lang, spokenQuestion(lang, question)))
       created += 1
     }
   }

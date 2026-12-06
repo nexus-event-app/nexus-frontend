@@ -63,6 +63,22 @@ describe('La C de commit', () => {
     }
   })
 
+  it('las temáticas especializadas no repiten respuestas entre ellas', () => {
+    const specialized = THEME_CATALOG.filter((theme) => theme.id !== 'general')
+    for (const lang of ['es', 'ca', 'en']) {
+      const owners = new Map()
+      for (const theme of specialized) {
+        for (const level of theme.levels) {
+          for (const answer of questionsFor(lang, level).flatMap((question) => question.answers)) {
+            const owner = owners.get(answer)
+            expect(owner === undefined || owner === theme.id, `${lang} ${answer}: ${owner} y ${theme.id}`).toBe(true)
+            owners.set(answer, theme.id)
+          }
+        }
+      }
+    }
+  })
+
   it('cada respuesta empieza por su letra o la lleva dentro, como dice la pista', () => {
     for (const lang of ['es', 'ca', 'en']) {
       for (const level of ALL_LEVEL_IDS) {

@@ -89,7 +89,7 @@ export const frontendQuestions = {
       ['G', 'starts', 'Degradado de colores en CSS, como linear-gradient (en inglés).', ['gradient']],
       ['H', 'starts', 'Estado de CSS de un elemento cuando pasas el ratón por encima (en inglés).', ['hover']],
       ['I', 'starts', 'Palabra de JavaScript para traer código de otro archivo.', ['import']],
-      ['J', 'starts', 'Siglas del formato en el que suelen llegar al frontend los datos de una API.', ['json']],
+      ['J', 'starts', 'Herramienta de JavaScript para escribir y ejecutar pruebas, creada por Meta.', ['jest']],
       ['K', 'starts', 'Atributo que React pide a cada elemento de una lista para distinguirlo (en inglés).', ['key']],
       [
         'L',
@@ -292,7 +292,7 @@ export const frontendQuestions = {
       ['G', 'starts', 'Degradat de colors en CSS, com linear-gradient (en anglès).', ['gradient']],
       ['H', 'starts', 'Estat de CSS d’un element quan passes el ratolí per sobre (en anglès).', ['hover']],
       ['I', 'starts', 'Paraula de JavaScript per portar codi d’un altre fitxer.', ['import']],
-      ['J', 'starts', 'Sigles del format en què solen arribar al frontend les dades d’una API.', ['json']],
+      ['J', 'starts', 'Eina de JavaScript per escriure i executar proves, creada per Meta.', ['jest']],
       ['K', 'starts', 'Atribut que React demana a cada element d’una llista per distingir-lo (en anglès).', ['key']],
       [
         'L',
@@ -483,7 +483,7 @@ export const frontendQuestions = {
       ['G', 'starts', 'Blend of colours in CSS, such as linear-gradient.', ['gradient']],
       ['H', 'starts', 'CSS state of an element when you move the mouse over it.', ['hover']],
       ['I', 'starts', 'JavaScript keyword for bringing in code from another file.', ['import']],
-      ['J', 'starts', 'Acronym for the format in which API data usually reaches the frontend.', ['json']],
+      ['J', 'starts', 'JavaScript tool for writing and running tests, created by Meta.', ['jest']],
       ['K', 'starts', 'Attribute React asks for on every item in a list to tell them apart.', ['key']],
       ['L', 'starts', 'Browser storage for keeping small pieces of data between visits.', ['localstorage']],
       ['M', 'starts', 'Outer space around a box.', ['margin']],
@@ -561,7 +561,6 @@ export const frontendSolutions = {
   all: {
     bootstrap: 'Bootstrap',
     devtools: 'DevTools',
-    json: 'JSON',
     localstorage: 'localStorage',
     onclick: 'onClick',
     jquery: 'jQuery',
@@ -596,6 +595,7 @@ export const frontendSolutions = {
     wcag: 'WCAG',
     boxshadow: 'box-shadow',
     zindex: 'z-index',
+    jest: 'Jest',
   },
   es: {
     tamano: 'tamaño',
