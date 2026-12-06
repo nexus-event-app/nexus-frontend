@@ -4,6 +4,9 @@ export const HOURGLASS_SECONDS = 8
 export const LETTER_TIME = SECONDS_PER_LETTER * 1000
 export const RETRY_TIME = HOURGLASS_SECONDS * 1000
 export const MODES = ['alphabet', 'keyboard']
+export const COUNTDOWN_FROM = 3
+export const COUNTDOWN_STEP = 800
+export const COUNTDOWN_TIME = (COUNTDOWN_FROM + 1) * COUNTDOWN_STEP
 
 export const KEY_ROWS = [
   ['Q', 'W', 'E', 'R', 'T', 'Y', 'U', 'I', 'O', 'P'],

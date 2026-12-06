@@ -9,6 +9,8 @@ import { LEVEL_IDS, questionsFor } from '../data/levels'
 import { useGameProgress } from '../hooks/useGameProgress'
 import { useSpeech } from '../hooks/useSpeech'
 import {
+  COUNTDOWN_FROM,
+  COUNTDOWN_STEP,
   HOURGLASS_SECONDS,
   MODES,
   SECONDS_PER_LETTER,
@@ -23,7 +25,15 @@ import {
   timeLeft,
   verdictOf,
 } from '../utils/letterGame'
-import { playAnswerSound, playCorrectSound, playSkipSound, playWrongSound } from '../utils/sounds'
+import {
+  playAnswerSound,
+  playCorrectSound,
+  playCountdownSound,
+  playSkipSound,
+  playTimeoutSound,
+  playWrongSound,
+} from '../utils/sounds'
+import Countdown from './Countdown'
 import Hourglass from './Hourglass'
 import Stopwatch from './Stopwatch'
 import Keyboard3D from './Keyboard3D'
@@ -130,6 +140,7 @@ export default function LetterGame() {
   const [voice, setVoice] = useState(false)
   const [sounds, setSounds] = useState(true)
   const [playing, setPlaying] = useState(false)
+  const [countdown, setCountdown] = useState(null)
   const [landed, setLanded] = useState({})
   const [flight, setFlight] = useState(null)
   const [revealed, setRevealed] = useState(0)
@@ -145,11 +156,13 @@ export default function LetterGame() {
   const keyElements = useRef(new Map())
   const shownRef = useRef(null)
   const countedRef = useRef(false)
+  const reviewRef = useRef(null)
 
   const finished = playing && game.finished
   const index = currentIndex(game)
+  const counting = playing && !finished && countdown !== null
   const choosing = playing && !finished && game.choosing
-  const question = playing && !finished && !game.choosing ? questions[index] : null
+  const question = playing && !finished && !counting && !game.choosing ? questions[index] : null
   const entry = question ? game.entries[index] : null
   const hint = question ? t(`game.hint.${question.hint}`, { letter: question.letter }) : ''
   const totals = summarize(questions, game.entries)
@@ -167,7 +180,7 @@ export default function LetterGame() {
   }, [])
 
   useEffect(() => {
-    if (!playing || finished || choosing || speech.speaking) return undefined
+    if (!playing || finished || counting || choosing || speech.speaking) return undefined
     let last = Date.now()
     const timer = setInterval(() => {
       const now = Date.now()
@@ -175,7 +188,17 @@ export default function LetterGame() {
       last = now
     }, TICK)
     return () => clearInterval(timer)
-  }, [playing, finished, choosing, speech.speaking])
+  }, [playing, finished, counting, choosing, speech.speaking])
+
+  useEffect(() => {
+    if (!counting) return undefined
+    const timer = setTimeout(() => setCountdown((step) => (step > 0 ? step - 1 : null)), COUNTDOWN_STEP)
+    return () => clearTimeout(timer)
+  }, [counting, countdown])
+
+  useEffect(() => {
+    if (counting && sounds) playCountdownSound(countdown)
+  }, [counting, countdown, sounds])
 
   useLayoutEffect(() => {
     if (!playing) return
@@ -184,7 +207,9 @@ export default function LetterGame() {
     shownRef.current = { index: game.finished || game.choosing ? null : currentIndex(game), turn: game.turn }
     if (previous === undefined || previous === null) return
     if (sounds) {
-      if (game.entries[previous].status === 'answered') playAnswerSound()
+      const { status, remaining } = game.entries[previous]
+      if (status === 'answered') playAnswerSound()
+      else if (remaining === 0) playTimeoutSound()
       else playSkipSound()
     }
     const target = keyElements.current.get(questions[previous]?.letter)
@@ -257,6 +282,11 @@ export default function LetterGame() {
   }, [finished, sounds, reducedMotion, revealed, questions, game.entries])
 
   useEffect(() => {
+    if (!reviewing) return
+    reviewRef.current?.scrollIntoView?.({ block: 'start', behavior: prefersReducedMotion() ? 'auto' : 'smooth' })
+  }, [reviewing])
+
+  useEffect(() => {
     if (!revealDone || countedRef.current) return
     countedRef.current = true
     if (passedLevel) markPassed(levelId)
@@ -275,6 +305,7 @@ export default function LetterGame() {
     setRevealed(0)
     setReviewing(null)
     setFlipped(null)
+    setCountdown(COUNTDOWN_FROM)
     dispatch({ type: 'start', questions: nextQuestions, mode })
     setPlaying(true)
     const reduce = prefersReducedMotion()
@@ -294,6 +325,7 @@ export default function LetterGame() {
 
   const finishGame = () => {
     stop()
+    setCountdown(null)
     dispatch({ type: 'finish' })
   }
 
@@ -439,6 +471,8 @@ export default function LetterGame() {
         </article>
       )}
 
+      {counting && <Countdown step={countdown} />}
+
       {question && (
         <article
           ref={cardRef}
@@ -512,8 +546,9 @@ export default function LetterGame() {
               </menu>
               {reviewQuestion ? (
                 <aside
+                  ref={reviewRef}
                   aria-label={t('game.review.letter', { letter: reviewQuestion.letter })}
-                  className="grid w-full animate-card-in gap-3 rounded-3xl border border-slate-200 bg-surface p-5 text-left shadow-pop"
+                  className="grid w-full scroll-mt-40 animate-card-in gap-3 rounded-3xl border border-slate-200 bg-surface p-5 text-left shadow-pop"
                 >
                   <header className="flex items-start justify-between gap-3">
                     <p className="flex items-center gap-3 text-sm font-bold uppercase tracking-[0.16em] text-accent">

@@ -61,6 +61,10 @@ const texts = {
       answer: 'Responder',
       next: 'Siguiente',
       endGame: 'Terminar la partida',
+      countdown: {
+        ready: 'Prepárate',
+        go: '¡Ya!',
+      },
       keyboard: 'Teclado de respuestas',
       key: {
         empty: '{letter}: sin responder',
@@ -171,6 +175,10 @@ const texts = {
       answer: 'Respon',
       next: 'Següent',
       endGame: 'Acaba la partida',
+      countdown: {
+        ready: 'Prepara’t',
+        go: 'Som-hi!',
+      },
       keyboard: 'Teclat de respostes',
       key: {
         empty: '{letter}: sense respondre',
@@ -279,6 +287,10 @@ const texts = {
       answer: 'Answer',
       next: 'Next',
       endGame: 'End the game',
+      countdown: {
+        ready: 'Get ready',
+        go: 'Go!',
+      },
       keyboard: 'Answer keyboard',
       key: {
         empty: '{letter}: not answered',

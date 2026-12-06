@@ -144,6 +144,16 @@ export default {
           '50%': { transform: 'rotateX(90deg)' },
           '100%': { transform: 'rotateX(0)' },
         },
+        'countdown-pop': {
+          '0%': { opacity: '0', transform: 'scale(1.8)' },
+          '25%': { opacity: '1', transform: 'scale(1)' },
+          '80%': { opacity: '1', transform: 'scale(1)' },
+          '100%': { opacity: '0', transform: 'scale(0.7)' },
+        },
+        'countdown-ring': {
+          '0%': { strokeDashoffset: '0' },
+          '100%': { strokeDashoffset: '100' },
+        },
         'card-in': {
           '0%': { opacity: '0', transform: 'perspective(60rem) translateY(-1.5rem) rotateX(18deg) scale(0.96)' },
           '100%': { opacity: '1', transform: 'perspective(60rem) translateY(0) rotateX(0) scale(1)' },
@@ -193,6 +203,8 @@ export default {
         'sway-3d': 'sway-3d 6s ease-in-out infinite',
         'key-land': 'key-land 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
         'key-flip': 'key-flip 0.5s ease-in-out both',
+        'countdown-pop': 'countdown-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
+        'countdown-ring': 'countdown-ring 0.8s linear both',
         'card-in': 'card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',
         'hourglass-shake': 'hourglass-shake 1s ease-in-out infinite',
         'hourglass-urgent': 'hourglass-urgent 0.7s ease-in-out infinite',

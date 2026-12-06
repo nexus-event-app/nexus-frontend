@@ -3,18 +3,41 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { countEvent } from '@/shared/analytics/pageViews'
-import { playAnswerSound, playCorrectSound, playSkipSound, playWrongSound } from '../utils/sounds'
+import { COUNTDOWN_FROM, COUNTDOWN_STEP } from '../utils/letterGame'
+import {
+  playAnswerSound,
+  playCorrectSound,
+  playCountdownSound,
+  playSkipSound,
+  playTimeoutSound,
+  playWrongSound,
+} from '../utils/sounds'
 import LetterGame from './LetterGame'
 
 vi.mock('@/shared/analytics/pageViews', () => ({ countEvent: vi.fn() }))
 vi.mock('../utils/sounds', () => ({
   playCorrectSound: vi.fn(),
   playAnswerSound: vi.fn(),
+  playCountdownSound: vi.fn(),
   playSkipSound: vi.fn(),
+  playTimeoutSound: vi.fn(),
   playWrongSound: vi.fn(),
 }))
 
 const keyboard = () => screen.getByRole('figure', { name: 'Teclado de respuestas' })
+
+const setup = () => userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+
+async function waitCountdown(steps = COUNTDOWN_FROM + 1) {
+  for (let step = 0; step < steps; step++) {
+    await act(() => vi.advanceTimersByTimeAsync(COUNTDOWN_STEP))
+  }
+}
+
+async function startPlaying(user) {
+  await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+  await waitCountdown()
+}
 
 function reduceMotion() {
   const original = window.matchMedia
@@ -31,6 +54,7 @@ describe('LetterGame', () => {
     window.localStorage.clear()
     vi.clearAllMocks()
     restoreMotion = reduceMotion()
+    vi.useFakeTimers({ shouldAdvanceTime: true })
   })
 
   afterEach(() => {
@@ -50,9 +74,9 @@ describe('LetterGame', () => {
   })
 
   it('en fácil va de la A a la Z y cada respuesta o «Siguiente» cae en su tecla', async () => {
-    const user = userEvent.setup()
+    const user = setup()
     renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
 
     expect(screen.getByText('Con la A')).toBeInTheDocument()
     await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
@@ -67,20 +91,19 @@ describe('LetterGame', () => {
   })
 
   it('en difícil sigue el orden del teclado', async () => {
-    const user = userEvent.setup()
+    const user = setup()
     renderWithProviders(<LetterGame />)
     await user.click(screen.getByRole('radio', { name: /Difícil/ }))
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
     expect(screen.getByText('Con la Q')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
     expect(screen.getByText('Con la W')).toBeInTheDocument()
   })
 
   it('pasa sola a la siguiente letra cuando se acaban sus 11 segundos', async () => {
-    vi.useFakeTimers({ shouldAdvanceTime: true })
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    const user = setup()
     renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
     await act(() => vi.advanceTimersByTimeAsync(10_000))
     expect(screen.getByText('Con la A')).toBeInTheDocument()
     await act(() => vi.advanceTimersByTimeAsync(1_500))
@@ -89,9 +112,9 @@ describe('LetterGame', () => {
   })
 
   it('al terminar destapa el teclado y enseña la pregunta y la respuesta de las teclas falladas o en blanco', async () => {
-    const user = userEvent.setup()
+    const user = setup()
     renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
     await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
     await user.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
     await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
@@ -117,9 +140,9 @@ describe('LetterGame', () => {
   })
 
   it('al pasar la última letra las teclas en blanco parpadean: un toque las gira y otro abre su pregunta', async () => {
-    const user = userEvent.setup()
+    const user = setup()
     renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
     for (const letter of 'CDEFGHIJKLMNÑOPQRSTUVWXYZ') {
@@ -144,10 +167,9 @@ describe('LetterGame', () => {
   it('al terminar destapa las teclas despacio, una a una, con su sonido de acierto o fallo', async () => {
     restoreMotion()
     restoreMotion = () => {}
-    vi.useFakeTimers({ shouldAdvanceTime: true })
-    const user = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    const user = setup()
     renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
     await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
     await user.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
     await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
@@ -164,10 +186,10 @@ describe('LetterGame', () => {
   })
 
   it('suena al enviar cada respuesta al teclado, y sin sonidos no suena nada', async () => {
-    const user = userEvent.setup()
+    const user = setup()
     const { unmount } = renderWithProviders(<LetterGame />)
     expect(screen.getByRole('switch', { name: 'Sonidos' })).toBeChecked()
-    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(user)
     await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
     expect(playAnswerSound).toHaveBeenCalledTimes(1)
@@ -177,11 +199,10 @@ describe('LetterGame', () => {
     vi.clearAllMocks()
     restoreMotion()
     restoreMotion = () => {}
-    vi.useFakeTimers({ shouldAdvanceTime: true })
-    const quiet = userEvent.setup({ advanceTimers: vi.advanceTimersByTime })
+    const quiet = setup()
     renderWithProviders(<LetterGame />)
     await quiet.click(screen.getByRole('switch', { name: 'Sonidos' }))
-    await quiet.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    await startPlaying(quiet)
     await quiet.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
     await quiet.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
     await quiet.click(screen.getByRole('button', { name: 'Terminar la partida' }))
@@ -191,6 +212,35 @@ describe('LetterGame', () => {
     expect(playSkipSound).not.toHaveBeenCalled()
     expect(playCorrectSound).not.toHaveBeenCalled()
     expect(playWrongSound).not.toHaveBeenCalled()
+  })
+
+  it('antes de la primera pregunta cuenta 3, 2, 1 con su sonido y el tiempo no corre', async () => {
+    const user = setup()
+    renderWithProviders(<LetterGame />)
+    await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
+    const timer = screen.getByRole('timer')
+    expect(timer).toHaveTextContent('3')
+    expect(screen.queryByText('Con la A')).not.toBeInTheDocument()
+    await waitCountdown(1)
+    expect(timer).toHaveTextContent('2')
+    await waitCountdown(2)
+    expect(timer).toHaveTextContent('¡Ya!')
+    expect(playCountdownSound.mock.calls.map(([step]) => step)).toEqual([3, 2, 1, 0])
+    await waitCountdown(1)
+    expect(screen.queryByRole('timer')).not.toBeInTheDocument()
+    expect(screen.getByLabelText('Tu respuesta para la letra A')).toHaveFocus()
+    await act(() => vi.advanceTimersByTimeAsync(10_000))
+    expect(screen.getByText('Con la A')).toBeInTheDocument()
+  })
+
+  it('suena distinto cuando se acaba el tiempo de una letra', async () => {
+    const user = setup()
+    renderWithProviders(<LetterGame />)
+    await startPlaying(user)
+    await act(() => vi.advanceTimersByTimeAsync(11_500))
+    expect(screen.getByText('Con la B')).toBeInTheDocument()
+    expect(playTimeoutSound).toHaveBeenCalledTimes(1)
+    expect(playSkipSound).not.toHaveBeenCalled()
   })
 
   it('al superar un nivel ofrece el siguiente y la próxima partida empieza en él', async () => {

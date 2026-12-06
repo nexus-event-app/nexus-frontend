@@ -90,3 +90,21 @@ export function playSkipSound() {
     whoosh(audio, { start: now + 0.06, duration: 0.16, from: 1800, to: 500, peak: 0.06 })
   })
 }
+
+export function playTimeoutSound() {
+  playSkipSound()
+}
+
+export function playCountdownSound(step) {
+  withAudio((audio, now) => {
+    const go = step === 0
+    tone(audio, {
+      from: go ? 1320 : 660,
+      to: go ? 1320 : 660,
+      start: now,
+      duration: go ? 0.35 : 0.12,
+      type: 'square',
+      peak: go ? 0.035 : 0.03,
+    })
+  })
+}
