@@ -62,7 +62,7 @@ describe('LetterGame', () => {
     vi.useRealTimers()
   })
 
-  it('explica las normas antes de empezar y solo pide la dificultad y la voz', () => {
+  it('explica las normas antes de empezar y enseña los niveles y solo pide el modo, la voz y los sonidos', () => {
     renderWithProviders(<LetterGame />)
     expect(screen.getByRole('heading', { name: 'Normas del juego' })).toBeInTheDocument()
     expect(screen.getByText('Juegas el Nivel 1 · Primeros pasos')).toBeInTheDocument()
@@ -75,8 +75,12 @@ describe('LetterGame', () => {
         .map((item) => item.textContent),
     ).toEqual(['Acierto', 'Error', 'Sin contestar'])
     expect(screen.getByRole('form', { name: 'Prepara tu partida' })).toBeInTheDocument()
-    expect(screen.getByRole('radio', { name: /Fácil/ })).toBeChecked()
-    expect(screen.getByRole('radio', { name: /Difícil/ })).not.toBeChecked()
+    const levels = within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')
+    expect(levels[0]).toHaveAttribute('aria-current', 'step')
+    expect(levels[0]).toHaveTextContent('Juegas aquí')
+    expect(levels[2]).toHaveTextContent('Bloqueado')
+    expect(screen.getByRole('radio', { name: 'De la A a la Z' })).toBeChecked()
+    expect(screen.getByRole('radio', { name: 'Teclado' })).not.toBeChecked()
     expect(within(keyboard()).getByText('A: sin responder')).toBeInTheDocument()
   })
 
@@ -100,7 +104,7 @@ describe('LetterGame', () => {
   it('en difícil sigue el orden del teclado', async () => {
     const user = setup()
     renderWithProviders(<LetterGame />)
-    await user.click(screen.getByRole('radio', { name: /Difícil/ }))
+    await user.click(screen.getByRole('radio', { name: 'Teclado' }))
     await startPlaying(user)
     expect(screen.getByText('Con la Q')).toBeInTheDocument()
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
@@ -260,5 +264,8 @@ describe('LetterGame', () => {
     window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
     renderWithProviders(<LetterGame />)
     expect(screen.getByText('Juegas el Nivel 2 · Junior')).toBeInTheDocument()
+    const levels = within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')
+    expect(levels[0]).toHaveTextContent('Superado')
+    expect(levels[1]).toHaveAttribute('aria-current', 'step')
   })
 })

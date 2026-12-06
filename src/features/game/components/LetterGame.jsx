@@ -37,6 +37,7 @@ import {
 import Countdown from './Countdown'
 import Hourglass from './Hourglass'
 import GameRules from './GameRules'
+import LevelPath from './LevelPath'
 import Stopwatch from './Stopwatch'
 import Keyboard3D from './Keyboard3D'
 import QuestionCard, { PRIMARY_BUTTON, SECONDARY_BUTTON } from './QuestionCard'
@@ -381,7 +382,7 @@ export default function LetterGame() {
       aria-labelledby="game-board"
       className={cx(
         'mx-auto mt-8 grid w-full max-w-6xl scroll-mt-24 grid-cols-[minmax(0,1fr)] justify-items-center gap-8',
-        !playing && 'gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start',
+        !playing && 'gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-stretch',
       )}
     >
       <h2 id="game-board" className="sr-only">
@@ -391,7 +392,7 @@ export default function LetterGame() {
       {!playing && (
         <>
           <GameRules
-            className="w-full"
+            className="h-full w-full"
             level={levelLabel}
             rules={[
               t('game.rules.letters', { count: questions.length }),
@@ -406,17 +407,26 @@ export default function LetterGame() {
             ]}
           />
           <form
-            aria-label={t('game.rules.setup')}
+            aria-labelledby="game-setup-title"
             onSubmit={(event) => {
               event.preventDefault()
               start()
             }}
-            className="relative isolate grid w-full gap-5 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-b from-brand-900 to-[#0b0a24] p-5 text-white shadow-[0_1rem_2.5rem_-1rem_rgba(30,27,75,0.7)] sm:p-6"
+            className="relative isolate flex w-full flex-col gap-5 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-b from-brand-900 to-[#0b0a24] pb-5 text-white shadow-[0_1rem_2.5rem_-1rem_rgba(30,27,75,0.7)] sm:pb-6 [&>*:not(header)]:mx-5 sm:[&>*:not(header)]:mx-6"
           >
             <span
               aria-hidden="true"
               className="pointer-events-none absolute -bottom-16 -left-10 -z-10 h-44 w-44 rounded-full bg-brand-500/30 blur-3xl"
             />
+            <header className="relative isolate overflow-hidden border-b border-white/10 bg-gradient-to-br from-brand-600 via-brand-700 to-brand-900 px-5 py-4 sm:px-6">
+              <span
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-12 -z-10 h-36 w-36 rounded-full bg-emerald-300/25 blur-2xl"
+              />
+              <h3 id="game-setup-title" className="text-xl font-bold tracking-tight">
+                {t('game.rules.setup')}
+              </h3>
+            </header>
             <fieldset className="grid gap-3">
               <legend className="float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
                 {t('game.rules.mode')}
@@ -426,12 +436,23 @@ export default function LetterGame() {
                   <li key={item}>
                     <label
                       className={cx(
-                        'grid h-full min-h-[7rem] cursor-pointer content-between gap-3 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
+                        'grid h-full cursor-pointer content-start gap-4 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
                         mode === item
                           ? 'border-amber-400 bg-white/10 shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)]'
                           : 'border-white/15 hover:border-white/40',
                       )}
                     >
+                      <span className="flex items-center gap-2">
+                        <input
+                          type="radio"
+                          name="game-mode"
+                          value={item}
+                          checked={mode === item}
+                          onChange={() => setMode(item)}
+                          className="h-4 w-4 shrink-0 accent-amber-400"
+                        />
+                        <span className="font-bold">{t(`game.rules.modes.${item}`)}</span>
+                      </span>
                       <span aria-hidden="true" className="flex gap-1">
                         {(item === 'keyboard' ? ['Q', 'W', 'E'] : ['A', 'B', 'C']).map((letter) => (
                           <span
@@ -446,20 +467,6 @@ export default function LetterGame() {
                             {letter}
                           </span>
                         ))}
-                      </span>
-                      <span className="flex items-start gap-2">
-                        <input
-                          type="radio"
-                          name="game-mode"
-                          value={item}
-                          checked={mode === item}
-                          onChange={() => setMode(item)}
-                          className="mt-1 h-4 w-4 shrink-0 accent-amber-400"
-                        />
-                        <span>
-                          <span className="block font-bold">{t(`game.rules.modes.${item}.name`)}</span>
-                          <span className="block text-sm text-brand-100">{t(`game.rules.modes.${item}.text`)}</span>
-                        </span>
                       </span>
                     </label>
                   </li>
@@ -482,7 +489,7 @@ export default function LetterGame() {
               checked={sounds}
               onChange={setSounds}
             />
-            <menu className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+            <menu className="mt-auto flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
               <li>
                 <ShareButton title={t('game.title')} text={t('game.share.invite')} />
               </li>
@@ -497,6 +504,7 @@ export default function LetterGame() {
               </li>
             </menu>
           </form>
+          <LevelPath current={levelId} passed={passed} className="col-span-full w-full" />
         </>
       )}
 

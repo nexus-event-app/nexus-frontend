@@ -105,7 +105,10 @@ export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, 
             )}
           >
             <span
-              className="relative block h-full w-full rounded-[inherit] transition-transform duration-500 [transform-style:preserve-3d]"
+              className={cx(
+                'relative block h-full w-full rounded-[inherit] [transform-style:preserve-3d]',
+                item.flipped && 'transition-transform duration-500',
+              )}
               style={{ transform: item.flipped ? 'rotateY(180deg)' : 'none' }}
             >
               <span className="absolute inset-0 rounded-[inherit] [backface-visibility:hidden]">
