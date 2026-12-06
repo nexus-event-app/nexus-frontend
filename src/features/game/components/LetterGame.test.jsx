@@ -144,6 +144,12 @@ describe('LetterGame', () => {
     expect(playLevelFailedSound).toHaveBeenCalledTimes(1)
     expect(playLevelPassedSound).not.toHaveBeenCalled()
     const stopwatch = screen.getByRole('figure', { name: 'Tu tiempo' })
+    expect(
+      stopwatch.compareDocumentPosition(screen.getByText('1 acierto')) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
+    expect(
+      screen.getByText('1 acierto').compareDocumentPosition(keyboard()) & Node.DOCUMENT_POSITION_FOLLOWING,
+    ).toBeTruthy()
     expect(within(stopwatch).getByText(/^\d{2}:\d{2}\.\d$/)).toBeInTheDocument()
     expect(within(keyboard()).getByText('A: acertada')).toBeInTheDocument()
     expect(within(keyboard()).queryByRole('button', { name: /A: acertada/ })).not.toBeInTheDocument()

@@ -597,24 +597,7 @@ export default function LetterGame() {
         <article aria-live="polite" className="grid w-full max-w-2xl justify-items-center gap-4 text-center">
           {revealDone && (
             <>
-              <h3 className="text-3xl font-bold text-ink">
-                {passedLevel ? t('game.result.passed') : t('game.result.almost')}
-              </h3>
-              <ul className="flex flex-wrap justify-center gap-2">
-                <Pill tone="bg-emerald-700">{t('game.correctCount', { count: totals.correct })}</Pill>
-                <Pill tone="bg-orange-700">{t('game.wrongCount', { count: totals.wrong })}</Pill>
-                <li className="inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-slate-200 bg-surface pl-1.5 pr-4 font-bold text-ink shadow-card">
-                  <LogoMark className="h-7 w-7" />
-                  {t('game.blankCount', { count: totals.blank })}
-                </li>
-              </ul>
-              <p className="text-ink-muted">
-                {passedLevel
-                  ? nextLevel
-                    ? t('game.result.unlocked', { level: t(`game.levels.${nextLevel}`) })
-                    : t('game.result.allDone')
-                  : t('game.result.needed', { needed })}
-              </p>
+              <h3 className="sr-only">{passedLevel ? t('game.result.passed') : t('game.result.almost')}</h3>
               <menu className="flex flex-wrap justify-center gap-2">
                 <li>
                   <button type="button" onClick={backToSetup} className={SECONDARY_BUTTON}>
@@ -720,6 +703,21 @@ export default function LetterGame() {
                 )
               )}
               <Stopwatch played={game.played} />
+              <ul className="flex flex-wrap justify-center gap-2">
+                <Pill tone="bg-emerald-700">{t('game.correctCount', { count: totals.correct })}</Pill>
+                <Pill tone="bg-orange-700">{t('game.wrongCount', { count: totals.wrong })}</Pill>
+                <li className="inline-flex min-h-[2.5rem] items-center gap-2 rounded-full border border-slate-200 bg-surface pl-1.5 pr-4 font-bold text-ink shadow-card">
+                  <LogoMark className="h-7 w-7" />
+                  {t('game.blankCount', { count: totals.blank })}
+                </li>
+              </ul>
+              <p className="text-ink-muted">
+                {passedLevel
+                  ? nextLevel
+                    ? t('game.result.unlocked', { level: t(`game.levels.${nextLevel}`) })
+                    : t('game.result.allDone')
+                  : t('game.result.needed', { needed })}
+              </p>
             </>
           )}
         </article>
