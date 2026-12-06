@@ -77,7 +77,6 @@ const texts = {
       blankCount_other: '{count} en blanco',
       stopwatch: {
         label: 'Tu tiempo',
-        help: 'Solo cuenta el tiempo con una pregunta delante.',
       },
       share: {
         invite: '¿Cuántas teclas aciertas? Juega a La C de commit y repasa términos de programación.',
@@ -188,7 +187,6 @@ const texts = {
       blankCount_other: '{count} en blanc',
       stopwatch: {
         label: 'El teu temps',
-        help: 'Només compta el temps amb una pregunta al davant.',
       },
       share: {
         invite: 'Quantes tecles encertes? Juga a La C de commit i repassa termes de programació.',
@@ -297,7 +295,6 @@ const texts = {
       blankCount_other: '{count} blank',
       stopwatch: {
         label: 'Your time',
-        help: 'Only time with a question on screen counts.',
       },
       share: {
         invite: 'How many keys can you get right? Play C is for Commit and review coding terms.',

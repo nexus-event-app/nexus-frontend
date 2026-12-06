@@ -21,7 +21,6 @@ export default function Stopwatch({ played }) {
         />
         {formatPlayTime(played)}
       </time>
-      <p className="text-sm text-ink-muted">{t('game.stopwatch.help')}</p>
     </figure>
   )
 }
