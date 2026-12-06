@@ -3,11 +3,16 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { countEvent } from '@/shared/analytics/pageViews'
-import { playCorrectSound, playMoveSound, playWrongSound } from '../utils/sounds'
+import { playAnswerSound, playCorrectSound, playSkipSound, playWrongSound } from '../utils/sounds'
 import LetterGame from './LetterGame'
 
 vi.mock('@/shared/analytics/pageViews', () => ({ countEvent: vi.fn() }))
-vi.mock('../utils/sounds', () => ({ playCorrectSound: vi.fn(), playMoveSound: vi.fn(), playWrongSound: vi.fn() }))
+vi.mock('../utils/sounds', () => ({
+  playCorrectSound: vi.fn(),
+  playAnswerSound: vi.fn(),
+  playSkipSound: vi.fn(),
+  playWrongSound: vi.fn(),
+}))
 
 const keyboard = () => screen.getByRole('figure', { name: 'Teclado de respuestas' })
 
@@ -95,6 +100,8 @@ describe('LetterGame', () => {
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('1 fallo')).toBeInTheDocument()
     expect(screen.getByText('25 en blanco')).toBeInTheDocument()
+    const stopwatch = screen.getByRole('figure', { name: 'Tu tiempo' })
+    expect(within(stopwatch).getByText(/^\d{2}:\d{2}\.\d$/)).toBeInTheDocument()
     expect(within(keyboard()).getByText('A: acertada')).toBeInTheDocument()
     expect(within(keyboard()).queryByRole('button', { name: /A: acertada/ })).not.toBeInTheDocument()
 
@@ -163,7 +170,8 @@ describe('LetterGame', () => {
     await user.click(screen.getByRole('button', { name: 'Empezar a jugar' }))
     await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
-    expect(playMoveSound).toHaveBeenCalledTimes(2)
+    expect(playAnswerSound).toHaveBeenCalledTimes(1)
+    expect(playSkipSound).toHaveBeenCalledTimes(1)
     unmount()
 
     vi.clearAllMocks()
@@ -179,7 +187,8 @@ describe('LetterGame', () => {
     await quiet.click(screen.getByRole('button', { name: 'Terminar la partida' }))
     await act(() => vi.advanceTimersByTimeAsync(2_000))
     expect(within(keyboard()).getByText('B: fallada')).toBeInTheDocument()
-    expect(playMoveSound).not.toHaveBeenCalled()
+    expect(playAnswerSound).not.toHaveBeenCalled()
+    expect(playSkipSound).not.toHaveBeenCalled()
     expect(playCorrectSound).not.toHaveBeenCalled()
     expect(playWrongSound).not.toHaveBeenCalled()
   })

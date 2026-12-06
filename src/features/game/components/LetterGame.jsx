@@ -13,22 +13,26 @@ import {
   MODES,
   SECONDS_PER_LETTER,
   currentIndex,
+  formatPlayTime,
   gameReducer,
   isOpen,
   openIndexes,
   neededToPass,
   startGame,
   summarize,
+  timeLeft,
   verdictOf,
 } from '../utils/letterGame'
-import { playCorrectSound, playMoveSound, playWrongSound } from '../utils/sounds'
+import { playAnswerSound, playCorrectSound, playSkipSound, playWrongSound } from '../utils/sounds'
 import Hourglass from './Hourglass'
+import Stopwatch from './Stopwatch'
 import Keyboard3D from './Keyboard3D'
 import QuestionCard, { PRIMARY_BUTTON, SECONDARY_BUTTON } from './QuestionCard'
 
 const TICK = 100
 const FLIGHT_TIME = 700
 const REVEAL_STEP = 420
+const LAST_MINUTE = 60_000
 function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 }
@@ -179,7 +183,10 @@ export default function LetterGame() {
     if (turn === game.turn) return
     shownRef.current = { index: game.finished || game.choosing ? null : currentIndex(game), turn: game.turn }
     if (previous === undefined || previous === null) return
-    if (sounds) playMoveSound()
+    if (sounds) {
+      if (game.entries[previous].status === 'answered') playAnswerSound()
+      else playSkipSound()
+    }
     const target = keyElements.current.get(questions[previous]?.letter)
     const from = cardRef.current?.getBoundingClientRect() ?? lastCardRect.current
     const to = target?.getBoundingClientRect()
@@ -356,6 +363,7 @@ export default function LetterGame() {
               t('game.rules.time', { seconds: SECONDS_PER_LETTER, warning: HOURGLASS_SECONDS }),
               t('game.rules.round', { warning: HOURGLASS_SECONDS }),
               t('game.rules.reveal'),
+              t('game.rules.finish'),
               nextLevel
                 ? t('game.rules.pass', { needed, total: questions.length, level: t(`game.levels.${nextLevel}`) })
                 : t('game.rules.passLast', { needed, total: questions.length }),
@@ -444,7 +452,11 @@ export default function LetterGame() {
             onAnswer={(text) => dispatch({ type: 'answer', text })}
             onSkip={() => dispatch({ type: 'skip' })}
           />
-          <Hourglass remaining={entry.remaining} running={!speech.speaking} />
+          <Hourglass
+            remaining={entry.remaining}
+            lastMinute={timeLeft(game) <= LAST_MINUTE}
+            running={!speech.speaking}
+          />
         </article>
       )}
 
@@ -490,7 +502,11 @@ export default function LetterGame() {
                 <li>
                   <ShareButton
                     title={t('game.title')}
-                    text={t('game.share.score', { correct: totals.correct, total: questions.length })}
+                    text={t('game.share.score', {
+                      correct: totals.correct,
+                      total: questions.length,
+                      time: formatPlayTime(game.played),
+                    })}
                   />
                 </li>
               </menu>
@@ -563,6 +579,7 @@ export default function LetterGame() {
                   </p>
                 )
               )}
+              <Stopwatch played={game.played} />
             </>
           )}
         </article>

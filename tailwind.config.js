@@ -148,6 +148,13 @@ export default {
           '0%': { opacity: '0', transform: 'perspective(60rem) translateY(-1.5rem) rotateX(18deg) scale(0.96)' },
           '100%': { opacity: '1', transform: 'perspective(60rem) translateY(0) rotateX(0) scale(1)' },
         },
+        'hourglass-urgent': {
+          '0%, 100%': { transform: 'rotate(0) scale(var(--tw-scale-x))' },
+          '20%': { transform: 'rotate(-16deg) scale(var(--tw-scale-x))' },
+          '40%': { transform: 'rotate(14deg) scale(var(--tw-scale-x))' },
+          '60%': { transform: 'rotate(-10deg) scale(var(--tw-scale-x))' },
+          '80%': { transform: 'rotate(8deg) scale(var(--tw-scale-x))' },
+        },
         'hourglass-shake': {
           '0%, 70%, 100%': { transform: 'rotate(0)' },
           '80%': { transform: 'rotate(-10deg)' },
@@ -188,6 +195,7 @@ export default {
         'key-flip': 'key-flip 0.5s ease-in-out both',
         'card-in': 'card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',
         'hourglass-shake': 'hourglass-shake 1s ease-in-out infinite',
+        'hourglass-urgent': 'hourglass-urgent 0.7s ease-in-out infinite',
         stick: 'stick 0.6s cubic-bezier(0.22, 1, 0.36, 1) both',
       },
     },

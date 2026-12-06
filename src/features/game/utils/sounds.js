@@ -32,31 +32,61 @@ function audioContext() {
   return context
 }
 
-export function playMoveSound() {
+function tone(audio, { from, to, start, duration, type, peak }) {
+  const oscillator = audio.createOscillator()
+  oscillator.type = type
+  oscillator.frequency.setValueAtTime(from, start)
+  oscillator.frequency.exponentialRampToValueAtTime(to, start + duration)
+  const volume = audio.createGain()
+  volume.gain.setValueAtTime(0.0001, start)
+  volume.gain.exponentialRampToValueAtTime(peak, start + 0.012)
+  volume.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+  oscillator.connect(volume).connect(audio.destination)
+  oscillator.start(start)
+  oscillator.stop(start + duration)
+}
+
+function whoosh(audio, { start, duration, from, to, peak }) {
+  const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * duration), audio.sampleRate)
+  const samples = buffer.getChannelData(0)
+  for (let index = 0; index < samples.length; index++) {
+    samples[index] = (Math.random() * 2 - 1) * (1 - index / samples.length)
+  }
+  const source = audio.createBufferSource()
+  source.buffer = buffer
+  const filter = audio.createBiquadFilter()
+  filter.type = 'bandpass'
+  filter.Q.value = 1.2
+  filter.frequency.setValueAtTime(from, start)
+  filter.frequency.exponentialRampToValueAtTime(to, start + duration)
+  const volume = audio.createGain()
+  volume.gain.setValueAtTime(0.0001, start)
+  volume.gain.exponentialRampToValueAtTime(peak, start + 0.03)
+  volume.gain.exponentialRampToValueAtTime(0.0001, start + duration)
+  source.connect(filter).connect(volume).connect(audio.destination)
+  source.start(start)
+  source.stop(start + duration)
+}
+
+function withAudio(play) {
   try {
     const audio = audioContext()
     if (!audio) return
     if (audio.state === 'suspended') audio.resume().catch(() => {})
-    const duration = 0.16
-    const now = audio.currentTime
-    const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * duration), audio.sampleRate)
-    const samples = buffer.getChannelData(0)
-    for (let index = 0; index < samples.length; index++) {
-      samples[index] = (Math.random() * 2 - 1) * (1 - index / samples.length)
-    }
-    const source = audio.createBufferSource()
-    source.buffer = buffer
-    const filter = audio.createBiquadFilter()
-    filter.type = 'bandpass'
-    filter.Q.value = 1.2
-    filter.frequency.setValueAtTime(700, now)
-    filter.frequency.exponentialRampToValueAtTime(2800, now + duration)
-    const volume = audio.createGain()
-    volume.gain.setValueAtTime(0.0001, now)
-    volume.gain.exponentialRampToValueAtTime(0.12, now + 0.03)
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + duration)
-    source.connect(filter).connect(volume).connect(audio.destination)
-    source.start(now)
-    source.stop(now + duration)
+    play(audio, audio.currentTime)
   } catch {}
+}
+
+export function playAnswerSound() {
+  withAudio((audio, now) => {
+    tone(audio, { from: 660, to: 990, start: now, duration: 0.08, type: 'sine', peak: 0.09 })
+    whoosh(audio, { start: now + 0.05, duration: 0.16, from: 700, to: 2800, peak: 0.08 })
+  })
+}
+
+export function playSkipSound() {
+  withAudio((audio, now) => {
+    tone(audio, { from: 440, to: 300, start: now, duration: 0.1, type: 'triangle', peak: 0.08 })
+    whoosh(audio, { start: now + 0.06, duration: 0.16, from: 1800, to: 500, peak: 0.06 })
+  })
 }

@@ -3,8 +3,8 @@ import { cx } from '@/shared/utils/classNames'
 
 const WARNING_TIME = HOURGLASS_SECONDS * 1000
 
-export default function Hourglass({ remaining, running, className }) {
-  const warning = remaining <= WARNING_TIME
+export default function Hourglass({ remaining, lastMinute = false, running, className }) {
+  const warning = remaining <= WARNING_TIME || lastMinute
   const left = Math.max(0, Math.min(1, remaining / WARNING_TIME))
   const sandStyle = { transition: 'transform 0.2s linear' }
 
@@ -14,7 +14,12 @@ export default function Hourglass({ remaining, running, className }) {
       fill="none"
       aria-hidden="true"
       focusable="false"
-      className={cx('h-12 w-9 sm:h-16 sm:w-12', warning && running && 'animate-hourglass-shake', className)}
+      className={cx(
+        'h-12 w-9 origin-center transition-transform duration-500 sm:h-16 sm:w-12',
+        lastMinute && 'scale-125 sm:scale-150',
+        running && (lastMinute ? 'animate-hourglass-urgent' : warning && 'animate-hourglass-shake'),
+        className,
+      )}
     >
       <rect x="6" y="2" width="36" height="6" rx="3" className="fill-brand-600" />
       <rect x="6" y="56" width="36" height="6" rx="3" className="fill-brand-600" />

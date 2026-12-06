@@ -6,6 +6,7 @@ import {
   LETTER_TIME,
   RETRY_TIME,
   currentIndex,
+  formatPlayTime,
   gameReducer,
   isCorrect,
   neededToPass,
@@ -14,6 +15,7 @@ import {
   playOrder,
   startGame,
   summarize,
+  timeLeft,
 } from './letterGame'
 
 const questions = questionsFor('es', 'basics')
@@ -136,5 +138,19 @@ describe('La C de commit', () => {
     game = gameReducer(game, { type: 'finish' })
     expect(game.finished).toBe(true)
     expect(summarize(questions, game.entries)).toEqual({ correct: 1, wrong: 1, blank: 25 })
+  })
+  it('cuenta el tiempo jugado y el que queda en toda la partida', () => {
+    let game = startGame(questions, 'alphabet')
+    expect(timeLeft(game)).toBe(27 * LETTER_TIME)
+    game = gameReducer(game, { type: 'tick', elapsed: 2500 })
+    game = gameReducer(game, { type: 'answer', text: 'api' })
+    game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME + 3000 })
+    expect(game.played).toBe(2500 + LETTER_TIME)
+    expect(timeLeft(game)).toBe(25 * LETTER_TIME)
+  })
+
+  it('enseña el tiempo como un cronómetro digital', () => {
+    expect(formatPlayTime(0)).toBe('00:00.0')
+    expect(formatPlayTime(222_450)).toBe('03:42.4')
   })
 })

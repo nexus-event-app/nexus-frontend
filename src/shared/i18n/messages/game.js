@@ -33,6 +33,8 @@ const texts = {
           'Al pasar la última letra, las teclas que quedaron en blanco se quedan parpadeando con nuestro logo. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta, con los segundos que le quedaban (al menos {warning}).',
         reveal:
           'Al terminar se destapa el teclado: verde si aciertas y naranja si fallas. Pulsa una tecla naranja o con el logo para ver su pregunta y la respuesta.',
+        finish:
+          'Si acabas antes de los 5 minutos, pulsa «Terminar la partida»: al final verás en un cronómetro cuánto has tardado. ¡Cuanto menos, mejor!',
         pass: 'Acierta {needed} de {total} para pasar al {level}.',
         passLast: 'Acierta {needed} de {total} para completar el último nivel.',
         mode: 'Elige la dificultad',
@@ -73,9 +75,13 @@ const texts = {
       wrongCount_other: '{count} fallos',
       blankCount_one: '{count} en blanco',
       blankCount_other: '{count} en blanco',
+      stopwatch: {
+        label: 'Tu tiempo',
+        help: 'Solo cuenta el tiempo con una pregunta delante.',
+      },
       share: {
         invite: '¿Cuántas teclas aciertas? Juega a La C de commit y repasa términos de programación.',
-        score: 'He acertado {correct} de {total} en La C de commit. ¿Te atreves?',
+        score: 'He acertado {correct} de {total} en La C de commit en {time}. ¿Te atreves?',
       },
       result: {
         title: 'Tu resultado',
@@ -138,6 +144,8 @@ const texts = {
           'En passar l’última lletra, les tecles que han quedat en blanc es queden parpellejant amb el nostre logo. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta, amb els segons que li quedaven (com a mínim {warning}).',
         reveal:
           'En acabar es destapa el teclat: verd si l’encertes i taronja si falles. Prem una tecla taronja o amb el logo per veure’n la pregunta i la resposta.',
+        finish:
+          'Si acabes abans dels 5 minuts, prem «Acaba la partida»: al final veuràs en un cronòmetre quant has trigat. Com menys, millor!',
         pass: 'Encerta’n {needed} de {total} per passar al {level}.',
         passLast: 'Encerta’n {needed} de {total} per completar l’últim nivell.',
         mode: 'Tria la dificultat',
@@ -178,9 +186,13 @@ const texts = {
       wrongCount_other: '{count} errors',
       blankCount_one: '{count} en blanc',
       blankCount_other: '{count} en blanc',
+      stopwatch: {
+        label: 'El teu temps',
+        help: 'Només compta el temps amb una pregunta al davant.',
+      },
       share: {
         invite: 'Quantes tecles encertes? Juga a La C de commit i repassa termes de programació.',
-        score: 'He encertat {correct} de {total} a La C de commit. T’hi atreveixes?',
+        score: 'He encertat {correct} de {total} a La C de commit en {time}. T’hi atreveixes?',
       },
       result: {
         title: 'El teu resultat',
@@ -241,6 +253,8 @@ const texts = {
           'After the last letter, the keys left blank keep blinking with our logo. Press one to flip it and see its letter, and press it again to answer its question, with the seconds it had left (at least {warning}).',
         reveal:
           'At the end the keyboard is revealed: green if you got it right and orange if not. Press an orange key or one with our logo to see its question and the answer.',
+        finish:
+          'If you finish before the 5 minutes are up, press “End the game”: at the end a stopwatch shows how long you took. The faster, the better!',
         pass: 'Get {needed} out of {total} right to move on to {level}.',
         passLast: 'Get {needed} out of {total} right to complete the last level.',
         mode: 'Choose the difficulty',
@@ -281,9 +295,13 @@ const texts = {
       wrongCount_other: '{count} wrong',
       blankCount_one: '{count} blank',
       blankCount_other: '{count} blank',
+      stopwatch: {
+        label: 'Your time',
+        help: 'Only time with a question on screen counts.',
+      },
       share: {
         invite: 'How many keys can you get right? Play C is for Commit and review coding terms.',
-        score: 'I got {correct} out of {total} on C is for Commit. Can you beat it?',
+        score: 'I got {correct} out of {total} on C is for Commit in {time}. Can you beat it?',
       },
       result: {
         title: 'Your result',

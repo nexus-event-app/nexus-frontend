@@ -42,6 +42,7 @@ export function startGame(questions, mode) {
     order,
     step: 0,
     turn: 0,
+    played: 0,
     choosing: false,
     secondRound: false,
     entries: questions.map(() => ({ status: 'pending', answer: '', remaining: LETTER_TIME })),
@@ -96,13 +97,17 @@ export function gameReducer(game, action) {
       return settle(game, { status: 'skipped' })
     case 'tick': {
       const remaining = Math.max(0, entry.remaining - action.elapsed)
+      const played = game.played + (entry.remaining - remaining)
       if (remaining > 0) {
         const entries = game.entries.map((item, position) =>
           position === currentIndex(game) ? { ...item, remaining } : item,
         )
-        return { ...game, entries }
+        return { ...game, entries, played }
       }
-      return settle(game, { status: entry.status === 'pending' ? 'skipped' : entry.status, remaining: 0 })
+      return settle(
+        { ...game, played },
+        { status: entry.status === 'pending' ? 'skipped' : entry.status, remaining: 0 },
+      )
     }
     case 'pick':
       return pick(game, action.index)
@@ -124,4 +129,15 @@ export function summarize(questions, entries) {
     totals[verdictOf(question, entries[index])] += 1
   })
   return totals
+}
+
+export function timeLeft(game) {
+  return openIndexes(game).reduce((total, index) => total + game.entries[index].remaining, 0)
+}
+
+export function formatPlayTime(milliseconds) {
+  const tenths = Math.floor(milliseconds / 100)
+  const minutes = Math.floor(tenths / 600)
+  const seconds = Math.floor((tenths % 600) / 10)
+  return `${String(minutes).padStart(2, '0')}:${String(seconds).padStart(2, '0')}.${tenths % 10}`
 }
