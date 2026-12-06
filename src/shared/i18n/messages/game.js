@@ -49,7 +49,7 @@ const texts = {
         title: 'Normas del juego',
         letters: 'Una pregunta por cada letra del teclado, {count} en total.',
         answer: 'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente».',
-        time: '{seconds} segundos por letra y no verás el cronómetro: cuando queden {warning} segundos, el reloj de arena empezará a moverse. Si se acaba el tiempo sin responder, pasarás a la siguiente letra y podrás volver a ella cuando acabes todas.',
+        time: '{seconds} segundos por letra y no verás el cronómetro: cuando queden {warning} segundos, el reloj de arena empezará a moverse. Si se acaba el tiempo sin responder, pasarás a la siguiente letra y podrás volver a ella cuando acabes todas. Si solo te queda una, puedes pensarla hasta los 5 minutos.',
         round:
           'Al pasar la última letra, las teclas que quedaron sin responder se quedan parpadeando. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta.',
         reveal:
@@ -193,7 +193,7 @@ const texts = {
         title: 'Normes del joc',
         letters: 'Una pregunta per cada lletra del teclat, {count} en total.',
         answer: 'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent».',
-        time: '{seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps sense respondre, passaràs a la lletra següent i hi podràs tornar quan les acabis totes.',
+        time: '{seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps sense respondre, passaràs a la lletra següent i hi podràs tornar quan les acabis totes. Si només te’n queda una, la pots pensar fins als 5 minuts.',
         round:
           'En passar l’última lletra, les tecles que han quedat sense respondre es queden parpellejant. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta.',
         reveal:
@@ -337,7 +337,7 @@ const texts = {
         title: 'Game rules',
         letters: 'One question for each letter on the keyboard, {count} in total.',
         answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”.',
-        time: '{seconds} seconds per letter and you won’t see the clock: when {warning} seconds are left, the hourglass starts moving. If time runs out before you answer, you move on to the next letter and can come back to it once you have gone through them all.',
+        time: '{seconds} seconds per letter and you won’t see the clock: when {warning} seconds are left, the hourglass starts moving. If time runs out before you answer, you move on to the next letter and can come back to it once you have gone through them all. If only one is left, you can think about it until the 5 minutes are up.',
         round:
           'After the last letter, the keys you didn’t answer keep blinking. Press one to flip it and see its letter, and press it again to answer its question.',
         reveal:

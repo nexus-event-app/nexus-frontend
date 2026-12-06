@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ALL_LEVEL_IDS, PUBLISHED_THEME_IDS, THEME_CATALOG, firstOpenLevel, questionsFor } from '../data/levels'
 import {
   KEYBOARD_LETTERS,
+  GAME_TIME,
   LETTER_TIME,
   RETRY_TIME,
   boardKeys,
@@ -145,9 +146,9 @@ describe('La C de commit', () => {
     expect(game.choosing).toBe(true)
 
     game = gameReducer(game, { type: 'pick', index: 0 })
-    expect(game.entries[0].remaining).toBe(LETTER_TIME - 2000)
+    expect(game.entries[0].remaining).toBe(GAME_TIME - 2000)
     game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME })
-    expect(game.finished).toBe(true)
+    expect(game.finished).toBe(false)
   })
 
   it('si se acaba el tiempo de una letra, al final se puede intentar otra vez con 8 segundos', () => {
@@ -158,10 +159,10 @@ describe('La C de commit', () => {
     while (!game.choosing) game = gameReducer(game, { type: 'answer', text: 'algo' })
     const q = questions.findIndex((question) => question.letter === 'Q')
     expect(openIndexes(game)).toEqual([q])
-    expect(game.entries[q].remaining).toBe(RETRY_TIME)
+    expect(game.entries[q].remaining).toBe(GAME_TIME - LETTER_TIME)
 
     game = gameReducer(game, { type: 'pick', index: q })
-    game = gameReducer(game, { type: 'tick', elapsed: RETRY_TIME })
+    game = gameReducer(game, { type: 'tick', elapsed: GAME_TIME - LETTER_TIME })
     expect(game.finished).toBe(true)
     expect(game.entries[q]).toMatchObject({ status: 'skipped', remaining: 0 })
   })
@@ -170,8 +171,65 @@ describe('La C de commit', () => {
     let game = startGame(questions, 'alphabet')
     game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME - 1000 })
     game = gameReducer(game, { type: 'skip' })
+    game = gameReducer(game, { type: 'skip' })
     while (!game.choosing) game = gameReducer(game, { type: 'answer', text: 'algo' })
     expect(game.entries[0].remaining).toBe(RETRY_TIME)
+  })
+
+  it('la última letra sin contestar de la primera ronda tiene hasta los 5 minutos y no corta la partida', () => {
+    let game = startGame(questions, 'alphabet')
+    game = gameReducer(game, { type: 'tick', elapsed: 4000 })
+    while (letterOf(game) !== 'Z') game = gameReducer(game, { type: 'answer', text: 'algo' })
+    const z = currentIndex(game)
+    expect(game.entries[z].remaining).toBe(GAME_TIME - 4000)
+
+    game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME })
+    expect(game.finished).toBe(false)
+    expect(letterOf(game)).toBe('Z')
+    game = gameReducer(game, { type: 'tick', elapsed: GAME_TIME - 4000 - LETTER_TIME })
+    expect(game.finished).toBe(true)
+    expect(game.played).toBe(GAME_TIME)
+  })
+
+  it('si en la segunda ronda se agota una letra y queda otra, esa tiene hasta los 5 minutos', () => {
+    let game = startGame(questions, 'alphabet')
+    game = gameReducer(game, { type: 'skip' })
+    game = gameReducer(game, { type: 'skip' })
+    while (!game.choosing) game = gameReducer(game, { type: 'answer', text: 'algo' })
+    expect(game.entries[0].remaining).toBe(LETTER_TIME)
+    expect(game.entries[1].remaining).toBe(LETTER_TIME)
+
+    game = gameReducer(game, { type: 'pick', index: 0 })
+    game = gameReducer(game, { type: 'tick', elapsed: LETTER_TIME })
+    expect(game).toMatchObject({ finished: false, choosing: true })
+    expect(game.entries[1].remaining).toBe(GAME_TIME - LETTER_TIME)
+  })
+
+  it('a los 5 minutos la partida termina aunque a la letra le quedaran segundos', () => {
+    let game = startGame(questions, 'alphabet')
+    game = gameReducer(game, { type: 'skip' })
+    game = { ...game, played: GAME_TIME - 2000 }
+    game = gameReducer(game, { type: 'tick', elapsed: 1000 })
+    expect(game).toMatchObject({ finished: false, played: GAME_TIME - 1000 })
+    game = gameReducer(game, { type: 'tick', elapsed: 5000 })
+    expect(game).toMatchObject({ finished: true, played: GAME_TIME })
+  })
+
+  it('con una sola letra pendiente se puede terminar la partida cuando se quiera', () => {
+    let game = startGame(questions, 'keyboard')
+    while (currentIndex(game) !== game.order.at(-1)) game = gameReducer(game, { type: 'answer', text: 'algo' })
+    game = gameReducer(game, { type: 'tick', elapsed: 30_000 })
+    expect(game.finished).toBe(false)
+    game = gameReducer(game, { type: 'finish' })
+    expect(game.finished).toBe(true)
+  })
+
+  it('al responder la última letra con tiempo extra la partida termina', () => {
+    let game = startGame(questions, 'alphabet')
+    while (letterOf(game) !== 'Z') game = gameReducer(game, { type: 'answer', text: 'algo' })
+    game = gameReducer(game, { type: 'tick', elapsed: 60_000 })
+    game = gameReducer(game, { type: 'answer', text: 'zip' })
+    expect(game.finished).toBe(true)
   })
 
   it('cuenta aciertos, fallos y letras en blanco', () => {

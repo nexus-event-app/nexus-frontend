@@ -3,6 +3,7 @@ export const SECONDS_PER_LETTER = 11
 export const HOURGLASS_SECONDS = 8
 export const LETTER_TIME = SECONDS_PER_LETTER * 1000
 export const RETRY_TIME = HOURGLASS_SECONDS * 1000
+export const GAME_TIME = 5 * 60 * 1000
 export const MODES = ['alphabet', 'keyboard']
 export const COUNTDOWN_FROM = 3
 export const COUNTDOWN_STEP = 800
@@ -68,10 +69,27 @@ function settle(game, entry) {
   const index = currentIndex(game)
   const entries = game.entries.map((item, position) => (position === index ? { ...item, ...entry } : item))
   const updated = { ...game, entries, turn: game.turn + 1 }
-  if (!game.secondRound && game.step + 1 < game.order.length) return { ...updated, step: game.step + 1 }
+  if (updated.played >= GAME_TIME) return { ...updated, finished: true }
+  if (!game.secondRound && game.step + 1 < game.order.length)
+    return giveLastLetterTheRest({ ...updated, step: game.step + 1 })
   const ready = game.secondRound ? updated : giveSecondChance(updated)
   if (openIndexes(ready).length === 0) return { ...ready, finished: true }
-  return { ...ready, choosing: true, secondRound: true }
+  return giveLastLetterTheRest({ ...ready, choosing: true, secondRound: true })
+}
+
+function lettersLeft(game) {
+  if (game.secondRound) return openIndexes(game)
+  return game.order.filter((index) => game.entries[index].status !== 'answered')
+}
+
+function giveLastLetterTheRest(game) {
+  const left = lettersLeft(game)
+  if (left.length !== 1) return game
+  const rest = GAME_TIME - game.played
+  const entries = game.entries.map((item, position) =>
+    position === left[0] ? { ...item, remaining: Math.max(item.remaining, rest) } : item,
+  )
+  return { ...game, entries }
 }
 
 function giveSecondChance(game) {
@@ -98,8 +116,9 @@ export function gameReducer(game, action) {
     case 'skip':
       return settle(game, { status: 'skipped' })
     case 'tick': {
-      const remaining = Math.max(0, entry.remaining - action.elapsed)
-      const played = game.played + (entry.remaining - remaining)
+      const spent = Math.max(0, Math.min(action.elapsed, entry.remaining, GAME_TIME - game.played))
+      const played = game.played + spent
+      const remaining = played >= GAME_TIME ? 0 : entry.remaining - spent
       if (remaining > 0) {
         const entries = game.entries.map((item, position) =>
           position === currentIndex(game) ? { ...item, remaining } : item,

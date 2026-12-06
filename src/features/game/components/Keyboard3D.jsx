@@ -2,6 +2,8 @@ import Icon from '@/shared/components/Icon'
 import { LogoMark } from '@/shared/components/Logo'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
+import { useTextMeasure } from '../hooks/useTextMeasure'
+import { keyLabelSize } from '../utils/keyLabel'
 import { KEY_ROWS } from '../utils/letterGame'
 
 const DECORATION = [
@@ -36,7 +38,7 @@ function DecorativeKeys({ units, keyPrefix }) {
   ))
 }
 
-function KeyFace({ look, answer, landing, revealing }) {
+function KeyFace({ look, answer, landing, revealing, measure }) {
   return (
     <span
       className={cx(
@@ -50,8 +52,9 @@ function KeyFace({ look, answer, landing, revealing }) {
       ) : (
         answer && (
           <span
+            style={{ fontSize: keyLabelSize(answer, measure) }}
             className={cx(
-              'line-clamp-2 break-all text-[clamp(0.5rem,1.05vw,0.8rem)] font-bold leading-tight',
+              'line-clamp-3 max-w-full font-bold leading-[1.1] [hyphens:auto] [overflow-wrap:anywhere]',
               landing && 'animate-key-land',
             )}
           >
@@ -75,6 +78,7 @@ function KeyFace({ look, answer, landing, revealing }) {
 
 export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, overlay, className }) {
   const { t } = useI18n()
+  const measure = useTextMeasure()
   const byLetter = new Map(keys.map((item) => [item.letter, item]))
 
   const renderKey = (letter) => {
@@ -112,7 +116,7 @@ export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, 
               style={{ transform: item.flipped ? 'rotateY(180deg)' : 'none' }}
             >
               <span className="absolute inset-0 rounded-[inherit] [backface-visibility:hidden]">
-                <KeyFace {...item} />
+                <KeyFace {...item} measure={measure} />
               </span>
               <span
                 aria-hidden="true"
@@ -135,14 +139,14 @@ export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, 
               reviewing === letter && 'ring-4 ring-amber-300',
             )}
           >
-            <KeyFace {...item} />
+            <KeyFace {...item} measure={measure} />
             <span className="sr-only">
               {label}. {t('game.review.letter', { letter })}
             </span>
           </button>
         ) : (
           <>
-            <KeyFace {...item} />
+            <KeyFace {...item} measure={measure} />
             <span className="sr-only">{label}</span>
           </>
         )}

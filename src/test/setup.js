@@ -36,6 +36,8 @@ if (!window.ResizeObserver) {
 
 window.scrollTo = () => {}
 
+HTMLCanvasElement.prototype.getContext = () => null
+
 const consoleError = console.error
 beforeEach(() => {
   vi.spyOn(console, 'error').mockImplementation((message, ...args) => {
