@@ -711,8 +711,8 @@ export default function LetterGame() {
                   : t('game.result.needed', { needed })}
               </p>
               {!reviewQuestion && reviewLetters.length > 0 && (
-                <p className="flex items-center gap-3 rounded-2xl border-2 border-amber-400 bg-amber-100 px-5 py-3.5 font-bold text-amber-950 shadow-[0_0.3rem_0_#d97706] dark:border-amber-300 dark:bg-amber-300 dark:text-amber-950">
-                  <Icon name="eye" className="h-6 w-6 shrink-0" />
+                <p className="flex items-center gap-2 rounded-xl border border-amber-400 bg-amber-100 px-4 py-1.5 text-sm font-bold text-amber-950 shadow-[0_0.2rem_0_#d97706] sm:whitespace-nowrap dark:border-amber-300 dark:bg-amber-300 dark:text-amber-950">
+                  <Icon name="eye" className="h-5 w-5 shrink-0" />
                   {t('game.review.hint')}
                 </p>
               )}
