@@ -23,16 +23,22 @@ const texts = {
         pro: 'Pro',
       },
       rules: {
-        title: 'Antes de empezar',
+        title: 'Normas del juego',
         level: 'Juegas el {level}',
-        letters: 'Una pregunta por cada letra del teclado, {count} en total. Cada respuesta cae en su tecla.',
-        answer:
-          'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente»: la tecla se queda con nuestro logo.',
-        time: 'Tienes {seconds} segundos por letra y no verás el cronómetro: cuando queden {warning}, el reloj de arena empezará a moverse. Si se acaba el tiempo, la letra se queda en blanco y podrás volver a ella al final.',
+        letters: 'Una pregunta por cada letra del teclado, {count} en total.',
+        answer: 'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente».',
+        time: '{seconds} segundos por letra y no verás el cronómetro: cuando queden {warning} segundos, el reloj de arena empezará a moverse. Si se acaba el tiempo, podrás volver a ella al final.',
         round:
-          'Al pasar la última letra, las teclas que quedaron en blanco se quedan parpadeando con nuestro logo. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta, con los segundos que le quedaban (al menos {warning}).',
+          'Al pasar la última letra, las teclas que quedaron sin responder se quedan parpadeando. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta.',
         reveal:
-          'Al terminar se destapa el teclado: verde si aciertas y naranja si fallas. Pulsa una tecla naranja o con el logo para ver su pregunta y la respuesta.',
+          'Al terminar se destapa el teclado: pulsa una tecla naranja o con el logo para ver su pregunta y la respuesta.',
+        legend: {
+          label: 'Qué significa cada tecla',
+          correct: 'Acierto',
+          wrong: 'Error',
+          blank: 'Sin contestar',
+        },
+        setup: 'Prepara tu partida',
         finish:
           'Si acabas antes de los 5 minutos, pulsa «Terminar la partida»: al final verás en un cronómetro cuánto has tardado. ¡Cuanto menos, mejor!',
         pass: 'Acierta {needed} de {total} para pasar al {level}.',
@@ -40,7 +46,7 @@ const texts = {
         mode: 'Elige la dificultad',
         modes: {
           alphabet: { name: 'Fácil', text: 'De la A a la Z' },
-          keyboard: { name: 'Difícil', text: 'Siguiendo el teclado: Q, W, E…' },
+          keyboard: { name: 'Difícil', text: 'Teclado: Q, W, E…' },
         },
         voiceLabel: 'Leer las preguntas en voz alta',
         voiceHelp: 'Con una voz grabada, en el idioma de la web',
@@ -137,16 +143,22 @@ const texts = {
         pro: 'Pro',
       },
       rules: {
-        title: 'Abans de començar',
+        title: 'Normes del joc',
         level: 'Jugues el {level}',
-        letters: 'Una pregunta per cada lletra del teclat, {count} en total. Cada resposta cau a la seva tecla.',
-        answer:
-          'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent»: la tecla es queda amb el nostre logo.',
-        time: 'Tens {seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps, la lletra es queda en blanc i hi podràs tornar al final.',
+        letters: 'Una pregunta per cada lletra del teclat, {count} en total.',
+        answer: 'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent».',
+        time: '{seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps, hi podràs tornar al final.',
         round:
-          'En passar l’última lletra, les tecles que han quedat en blanc es queden parpellejant amb el nostre logo. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta, amb els segons que li quedaven (com a mínim {warning}).',
+          'En passar l’última lletra, les tecles que han quedat sense respondre es queden parpellejant. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta.',
         reveal:
-          'En acabar es destapa el teclat: verd si l’encertes i taronja si falles. Prem una tecla taronja o amb el logo per veure’n la pregunta i la resposta.',
+          'En acabar es destapa el teclat: prem una tecla taronja o amb el logo per veure’n la pregunta i la resposta.',
+        legend: {
+          label: 'Què vol dir cada tecla',
+          correct: 'Encert',
+          wrong: 'Error',
+          blank: 'Sense respondre',
+        },
+        setup: 'Prepara la teva partida',
         finish:
           'Si acabes abans dels 5 minuts, prem «Acaba la partida»: al final veuràs en un cronòmetre quant has trigat. Com menys, millor!',
         pass: 'Encerta’n {needed} de {total} per passar al {level}.',
@@ -154,7 +166,7 @@ const texts = {
         mode: 'Tria la dificultat',
         modes: {
           alphabet: { name: 'Fàcil', text: 'De la A a la Z' },
-          keyboard: { name: 'Difícil', text: 'Seguint el teclat: Q, W, E…' },
+          keyboard: { name: 'Difícil', text: 'Teclat: Q, W, E…' },
         },
         voiceLabel: 'Llegir les preguntes en veu alta',
         voiceHelp: 'Amb una veu gravada, en l’idioma del web',
@@ -250,15 +262,22 @@ const texts = {
         pro: 'Pro',
       },
       rules: {
-        title: 'Before you start',
+        title: 'Game rules',
         level: 'You are playing {level}',
-        letters: 'One question for each letter on the keyboard, {count} in total. Each answer lands on its key.',
-        answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”: the key keeps our logo.',
-        time: 'You have {seconds} seconds per letter and you won’t see the clock: when {warning} are left, the hourglass starts moving. If time runs out, the letter stays blank and you can come back to it at the end.',
+        letters: 'One question for each letter on the keyboard, {count} in total.',
+        answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”.',
+        time: '{seconds} seconds per letter and you won’t see the clock: when {warning} seconds are left, the hourglass starts moving. If time runs out, you can come back to it at the end.',
         round:
-          'After the last letter, the keys left blank keep blinking with our logo. Press one to flip it and see its letter, and press it again to answer its question, with the seconds it had left (at least {warning}).',
+          'After the last letter, the keys you didn’t answer keep blinking. Press one to flip it and see its letter, and press it again to answer its question.',
         reveal:
-          'At the end the keyboard is revealed: green if you got it right and orange if not. Press an orange key or one with our logo to see its question and the answer.',
+          'At the end the keyboard is revealed: press an orange key or one with our logo to see its question and the answer.',
+        legend: {
+          label: 'What each key means',
+          correct: 'Right',
+          wrong: 'Wrong',
+          blank: 'Not answered',
+        },
+        setup: 'Set up your game',
         finish:
           'If you finish before the 5 minutes are up, press “End the game”: at the end a stopwatch shows how long you took. The faster, the better!',
         pass: 'Get {needed} out of {total} right to move on to {level}.',
@@ -266,7 +285,7 @@ const texts = {
         mode: 'Choose the difficulty',
         modes: {
           alphabet: { name: 'Easy', text: 'From A to Z' },
-          keyboard: { name: 'Hard', text: 'Following the keyboard: Q, W, E…' },
+          keyboard: { name: 'Hard', text: 'Keyboard: Q, W, E…' },
         },
         voiceLabel: 'Read the questions aloud',
         voiceHelp: 'With a recorded voice, in the site’s language',

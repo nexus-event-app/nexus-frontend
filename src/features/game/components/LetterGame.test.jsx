@@ -64,10 +64,17 @@ describe('LetterGame', () => {
 
   it('explica las normas antes de empezar y solo pide la dificultad y la voz', () => {
     renderWithProviders(<LetterGame />)
-    expect(screen.getByRole('heading', { name: 'Antes de empezar' })).toBeInTheDocument()
+    expect(screen.getByRole('heading', { name: 'Normas del juego' })).toBeInTheDocument()
     expect(screen.getByText('Juegas el Nivel 1 · Primeros pasos')).toBeInTheDocument()
-    expect(screen.getByText(/Tienes 11 segundos por letra/)).toBeInTheDocument()
+    expect(screen.getByText(/11 segundos por letra/)).toBeInTheDocument()
     expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Junior.')).toBeInTheDocument()
+    const legend = screen.getByRole('list', { name: 'Qué significa cada tecla' })
+    expect(
+      within(legend)
+        .getAllByRole('listitem')
+        .map((item) => item.textContent),
+    ).toEqual(['Acierto', 'Error', 'Sin contestar'])
+    expect(screen.getByRole('form', { name: 'Prepara tu partida' })).toBeInTheDocument()
     expect(screen.getByRole('radio', { name: /Fácil/ })).toBeChecked()
     expect(screen.getByRole('radio', { name: /Difícil/ })).not.toBeChecked()
     expect(within(keyboard()).getByText('A: sin responder')).toBeInTheDocument()

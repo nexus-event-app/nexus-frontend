@@ -35,6 +35,7 @@ import {
 } from '../utils/sounds'
 import Countdown from './Countdown'
 import Hourglass from './Hourglass'
+import GameRules from './GameRules'
 import Stopwatch from './Stopwatch'
 import Keyboard3D from './Keyboard3D'
 import QuestionCard, { PRIMARY_BUTTON, SECONDARY_BUTTON } from './QuestionCard'
@@ -86,10 +87,10 @@ function Switch({ id, label, help, checked, onChange }) {
   return (
     <p className="flex items-center justify-between gap-4">
       <span>
-        <span id={`${id}-label`} className="block font-semibold text-ink">
+        <span id={`${id}-label`} className="block font-semibold text-white">
           {label}
         </span>
-        <span id={`${id}-help`} className="block text-sm text-ink-muted">
+        <span id={`${id}-help`} className="block text-sm text-brand-100">
           {help}
         </span>
       </span>
@@ -104,10 +105,7 @@ function Switch({ id, label, help, checked, onChange }) {
       >
         <span
           aria-hidden="true"
-          className={cx(
-            'h-7 w-12 rounded-full transition-colors',
-            checked ? 'bg-brand-600' : 'bg-slate-300 dark:bg-slate-600',
-          )}
+          className={cx('h-7 w-12 rounded-full transition-colors', checked ? 'bg-amber-400' : 'bg-white/30')}
         />
         <span
           aria-hidden="true"
@@ -374,101 +372,125 @@ export default function LetterGame() {
     <section
       ref={boardRef}
       aria-labelledby="game-board"
-      className="mx-auto mt-8 grid w-full max-w-6xl scroll-mt-24 grid-cols-[minmax(0,1fr)] justify-items-center gap-8"
+      className={cx(
+        'mx-auto mt-8 grid w-full max-w-6xl scroll-mt-24 grid-cols-[minmax(0,1fr)] justify-items-center gap-8',
+        !playing && 'gap-6 lg:grid-cols-[minmax(0,1.1fr)_minmax(0,1fr)] lg:items-start',
+      )}
     >
       <h2 id="game-board" className="sr-only">
         {t('game.board', { level: levelLabel })}
       </h2>
 
       {!playing && (
-        <article className="grid w-full max-w-2xl gap-5 rounded-3xl border border-slate-200 bg-surface p-5 shadow-card sm:p-8">
-          <header className="flex flex-wrap items-center justify-between gap-3">
-            <h3 className="text-2xl font-bold text-ink">{t('game.rules.title')}</h3>
-            <p className="inline-flex min-h-[2.25rem] items-center rounded-full bg-accent-soft px-3 text-sm font-bold text-accent-strong">
-              {t('game.rules.level', { level: levelLabel })}
-            </p>
-          </header>
-          <ol className="grid gap-3 text-ink-soft">
-            {[
+        <>
+          <GameRules
+            className="w-full"
+            level={levelLabel}
+            rules={[
               t('game.rules.letters', { count: questions.length }),
               t('game.rules.answer'),
               t('game.rules.time', { seconds: SECONDS_PER_LETTER, warning: HOURGLASS_SECONDS }),
-              t('game.rules.round', { warning: HOURGLASS_SECONDS }),
+              t('game.rules.round'),
               t('game.rules.reveal'),
               t('game.rules.finish'),
               nextLevel
                 ? t('game.rules.pass', { needed, total: questions.length, level: t(`game.levels.${nextLevel}`) })
                 : t('game.rules.passLast', { needed, total: questions.length }),
-            ].map((rule, position) => (
-              <li key={rule} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3 leading-relaxed">
-                <span
-                  aria-hidden="true"
-                  className="grid h-7 w-7 place-items-center rounded-lg bg-accent-soft text-sm font-bold text-accent-strong"
-                >
-                  {position + 1}
-                </span>
-                {rule}
-              </li>
-            ))}
-          </ol>
-          <fieldset className="grid gap-2 border-t border-slate-200 pt-5">
-            <legend className="float-left mb-3 w-full text-xs font-bold uppercase tracking-[0.16em] text-ink-muted">
-              {t('game.rules.mode')}
-            </legend>
-            <ul className="grid gap-2 sm:grid-cols-2">
-              {MODES.map((item) => (
-                <li key={item}>
-                  <label
-                    className={cx(
-                      'flex min-h-[3.5rem] cursor-pointer items-center gap-3 rounded-2xl border-2 p-3 transition-colors has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-brand-600/30',
-                      mode === item ? 'border-brand-600 bg-accent-soft' : 'border-slate-200 hover:border-accent-line',
-                    )}
-                  >
-                    <input
-                      type="radio"
-                      name="game-mode"
-                      value={item}
-                      checked={mode === item}
-                      onChange={() => setMode(item)}
-                      className="h-5 w-5 accent-brand-600"
-                    />
-                    <span>
-                      <span className="block font-bold text-ink">{t(`game.rules.modes.${item}.name`)}</span>
-                      <span className="block text-sm text-ink-muted">{t(`game.rules.modes.${item}.text`)}</span>
-                    </span>
-                  </label>
-                </li>
-              ))}
-            </ul>
-          </fieldset>
-          {speech.supported && (
-            <Switch
-              id="game-voice"
-              label={t('game.rules.voiceLabel')}
-              help={t('game.rules.voiceHelp')}
-              checked={voice}
-              onChange={setVoice}
-            />
-          )}
-          <Switch
-            id="game-sounds"
-            label={t('game.rules.soundsLabel')}
-            help={t('game.rules.soundsHelp')}
-            checked={sounds}
-            onChange={setSounds}
+            ]}
           />
-          <menu className="flex flex-wrap items-center justify-between gap-3">
-            <li>
-              <ShareButton title={t('game.title')} text={t('game.share.invite')} />
-            </li>
-            <li>
-              <button type="button" onClick={() => start()} className={cx(PRIMARY_BUTTON, 'min-h-[3.25rem] text-lg')}>
-                <Icon name="play" className="h-5 w-5" />
-                {t('game.rules.start')}
-              </button>
-            </li>
-          </menu>
-        </article>
+          <form
+            aria-label={t('game.rules.setup')}
+            onSubmit={(event) => {
+              event.preventDefault()
+              start()
+            }}
+            className="relative isolate grid w-full gap-5 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-b from-brand-900 to-[#0b0a24] p-5 text-white shadow-[0_1rem_2.5rem_-1rem_rgba(30,27,75,0.7)] sm:p-6"
+          >
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute -bottom-16 -left-10 -z-10 h-44 w-44 rounded-full bg-brand-500/30 blur-3xl"
+            />
+            <fieldset className="grid gap-3">
+              <legend className="float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
+                {t('game.rules.mode')}
+              </legend>
+              <ul className="grid grid-cols-2 gap-3">
+                {MODES.map((item) => (
+                  <li key={item}>
+                    <label
+                      className={cx(
+                        'grid h-full min-h-[7rem] cursor-pointer content-between gap-3 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
+                        mode === item
+                          ? 'border-amber-400 bg-white/10 shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)]'
+                          : 'border-white/15 hover:border-white/40',
+                      )}
+                    >
+                      <span aria-hidden="true" className="flex gap-1">
+                        {(item === 'keyboard' ? ['Q', 'W', 'E'] : ['A', 'B', 'C']).map((letter) => (
+                          <span
+                            key={letter}
+                            className={cx(
+                              'grid h-7 w-7 place-items-center rounded-md font-mono text-sm font-bold',
+                              mode === item
+                                ? 'bg-amber-300 text-brand-950 shadow-[0_0.2rem_0_#b45309]'
+                                : 'bg-white/90 text-brand-950 shadow-[0_0.2rem_0_#64748b]',
+                            )}
+                          >
+                            {letter}
+                          </span>
+                        ))}
+                      </span>
+                      <span className="flex items-start gap-2">
+                        <input
+                          type="radio"
+                          name="game-mode"
+                          value={item}
+                          checked={mode === item}
+                          onChange={() => setMode(item)}
+                          className="mt-1 h-4 w-4 shrink-0 accent-amber-400"
+                        />
+                        <span>
+                          <span className="block font-bold">{t(`game.rules.modes.${item}.name`)}</span>
+                          <span className="block text-sm text-brand-100">{t(`game.rules.modes.${item}.text`)}</span>
+                        </span>
+                      </span>
+                    </label>
+                  </li>
+                ))}
+              </ul>
+            </fieldset>
+            {speech.supported && (
+              <Switch
+                id="game-voice"
+                label={t('game.rules.voiceLabel')}
+                help={t('game.rules.voiceHelp')}
+                checked={voice}
+                onChange={setVoice}
+              />
+            )}
+            <Switch
+              id="game-sounds"
+              label={t('game.rules.soundsLabel')}
+              help={t('game.rules.soundsHelp')}
+              checked={sounds}
+              onChange={setSounds}
+            />
+            <menu className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
+              <li>
+                <ShareButton title={t('game.title')} text={t('game.share.invite')} />
+              </li>
+              <li className="max-sm:w-full">
+                <button
+                  type="submit"
+                  className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 text-lg font-bold text-brand-950 shadow-[0_0.3rem_0_#b45309] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 active:translate-y-[0.3rem] active:shadow-none"
+                >
+                  <Icon name="play" className="h-5 w-5" />
+                  {t('game.rules.start')}
+                </button>
+              </li>
+            </menu>
+          </form>
+        </>
       )}
 
       {counting && <Countdown step={countdown} />}
@@ -626,7 +648,7 @@ export default function LetterGame() {
         onReview={setReviewing}
         onPick={pickKey}
         keyRef={keyRef}
-        className="w-full"
+        className="col-span-full w-full"
       />
 
       {playing && !finished && (
