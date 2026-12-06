@@ -129,30 +129,36 @@ export function playCountdownSound(step) {
 export function playLevelPassedSound() {
   withAudio((audio, now) => {
     ;[392, 523, 659, 784, 1047, 1319].forEach((note, step) =>
-      tone(audio, { from: note, to: note, start: now + step * 0.06, duration: 0.12, type: 'square', peak: 0.03 }),
+      tone(audio, { from: note, to: note, start: now + step * 0.11, duration: 0.2, type: 'square', peak: 0.035 }),
     )
-    tone(audio, { from: 1568, to: 1568, start: now + 0.38, duration: 0.4, type: 'square', peak: 0.03 })
+    ;[1047, 1319, 1568].forEach((note) =>
+      tone(audio, { from: note, to: note, start: now + 0.72, duration: 1.1, type: 'square', peak: 0.025 }),
+    )
+    tone(audio, { from: 2093, to: 2093, start: now + 0.72, duration: 1.1, type: 'triangle', peak: 0.03 })
   })
 }
 
 export function playLevelFailedSound() {
   withAudio((audio, now) => {
+    tone(audio, { from: 440, to: 440, start: now, duration: 0.3, type: 'triangle', peak: 0.08 })
+    tone(audio, { from: 392, to: 392, start: now + 0.32, duration: 0.3, type: 'triangle', peak: 0.08 })
+    const start = now + 0.66
     const oscillator = audio.createOscillator()
     const wobble = audio.createOscillator()
     const wobbleDepth = audio.createGain()
     const volume = audio.createGain()
-    oscillator.frequency.setValueAtTime(520, now)
-    oscillator.frequency.exponentialRampToValueAtTime(120, now + 0.8)
-    wobble.frequency.value = 14
+    oscillator.frequency.setValueAtTime(520, start)
+    oscillator.frequency.exponentialRampToValueAtTime(110, start + 1.4)
+    wobble.frequency.value = 10
     wobbleDepth.gain.value = 18
     wobble.connect(wobbleDepth).connect(oscillator.frequency)
-    volume.gain.setValueAtTime(0.0001, now)
-    volume.gain.exponentialRampToValueAtTime(0.07, now + 0.03)
-    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.8)
+    volume.gain.setValueAtTime(0.0001, start)
+    volume.gain.exponentialRampToValueAtTime(0.08, start + 0.05)
+    volume.gain.exponentialRampToValueAtTime(0.0001, start + 1.4)
     oscillator.connect(volume).connect(audio.destination)
-    oscillator.start(now)
-    wobble.start(now)
-    oscillator.stop(now + 0.82)
-    wobble.stop(now + 0.82)
+    oscillator.start(start)
+    wobble.start(start)
+    oscillator.stop(start + 1.42)
+    wobble.stop(start + 1.42)
   })
 }
