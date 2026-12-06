@@ -42,7 +42,7 @@ function KeyFace({ look, answer, landing, revealing }) {
       className={cx(
         'grid h-full w-full place-items-center overflow-hidden rounded-[inherit] p-[8%] text-center',
         FACES[look],
-        revealing && 'animate-key-flip',
+        revealing && 'animate-key-press',
       )}
     >
       {look === 'blank' ? (

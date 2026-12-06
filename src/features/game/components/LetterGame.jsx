@@ -20,6 +20,7 @@ import {
   isOpen,
   openIndexes,
   neededToPass,
+  revealSteps,
   startGame,
   summarize,
   timeLeft,
@@ -165,8 +166,13 @@ export default function LetterGame() {
   const hint = question ? t(`game.hint.${question.hint}`, { letter: question.letter }) : ''
   const totals = summarize(questions, game.entries)
   const needed = neededToPass(questions.length)
-  const revealCount = reducedMotion ? questions.length : revealed
-  const revealDone = finished && revealCount >= questions.length
+  const steps = useMemo(
+    () => (finished ? revealSteps(questions, game.entries, game.order) : []),
+    [finished, questions, game.entries, game.order],
+  )
+  const revealCount = reducedMotion ? steps.length : revealed
+  const revealDone = finished && revealCount >= steps.length
+  const revealedKeys = new Set(steps.slice(0, revealCount).flat())
   const passedLevel = revealDone && totals.correct >= needed
   const nextLevel = LEVEL_IDS[LEVEL_IDS.indexOf(levelId) + 1]
 
@@ -264,20 +270,21 @@ export default function LetterGame() {
     if (reducedMotion) return undefined
     const timer = setInterval(() => {
       setRevealed((count) => {
-        if (count + 1 >= questions.length) clearInterval(timer)
-        return Math.min(questions.length, count + 1)
+        if (count + 1 >= steps.length) clearInterval(timer)
+        return Math.min(steps.length, count + 1)
       })
     }, REVEAL_STEP)
     return () => clearInterval(timer)
-  }, [finished, questions.length, stop, reducedMotion])
+  }, [finished, steps.length, stop, reducedMotion])
 
   useEffect(() => {
     if (!finished || !sounds || reducedMotion || revealed === 0) return
-    const position = revealed - 1
+    const [position, ...others] = steps[revealed - 1] ?? []
+    if (position === undefined || others.length > 0) return
     const verdict = verdictOf(questions[position], game.entries[position])
     if (verdict === 'correct') playCorrectSound()
     if (verdict === 'wrong') playWrongSound()
-  }, [finished, sounds, reducedMotion, revealed, questions, game.entries])
+  }, [finished, sounds, reducedMotion, revealed, steps, questions, game.entries])
 
   useEffect(() => {
     if (!reviewing) return
@@ -330,7 +337,7 @@ export default function LetterGame() {
   const keys = questions.map((item, position) => {
     const itemEntry = game.entries[position]
     const verdict = verdictOf(item, itemEntry)
-    const isRevealed = finished && position < revealCount
+    const isRevealed = finished && revealedKeys.has(position)
     const hasLanded = Boolean(landed[position])
     let look = 'empty'
     let state = 'empty'

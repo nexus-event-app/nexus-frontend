@@ -126,6 +126,12 @@ export function verdictOf(question, entry) {
   return isCorrect(question, entry.answer) ? 'correct' : 'wrong'
 }
 
+export function revealSteps(questions, entries, order) {
+  const blanks = order.filter((index) => verdictOf(questions[index], entries[index]) === 'blank')
+  const answered = order.filter((index) => verdictOf(questions[index], entries[index]) !== 'blank')
+  return [...(blanks.length > 0 ? [blanks] : []), ...answered.map((index) => [index])]
+}
+
 export function summarize(questions, entries) {
   const totals = { correct: 0, wrong: 0, blank: 0 }
   questions.forEach((question, index) => {

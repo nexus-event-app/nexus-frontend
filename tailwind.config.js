@@ -139,10 +139,10 @@ export default {
           '60%': { opacity: '1', transform: 'translateZ(-0.4rem) scale(0.95)' },
           '100%': { opacity: '1', transform: 'translateZ(0) scale(1)' },
         },
-        'key-flip': {
-          '0%': { transform: 'rotateX(0)' },
-          '50%': { transform: 'rotateX(90deg)' },
-          '100%': { transform: 'rotateX(0)' },
+        'key-press': {
+          '0%, 100%': { transform: 'translateY(0) scale(1)' },
+          '35%': { transform: 'translateY(0.35rem) scale(0.94)' },
+          '70%': { transform: 'translateY(-0.25rem) scale(1.04)' },
         },
         'countdown-pop': {
           '0%': { opacity: '0', transform: 'scale(1.8)' },
@@ -202,7 +202,7 @@ export default {
         'stick-3d': 'stick-3d 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'sway-3d': 'sway-3d 6s ease-in-out infinite',
         'key-land': 'key-land 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
-        'key-flip': 'key-flip 0.5s ease-in-out both',
+        'key-press': 'key-press 0.45s cubic-bezier(0.3, 0, 0.3, 1) both',
         'countdown-pop': 'countdown-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'countdown-ring': 'countdown-ring 0.8s linear both',
         'card-in': 'card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',

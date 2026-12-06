@@ -14,6 +14,7 @@ import {
   openIndexes,
   playOrder,
   startGame,
+  revealSteps,
   summarize,
   timeLeft,
 } from './letterGame'
@@ -139,6 +140,24 @@ describe('La C de commit', () => {
     expect(game.finished).toBe(true)
     expect(summarize(questions, game.entries)).toEqual({ correct: 1, wrong: 1, blank: 25 })
   })
+  it('al destapar junta todas las teclas en blanco en un paso y luego va una a una por las respondidas', () => {
+    let game = startGame(questions, 'keyboard')
+    game = gameReducer(game, { type: 'answer', text: 'algo' })
+    game = gameReducer(game, { type: 'skip' })
+    game = gameReducer(game, { type: 'answer', text: 'algo' })
+    game = gameReducer(game, { type: 'finish' })
+    const [blanks, ...answered] = revealSteps(questions, game.entries, game.order)
+    expect(blanks).toHaveLength(25)
+    expect(answered).toEqual([[game.order[0]], [game.order[2]]])
+    expect(
+      revealSteps(
+        questions,
+        game.entries.map(() => ({ status: 'answered', answer: 'x' })),
+        game.order,
+      ),
+    ).toHaveLength(27)
+  })
+
   it('cuenta el tiempo jugado y el que queda en toda la partida', () => {
     let game = startGame(questions, 'alphabet')
     expect(timeLeft(game)).toBe(27 * LETTER_TIME)

@@ -171,7 +171,7 @@ describe('LetterGame', () => {
     expect(within(keyboard()).getByRole('button', { name: 'A: en blanco. Dar la vuelta' })).toBeInTheDocument()
   })
 
-  it('al terminar destapa las teclas despacio, una a una, con su sonido de acierto o fallo', async () => {
+  it('al terminar destapa a la vez las teclas en blanco y luego, una a una, las respondidas con su sonido', async () => {
     restoreMotion()
     restoreMotion = () => {}
     const user = setup()
@@ -182,13 +182,19 @@ describe('LetterGame', () => {
     await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
 
     await act(() => vi.advanceTimersByTimeAsync(450))
+    expect(within(keyboard()).getByText('C: en blanco')).toBeInTheDocument()
+    expect(within(keyboard()).getByText('Z: en blanco')).toBeInTheDocument()
+    expect(within(keyboard()).queryByText('A: acertada')).not.toBeInTheDocument()
+    expect(playCorrectSound).not.toHaveBeenCalled()
+
+    await act(() => vi.advanceTimersByTimeAsync(420))
     expect(within(keyboard()).getByText('A: acertada')).toBeInTheDocument()
     expect(within(keyboard()).queryByText('B: fallada')).not.toBeInTheDocument()
     expect(playCorrectSound).toHaveBeenCalledTimes(1)
     expect(playWrongSound).not.toHaveBeenCalled()
 
     await act(() => vi.advanceTimersByTimeAsync(420))
-    expect(within(keyboard()).getByText('B: fallada')).toBeInTheDocument()
+    expect(within(keyboard()).getByText(/B: fallada/)).toBeInTheDocument()
     expect(playWrongSound).toHaveBeenCalledTimes(1)
   })
 
@@ -214,7 +220,7 @@ describe('LetterGame', () => {
     await quiet.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
     await quiet.click(screen.getByRole('button', { name: 'Terminar la partida' }))
     await act(() => vi.advanceTimersByTimeAsync(2_000))
-    expect(within(keyboard()).getByText('B: fallada')).toBeInTheDocument()
+    expect(within(keyboard()).getByText(/B: fallada/)).toBeInTheDocument()
     expect(playAnswerSound).not.toHaveBeenCalled()
     expect(playSkipSound).not.toHaveBeenCalled()
     expect(playCorrectSound).not.toHaveBeenCalled()
