@@ -76,7 +76,7 @@ describe('LetterGame', () => {
     ).toEqual(['Acierto', 'Error', 'Sin contestar'])
     expect(screen.getByRole('form', { name: 'Prepara tu partida' })).toBeInTheDocument()
     const levels = within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')
-    expect(levels[0]).toHaveAttribute('aria-current', 'step')
+    expect(within(levels[0]).getByRole('button')).toHaveAttribute('aria-pressed', 'true')
     expect(levels[0]).toHaveTextContent('Juegas aquí')
     expect(levels[2]).toHaveTextContent('Bloqueado')
     expect(screen.getByRole('radio', { name: 'De la A a la Z' })).toBeChecked()
@@ -260,12 +260,20 @@ describe('LetterGame', () => {
     expect(playSkipSound).not.toHaveBeenCalled()
   })
 
-  it('al superar un nivel ofrece el siguiente y la próxima partida empieza en él', async () => {
+  it('al superar un nivel ofrece el siguiente y deja volver a jugar los superados', async () => {
     window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
     renderWithProviders(<LetterGame />)
     expect(screen.getByText('Juegas el Nivel 2 · Junior')).toBeInTheDocument()
     const levels = within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')
     expect(levels[0]).toHaveTextContent('Superado')
-    expect(levels[1]).toHaveAttribute('aria-current', 'step')
+    expect(within(levels[1]).getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+    expect(within(levels[2]).queryByRole('button')).not.toBeInTheDocument()
+
+    await userEvent
+      .setup({ advanceTimers: vi.advanceTimersByTime })
+      .click(within(levels[0]).getByRole('button', { name: /Nivel 1 · Primeros pasos/ }))
+    expect(screen.getByText('Juegas el Nivel 1 · Primeros pasos')).toBeInTheDocument()
+    expect(within(levels[0]).getByRole('button')).toHaveAttribute('aria-pressed', 'true')
+    expect(levels[0]).toHaveTextContent('Superado')
   })
 })

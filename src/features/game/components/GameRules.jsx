@@ -25,7 +25,10 @@ export default function GameRules({ level, rules, className }) {
   return (
     <article
       aria-labelledby="game-rules-title"
-      className={cx('overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-card', className)}
+      className={cx(
+        'flex flex-col overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-card',
+        className,
+      )}
     >
       <header className="relative isolate flex flex-wrap items-center justify-between gap-3 overflow-hidden bg-gradient-to-br from-brand-700 via-brand-800 to-brand-950 px-5 py-4 text-white">
         <span
@@ -39,7 +42,7 @@ export default function GameRules({ level, rules, className }) {
           {t('game.rules.level', { level })}
         </p>
       </header>
-      <ol className="grid gap-3 px-5 py-5 text-sm leading-relaxed text-ink-soft">
+      <ol className="grid gap-2 px-5 py-3.5 text-sm leading-snug text-ink-soft">
         {rules.map((rule, position) => (
           <li key={rule} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3">
             <span
@@ -54,7 +57,7 @@ export default function GameRules({ level, rules, className }) {
       </ol>
       <ul
         aria-label={t('game.rules.legend.label')}
-        className="flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-slate-200 bg-canvas px-5 py-4"
+        className="mt-auto flex flex-wrap justify-center gap-x-6 gap-y-3 border-t border-slate-200 bg-canvas px-5 py-3"
       >
         {LEGEND.map((item) => (
           <li key={item.id} className="flex items-center gap-2 text-sm font-bold text-ink">

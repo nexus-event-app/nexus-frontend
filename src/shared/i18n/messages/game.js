@@ -6,8 +6,7 @@ const texts = {
         'Juego gratis para aprender programación de la A a la Z: rellena un teclado 3D con términos de Git, HTML, JavaScript, APIs, Docker y más, en tres niveles de principiante a pro.',
       eyebrow: 'Aprende jugando',
       title: 'La C de commit',
-      intro:
-        'Un teclado entero por rellenar con términos de programación: una pregunta por letra, tres niveles y dos dificultades.',
+      intro: 'Un teclado por rellenar con términos de programación.',
       about: 'Programación y desarrollo web',
       levels: {
         basics: 'Nivel 1 · Primeros pasos',
@@ -27,6 +26,7 @@ const texts = {
         current: 'Juegas aquí',
         passed: 'Superado',
         locked: 'Bloqueado',
+        available: 'Por jugar',
       },
       rules: {
         title: 'Normas del juego',
@@ -132,8 +132,7 @@ const texts = {
         'Joc gratuït per aprendre programació de la A a la Z: omple un teclat 3D amb termes de Git, HTML, JavaScript, APIs, Docker i més, en tres nivells de principiant a pro.',
       eyebrow: 'Aprèn jugant',
       title: 'La C de commit',
-      intro:
-        'Un teclat sencer per omplir amb termes de programació: una pregunta per lletra, tres nivells i dues dificultats.',
+      intro: 'Un teclat per omplir amb termes de programació.',
       about: 'Programació i desenvolupament web',
       levels: {
         basics: 'Nivell 1 · Primers passos',
@@ -153,6 +152,7 @@ const texts = {
         current: 'Jugues aquí',
         passed: 'Superat',
         locked: 'Bloquejat',
+        available: 'Per jugar',
       },
       rules: {
         title: 'Normes del joc',
@@ -258,7 +258,7 @@ const texts = {
         'Free game to learn coding from A to Z: fill a 3D keyboard with Git, HTML, JavaScript, API, Docker terms and more, across three levels from beginner to pro.',
       eyebrow: 'Learn by playing',
       title: 'C is for Commit',
-      intro: 'A whole keyboard to fill with coding terms: one question per letter, three levels and two difficulties.',
+      intro: 'A keyboard to fill with coding terms.',
       about: 'Coding and web development',
       levels: {
         basics: 'Level 1 · First steps',
@@ -278,6 +278,7 @@ const texts = {
         current: 'You are here',
         passed: 'Passed',
         locked: 'Locked',
+        available: 'Ready to play',
       },
       rules: {
         title: 'Game rules',

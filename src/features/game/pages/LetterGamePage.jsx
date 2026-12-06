@@ -25,16 +25,21 @@ export default function LetterGamePage() {
   }
 
   return (
-    <PageMain className="page-container page-section relative isolate">
+    <PageMain className="page-container relative isolate pb-10 pt-4 sm:pb-14 lg:grid lg:grid-cols-[minmax(0,1fr)]">
       <Seo title={t('game.seoTitle')} description={t('game.seoDescription')} path={paths.game} />
       <JsonLd data={structuredData} />
       <span aria-hidden="true" className="bg-grid pointer-events-none absolute inset-x-0 top-0 -z-10 h-96" />
-      <Breadcrumbs items={[{ label: t('game.title'), to: paths.game }]} />
-      <header className="mt-6 text-center">
+      <Breadcrumbs
+        items={[{ label: t('game.title'), to: paths.game }]}
+        className="relative z-10 lg:col-start-1 lg:row-start-1 lg:mb-0 lg:self-start lg:justify-self-start"
+      />
+      <header className="text-center lg:col-start-1 lg:row-start-1 lg:pt-1.5">
         <hgroup className="mx-auto max-w-2xl">
           <Eyebrow>{t('game.eyebrow')}</Eyebrow>
-          <h1 className="mt-3 text-4xl font-bold tracking-tight text-ink sm:text-5xl">{t('game.title')}</h1>
-          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{t('game.intro')}</p>
+          <h1 className="mt-2 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[2.75rem]">
+            {t('game.title')}
+          </h1>
+          <p className="mt-2 text-lg leading-relaxed text-ink-muted">{t('game.intro')}</p>
         </hgroup>
       </header>
       <LetterGame />
