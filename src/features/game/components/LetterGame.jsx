@@ -49,6 +49,7 @@ const TICK = 100
 const FLIGHT_TIME = 700
 const REVEAL_STEP = 420
 const LAST_MINUTE = 60_000
+const CELEBRATE_DELAY = 1200
 function prefersReducedMotion() {
   return Boolean(window.matchMedia?.('(prefers-reduced-motion: reduce)').matches)
 }
@@ -144,6 +145,7 @@ export default function LetterGame() {
   const [sounds, setSounds] = useState(true)
   const [playing, setPlaying] = useState(false)
   const [countdown, setCountdown] = useState(null)
+  const [celebrating, setCelebrating] = useState(false)
   const [landed, setLanded] = useState({})
   const [flight, setFlight] = useState(null)
   const [revealed, setRevealed] = useState(0)
@@ -298,13 +300,21 @@ export default function LetterGame() {
   useEffect(() => {
     if (!revealDone || countedRef.current) return
     countedRef.current = true
-    if (sounds) {
-      if (passedLevel) playLevelPassedSound()
-      else playLevelFailedSound()
-    }
     if (passedLevel) markPassed(levelId)
     countEvent(`c-de-commit-${passedLevel ? 'supera' : 'no-supera'}-${levelId}-${mode}`)
-  }, [revealDone, passedLevel, levelId, mode, markPassed, sounds])
+  }, [revealDone, passedLevel, levelId, mode, markPassed])
+
+  useEffect(() => {
+    if (!revealDone) return undefined
+    const timer = setTimeout(() => setCelebrating(true), reducedMotion ? 0 : CELEBRATE_DELAY)
+    return () => clearTimeout(timer)
+  }, [revealDone, reducedMotion])
+
+  useEffect(() => {
+    if (!celebrating || !sounds) return
+    if (passedLevel) playLevelPassedSound()
+    else playLevelFailedSound()
+  }, [celebrating, sounds, passedLevel])
 
   const start = (nextLevelId = levelId) => {
     const nextQuestions = questionsFor(lang, nextLevelId)
@@ -319,6 +329,7 @@ export default function LetterGame() {
     setReviewing(null)
     setFlipped(null)
     setCountdown(COUNTDOWN_FROM)
+    setCelebrating(false)
     dispatch({ type: 'start', questions: nextQuestions, mode })
     setPlaying(true)
     const reduce = prefersReducedMotion()
@@ -347,6 +358,7 @@ export default function LetterGame() {
     setReviewing(null)
     setFlight(null)
     setPlaying(false)
+    setCelebrating(false)
     const reduce = prefersReducedMotion()
     requestAnimationFrame(() =>
       boardRef.current?.scrollIntoView?.({ block: 'start', behavior: reduce ? 'auto' : 'smooth' }),
@@ -688,7 +700,8 @@ export default function LetterGame() {
         onPick={pickKey}
         keyRef={keyRef}
         overlay={
-          revealDone && (
+          revealDone &&
+          celebrating && (
             <LevelBanner passed={passedLevel}>
               {t(passedLevel ? 'game.banner.passed' : 'game.banner.failed')}
             </LevelBanner>

@@ -138,6 +138,8 @@ describe('LetterGame', () => {
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('1 fallo')).toBeInTheDocument()
     expect(screen.getByText('25 en blanco')).toBeInTheDocument()
+    expect(playLevelFailedSound).not.toHaveBeenCalled()
+    await act(() => vi.advanceTimersByTimeAsync(0))
     expect(within(keyboard()).getByText('¡Vuelve a intentarlo!')).toBeInTheDocument()
     expect(playLevelFailedSound).toHaveBeenCalledTimes(1)
     expect(playLevelPassedSound).not.toHaveBeenCalled()
@@ -211,6 +213,12 @@ describe('LetterGame', () => {
     await act(() => vi.advanceTimersByTimeAsync(420))
     expect(within(keyboard()).getByText(/B: fallada/)).toBeInTheDocument()
     expect(playWrongSound).toHaveBeenCalledTimes(1)
+    expect(within(keyboard()).queryByText('¡Vuelve a intentarlo!')).not.toBeInTheDocument()
+    expect(playLevelFailedSound).not.toHaveBeenCalled()
+
+    await act(() => vi.advanceTimersByTimeAsync(1_200))
+    expect(within(keyboard()).getByText('¡Vuelve a intentarlo!')).toBeInTheDocument()
+    expect(playLevelFailedSound).toHaveBeenCalledTimes(1)
   })
 
   it('suena al enviar cada respuesta al teclado, y sin sonidos no suena nada', async () => {
