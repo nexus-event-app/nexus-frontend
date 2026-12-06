@@ -33,7 +33,7 @@ const texts = {
         level: 'Juegas el {level}',
         letters: 'Una pregunta por cada letra del teclado, {count} en total.',
         answer: 'Escribe la respuesta y pulsa «Responder». Si no la sabes, pulsa «Siguiente».',
-        time: '{seconds} segundos por letra y no verás el cronómetro: cuando queden {warning} segundos, el reloj de arena empezará a moverse. Si se acaba el tiempo, podrás volver a ella al final.',
+        time: '{seconds} segundos por letra y no verás el cronómetro: cuando queden {warning} segundos, el reloj de arena empezará a moverse. Si se acaba el tiempo sin responder, pasarás a la siguiente letra y podrás volver a ella cuando acabes todas.',
         round:
           'Al pasar la última letra, las teclas que quedaron sin responder se quedan parpadeando. Pulsa una para darle la vuelta y ver su letra, y pulsa otra vez para responder su pregunta.',
         reveal:
@@ -48,7 +48,7 @@ const texts = {
         finish:
           'Si acabas antes de los 5 minutos, pulsa «Terminar la partida»: al final verás en un cronómetro cuánto has tardado. ¡Cuanto menos, mejor!',
         pass: 'Acierta {needed} de {total} para pasar al {level}.',
-        passLast: 'Acierta {needed} de {total} para completar el último nivel.',
+        passLast: 'Acierta {needed} de {total} para completar los niveles.',
         mode: 'Elige el modo',
         modes: {
           alphabet: 'De la A a la Z',
@@ -159,7 +159,7 @@ const texts = {
         level: 'Jugues el {level}',
         letters: 'Una pregunta per cada lletra del teclat, {count} en total.',
         answer: 'Escriu la resposta i prem «Respon». Si no la saps, prem «Següent».',
-        time: '{seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps, hi podràs tornar al final.',
+        time: '{seconds} segons per lletra i no veuràs el cronòmetre: quan en quedin {warning}, el rellotge de sorra començarà a moure’s. Si s’acaba el temps sense respondre, passaràs a la lletra següent i hi podràs tornar quan les acabis totes.',
         round:
           'En passar l’última lletra, les tecles que han quedat sense respondre es queden parpellejant. Prem-ne una per girar-la i veure’n la lletra, i torna-la a prémer per respondre’n la pregunta.',
         reveal:
@@ -174,7 +174,7 @@ const texts = {
         finish:
           'Si acabes abans dels 5 minuts, prem «Acaba la partida»: al final veuràs en un cronòmetre quant has trigat. Com menys, millor!',
         pass: 'Encerta’n {needed} de {total} per passar al {level}.',
-        passLast: 'Encerta’n {needed} de {total} per completar l’últim nivell.',
+        passLast: 'Encerta’n {needed} de {total} per completar els nivells.',
         mode: 'Tria el mode',
         modes: {
           alphabet: 'De la A a la Z',
@@ -285,7 +285,7 @@ const texts = {
         level: 'You are playing {level}',
         letters: 'One question for each letter on the keyboard, {count} in total.',
         answer: 'Type your answer and press “Answer”. If you don’t know it, press “Next”.',
-        time: '{seconds} seconds per letter and you won’t see the clock: when {warning} seconds are left, the hourglass starts moving. If time runs out, you can come back to it at the end.',
+        time: '{seconds} seconds per letter and you won’t see the clock: when {warning} seconds are left, the hourglass starts moving. If time runs out before you answer, you move on to the next letter and can come back to it once you have gone through them all.',
         round:
           'After the last letter, the keys you didn’t answer keep blinking. Press one to flip it and see its letter, and press it again to answer its question.',
         reveal:
@@ -300,7 +300,7 @@ const texts = {
         finish:
           'If you finish before the 5 minutes are up, press “End the game”: at the end a stopwatch shows how long you took. The faster, the better!',
         pass: 'Get {needed} out of {total} right to move on to {level}.',
-        passLast: 'Get {needed} out of {total} right to complete the last level.',
+        passLast: 'Get {needed} out of {total} right to complete all the levels.',
         mode: 'Choose the mode',
         modes: {
           alphabet: 'From A to Z',
