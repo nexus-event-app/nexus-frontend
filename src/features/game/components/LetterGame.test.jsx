@@ -70,6 +70,7 @@ describe('LetterGame', () => {
     renderWithProviders(<LetterGame />)
     expect(screen.getByRole('heading', { name: 'Normas del juego' })).toBeInTheDocument()
     expect(screen.queryByText(/Juegas el Nivel/)).not.toBeInTheDocument()
+    expect(screen.queryByRole('button', { name: /Compartir/ })).not.toBeInTheDocument()
     expect(screen.getByText(/11 segundos por letra/)).toBeInTheDocument()
     expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Junior.')).toBeInTheDocument()
     const legend = screen.getByRole('list', { name: 'Qué significa cada tecla' })

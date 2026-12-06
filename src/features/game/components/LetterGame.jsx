@@ -550,20 +550,13 @@ export default function LetterGame() {
               checked={sounds}
               onChange={setSounds}
             />
-            <menu className="flex flex-wrap items-center justify-between gap-3 border-t border-white/10 pt-5">
-              <li>
-                <ShareButton title={t('game.title')} text={t('game.share.invite')} />
-              </li>
-              <li className="max-sm:w-full">
-                <button
-                  type="submit"
-                  className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 text-lg font-bold text-brand-950 shadow-[0_0.3rem_0_#b45309] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 active:translate-y-[0.3rem] active:shadow-none"
-                >
-                  <Icon name="play" className="h-5 w-5" />
-                  {t('game.rules.start')}
-                </button>
-              </li>
-            </menu>
+            <button
+              type="submit"
+              className="inline-flex min-h-[3.25rem] w-full items-center justify-center gap-2 rounded-2xl bg-amber-400 px-6 text-lg font-bold text-brand-950 shadow-[0_0.3rem_0_#b45309] transition-transform hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/60 active:translate-y-[0.3rem] active:shadow-none sm:w-auto sm:self-end"
+            >
+              <Icon name="play" className="h-5 w-5" />
+              {t('game.rules.start')}
+            </button>
           </form>
           <LevelPath current={levelId} passed={passed} onSelect={setLevelId} className="col-span-full w-full" />
         </>

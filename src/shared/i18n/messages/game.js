@@ -100,7 +100,6 @@ const texts = {
         label: 'Tu tiempo',
       },
       share: {
-        invite: '¿Cuántas teclas aciertas? Juega a La C de commit y repasa términos de programación.',
         score: 'He acertado {correct} de {total} en La C de commit en {time}. ¿Te atreves?',
       },
       result: {
@@ -232,7 +231,6 @@ const texts = {
         label: 'El teu temps',
       },
       share: {
-        invite: 'Quantes tecles encertes? Juga a La C de commit i repassa termes de programació.',
         score: 'He encertat {correct} de {total} a La C de commit en {time}. T’hi atreveixes?',
       },
       result: {
@@ -364,7 +362,6 @@ const texts = {
         label: 'Your time',
       },
       share: {
-        invite: 'How many keys can you get right? Play C is for Commit and review coding terms.',
         score: 'I got {correct} out of {total} on C is for Commit in {time}. Can you beat it?',
       },
       result: {
