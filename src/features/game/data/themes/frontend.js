@@ -1,6 +1,6 @@
 export const frontendQuestions = {
   es: {
-    'frontend-junior': [
+    'frontend-basics': [
       [
         'A',
         'starts',
@@ -57,6 +57,75 @@ export const frontendQuestions = {
         'starts',
         'Acercar la página con Ctrl y +; una web accesible tiene que seguir viéndose bien así.',
         ['zoom'],
+      ],
+    ],
+    'frontend-junior': [
+      [
+        'A',
+        'starts',
+        'Atributo de la etiqueta img con el texto alternativo que leen los lectores de pantalla.',
+        ['alt'],
+      ],
+      [
+        'B',
+        'starts',
+        'Framework de CSS clásico con componentes listos para usar, como botones y rejillas.',
+        ['bootstrap'],
+      ],
+      ['C', 'starts', 'Pieza reutilizable de la interfaz en React, como un botón o una tarjeta.', ['componente']],
+      [
+        'D',
+        'starts',
+        'Herramientas del navegador que abres con F12 para inspeccionar el HTML y el CSS (en inglés).',
+        ['devtools'],
+      ],
+      [
+        'E',
+        'starts',
+        'Palabra de JavaScript para que otro archivo pueda importar una función o un componente.',
+        ['export'],
+      ],
+      ['F', 'starts', 'Icono pequeño de la web que aparece en la pestaña del navegador.', ['favicon']],
+      ['G', 'starts', 'Degradado de colores en CSS, como linear-gradient (en inglés).', ['gradient']],
+      ['H', 'starts', 'Estado de CSS de un elemento cuando pasas el ratón por encima (en inglés).', ['hover']],
+      ['I', 'starts', 'Palabra de JavaScript para traer código de otro archivo.', ['import']],
+      ['J', 'starts', 'Siglas del formato en el que suelen llegar al frontend los datos de una API.', ['json']],
+      ['K', 'starts', 'Atributo que React pide a cada elemento de una lista para distinguirlo (en inglés).', ['key']],
+      [
+        'L',
+        'starts',
+        'Almacenamiento del navegador para guardar datos pequeños entre visitas (en inglés).',
+        ['localstorage'],
+      ],
+      ['M', 'starts', 'Espacio exterior alrededor de una caja (en inglés).', ['margin']],
+      ['N', 'starts', 'Siglas del gestor de paquetes con el que instalas librerías de JavaScript.', ['npm']],
+      ['Ñ', 'contains', 'La propiedad font-size define el ____ de la letra.', ['tamano']],
+      ['O', 'starts', 'Propiedad de React para reaccionar cuando alguien pulsa un botón.', ['onclick']],
+      ['P', 'starts', 'Texto de ejemplo en gris que aparece dentro de un campo vacío (en inglés).', ['placeholder']],
+      ['Q', 'contains', 'Librería clásica de JavaScript que simplificaba cambiar el DOM con el símbolo $.', ['jquery']],
+      ['R', 'starts', 'Librería de JavaScript de Meta para crear interfaces con componentes.', ['react']],
+      ['S', 'starts', 'Preprocesador de CSS con variables y anidación, que usa archivos .scss.', ['sass']],
+      [
+        'T',
+        'starts',
+        'Framework de CSS que se usa con clases pequeñas como flex o p-4 en el HTML.',
+        ['tailwind', 'tailwindcss'],
+      ],
+      [
+        'U',
+        'starts',
+        'Hook de React para ejecutar código después de pintar, como pedir datos a una API.',
+        ['useeffect'],
+      ],
+      ['V', 'starts', 'Herramienta muy rápida para arrancar y empaquetar proyectos de frontend.', ['vite']],
+      ['W', 'starts', 'Formato de imagen moderno que pesa menos que JPG o PNG.', ['webp']],
+      ['X', 'contains', 'Propiedad de CSS que limita el ancho máximo de un elemento.', ['maxwidth']],
+      ['Y', 'contains', 'Distribución de los elementos en la página (en inglés).', ['layout']],
+      [
+        'Z',
+        'contains',
+        'Propiedad de CSS que, con el valor cover, hace que la imagen de fondo cubra toda la caja.',
+        ['backgroundsize'],
       ],
     ],
     'frontend-pro': [
@@ -145,7 +214,7 @@ export const frontendQuestions = {
     ],
   },
   ca: {
-    'frontend-junior': [
+    'frontend-basics': [
       [
         'A',
         'starts',
@@ -192,6 +261,74 @@ export const frontendQuestions = {
       ['X', 'contains', 'Propietat de CSS que centra o alinea el text.', ['textalign']],
       ['Y', 'contains', 'Propietat de CSS que diu si un element és block, inline, flex o grid.', ['display']],
       ['Z', 'starts', 'Apropar la pàgina amb Ctrl i +; un web accessible s’ha de continuar veient bé així.', ['zoom']],
+    ],
+    'frontend-junior': [
+      [
+        'A',
+        'starts',
+        'Atribut de l’etiqueta img amb el text alternatiu que llegeixen els lectors de pantalla.',
+        ['alt'],
+      ],
+      [
+        'B',
+        'starts',
+        'Framework de CSS clàssic amb components a punt per fer servir, com botons i graelles.',
+        ['bootstrap'],
+      ],
+      ['C', 'starts', 'Peça reutilitzable de la interfície a React, com un botó o una targeta.', ['component']],
+      [
+        'D',
+        'starts',
+        'Eines del navegador que obres amb F12 per inspeccionar l’HTML i el CSS (en anglès).',
+        ['devtools'],
+      ],
+      [
+        'E',
+        'starts',
+        'Paraula de JavaScript perquè un altre fitxer pugui importar una funció o un component.',
+        ['export'],
+      ],
+      ['F', 'starts', 'Icona petita del web que apareix a la pestanya del navegador.', ['favicon']],
+      ['G', 'starts', 'Degradat de colors en CSS, com linear-gradient (en anglès).', ['gradient']],
+      ['H', 'starts', 'Estat de CSS d’un element quan passes el ratolí per sobre (en anglès).', ['hover']],
+      ['I', 'starts', 'Paraula de JavaScript per portar codi d’un altre fitxer.', ['import']],
+      ['J', 'starts', 'Sigles del format en què solen arribar al frontend les dades d’una API.', ['json']],
+      ['K', 'starts', 'Atribut que React demana a cada element d’una llista per distingir-lo (en anglès).', ['key']],
+      [
+        'L',
+        'starts',
+        'Emmagatzematge del navegador per desar dades petites entre visites (en anglès).',
+        ['localstorage'],
+      ],
+      ['M', 'starts', 'Espai exterior al voltant d’una caixa (en anglès).', ['margin']],
+      ['N', 'starts', 'Sigles del gestor de paquets amb què instal·les llibreries de JavaScript.', ['npm']],
+      ['O', 'starts', 'Propietat de React per reaccionar quan algú prem un botó.', ['onclick']],
+      ['P', 'starts', 'Text d’exemple en gris que apareix dins d’un camp buit (en anglès).', ['placeholder']],
+      [
+        'Q',
+        'contains',
+        'Llibreria clàssica de JavaScript que simplificava canviar el DOM amb el símbol $.',
+        ['jquery'],
+      ],
+      ['R', 'starts', 'Llibreria de JavaScript de Meta per crear interfícies amb components.', ['react']],
+      ['S', 'starts', 'Preprocessador de CSS amb variables i niuament, que fa servir fitxers .scss.', ['sass']],
+      [
+        'T',
+        'starts',
+        'Framework de CSS que es fa servir amb classes petites com flex o p-4 a l’HTML.',
+        ['tailwind', 'tailwindcss'],
+      ],
+      ['U', 'starts', 'Hook de React per executar codi després de pintar, com demanar dades a una API.', ['useeffect']],
+      ['V', 'starts', 'Eina molt ràpida per arrencar i empaquetar projectes de frontend.', ['vite']],
+      ['W', 'starts', 'Format d’imatge modern que pesa menys que JPG o PNG.', ['webp']],
+      ['X', 'contains', 'Propietat de CSS que limita l’amplada màxima d’un element.', ['maxwidth']],
+      ['Y', 'contains', 'Distribució dels elements a la pàgina (en anglès).', ['layout']],
+      [
+        'Z',
+        'contains',
+        'Propietat de CSS que, amb el valor cover, fa que la imatge de fons cobreixi tota la caixa.',
+        ['backgroundsize'],
+      ],
     ],
     'frontend-pro': [
       [
@@ -288,7 +425,7 @@ export const frontendQuestions = {
     ],
   },
   en: {
-    'frontend-junior': [
+    'frontend-basics': [
       [
         'A',
         'starts',
@@ -334,6 +471,44 @@ export const frontendQuestions = {
         'starts',
         'Enlarging the page with Ctrl and +; an accessible website must still look right that way.',
         ['zoom'],
+      ],
+    ],
+    'frontend-junior': [
+      ['A', 'starts', 'Attribute of the img tag with the alternative text that screen readers read out.', ['alt']],
+      ['B', 'starts', 'Classic CSS framework with ready-made components, such as buttons and grids.', ['bootstrap']],
+      ['C', 'starts', 'Reusable piece of the interface in React, such as a button or a card.', ['component']],
+      ['D', 'starts', 'Browser tools you open with F12 to inspect the HTML and CSS.', ['devtools']],
+      ['E', 'starts', 'JavaScript keyword that lets another file import a function or component.', ['export']],
+      ['F', 'starts', 'Small website icon that appears in the browser tab.', ['favicon']],
+      ['G', 'starts', 'Blend of colours in CSS, such as linear-gradient.', ['gradient']],
+      ['H', 'starts', 'CSS state of an element when you move the mouse over it.', ['hover']],
+      ['I', 'starts', 'JavaScript keyword for bringing in code from another file.', ['import']],
+      ['J', 'starts', 'Acronym for the format in which API data usually reaches the frontend.', ['json']],
+      ['K', 'starts', 'Attribute React asks for on every item in a list to tell them apart.', ['key']],
+      ['L', 'starts', 'Browser storage for keeping small pieces of data between visits.', ['localstorage']],
+      ['M', 'starts', 'Outer space around a box.', ['margin']],
+      ['N', 'starts', 'Acronym for the package manager you use to install JavaScript libraries.', ['npm']],
+      ['O', 'starts', 'React prop for reacting when someone presses a button.', ['onclick']],
+      ['P', 'starts', 'Grey sample text that appears inside an empty field.', ['placeholder']],
+      ['Q', 'contains', 'Classic JavaScript library that made changing the DOM easier with the $ symbol.', ['jquery']],
+      ['R', 'starts', 'JavaScript library from Meta for building interfaces with components.', ['react']],
+      ['S', 'starts', 'CSS preprocessor with variables and nesting, which uses .scss files.', ['sass']],
+      [
+        'T',
+        'starts',
+        'CSS framework used with small classes such as flex or p-4 in the HTML.',
+        ['tailwind', 'tailwindcss'],
+      ],
+      ['U', 'starts', 'React hook for running code after rendering, such as fetching data from an API.', ['useeffect']],
+      ['V', 'starts', 'Very fast tool for starting and bundling frontend projects.', ['vite']],
+      ['W', 'starts', 'Modern image format that is lighter than JPG or PNG.', ['webp']],
+      ['X', 'contains', 'CSS property that limits how wide an element can get.', ['maxwidth']],
+      ['Y', 'contains', 'How the elements are arranged on the page.', ['layout']],
+      [
+        'Z',
+        'contains',
+        'CSS property that, with the value cover, makes the background image fill the whole box.',
+        ['backgroundsize'],
       ],
     ],
     'frontend-pro': [
@@ -384,6 +559,20 @@ export const frontendQuestions = {
 
 export const frontendSolutions = {
   all: {
+    bootstrap: 'Bootstrap',
+    devtools: 'DevTools',
+    json: 'JSON',
+    localstorage: 'localStorage',
+    onclick: 'onClick',
+    jquery: 'jQuery',
+    react: 'React',
+    sass: 'Sass',
+    tailwind: 'Tailwind',
+    useeffect: 'useEffect',
+    vite: 'Vite',
+    webp: 'WebP',
+    maxwidth: 'max-width',
+    backgroundsize: 'background-size',
     css: 'CSS',
     dom: 'DOM',
     flexbox: 'Flexbox',
@@ -408,7 +597,14 @@ export const frontendSolutions = {
     boxshadow: 'box-shadow',
     zindex: 'z-index',
   },
-  es: { boton: 'botón', diseno: 'diseño', tipografia: 'tipografía', anadir: 'añadir', semantico: 'semántico' },
+  es: {
+    tamano: 'tamaño',
+    boton: 'botón',
+    diseno: 'diseño',
+    tipografia: 'tipografía',
+    anadir: 'añadir',
+    semantico: 'semántico',
+  },
   ca: { boto: 'botó', semantic: 'semàntic' },
   en: {},
 }

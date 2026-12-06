@@ -5,6 +5,12 @@ import { MODES } from '../utils/letterGame'
 
 const LEGEND = 'float-left mb-1 w-full text-xs font-bold uppercase tracking-[0.16em] text-brand-200'
 const MODE_KEYS = { alphabet: ['A', 'B', 'C'], keyboard: ['Q', 'W', 'E'] }
+const THEME_LOOKS = {
+  general: { icon: 'sparkles', tile: 'bg-gradient-to-br from-amber-400 to-orange-500' },
+  cyber: { icon: 'shield', tile: 'bg-gradient-to-br from-emerald-400 to-teal-600' },
+  frontend: { icon: 'code', tile: 'bg-gradient-to-br from-sky-400 to-blue-600' },
+  backend: { icon: 'server', tile: 'bg-gradient-to-br from-fuchsia-400 to-purple-600' },
+}
 
 function SettingSwitch({ id, label, help, checked, onChange }) {
   return (
@@ -44,12 +50,15 @@ function SettingSwitch({ id, label, help, checked, onChange }) {
 
 function ThemeOption({ theme, selected, onSelect }) {
   const { t } = useI18n()
+  const look = THEME_LOOKS[theme]
   return (
     <li>
       <label
         className={cx(
-          'flex min-h-[2.75rem] cursor-pointer items-center gap-2 rounded-xl border-2 px-3 text-sm font-bold transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60',
-          selected ? 'border-amber-400 bg-white/10' : 'border-white/15 hover:border-white/40',
+          'flex h-full min-h-[3.5rem] cursor-pointer flex-col items-start gap-2 rounded-2xl border-2 p-3 font-bold sm:flex-row sm:items-center sm:gap-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60 sm:p-3',
+          selected
+            ? 'border-amber-400 bg-white/15 shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)]'
+            : 'border-white/15 bg-white/5 hover:-translate-y-0.5 hover:border-white/40',
         )}
       >
         <input
@@ -58,9 +67,18 @@ function ThemeOption({ theme, selected, onSelect }) {
           value={theme}
           checked={selected}
           onChange={() => onSelect(theme)}
-          className="h-4 w-4 shrink-0 accent-amber-400"
+          className="sr-only"
         />
-        {t(`game.themes.${theme}`)}
+        <span
+          aria-hidden="true"
+          className={cx(
+            'grid h-9 w-9 shrink-0 place-items-center rounded-xl text-white shadow-lg sm:h-10 sm:w-10',
+            look.tile,
+          )}
+        >
+          <Icon name={look.icon} className="h-5 w-5" />
+        </span>
+        <span className="text-sm leading-tight sm:text-base">{t(`game.themes.${theme}`)}</span>
       </label>
     </li>
   )
@@ -72,7 +90,7 @@ function ModeOption({ mode, selected, onSelect }) {
     <li>
       <label
         className={cx(
-          'flex h-full cursor-pointer flex-wrap items-center justify-between gap-3 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60 sm:p-4',
+          'flex h-full cursor-pointer flex-col items-start gap-3 rounded-2xl border-2 p-3 transition-all has-[:focus-visible]:ring-4 has-[:focus-visible]:ring-amber-300/60 sm:p-4',
           selected
             ? 'border-amber-400 bg-white/10 shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)]'
             : 'border-white/15 hover:border-white/40',
@@ -165,7 +183,7 @@ export default function GameSetup({
       {themes.length > 1 && (
         <fieldset className="grid gap-3">
           <legend className={LEGEND}>{t('game.themes.label')}</legend>
-          <ul className="flex flex-wrap gap-2">
+          <ul className="grid grid-cols-2 gap-2 sm:gap-3">
             {themes.map((item) => (
               <ThemeOption key={item} theme={item} selected={theme === item} onSelect={onThemeChange} />
             ))}

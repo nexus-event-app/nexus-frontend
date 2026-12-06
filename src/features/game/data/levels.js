@@ -5,9 +5,9 @@ import { generalQuestions, generalSolutions } from './themes/general'
 
 export const THEME_CATALOG = [
   { id: 'general', levels: ['basics', 'junior', 'pro'] },
-  { id: 'cyber', levels: ['cyber-junior', 'cyber-pro'] },
-  { id: 'frontend', levels: ['frontend-junior', 'frontend-pro'] },
-  { id: 'backend', levels: ['backend-junior', 'backend-pro'] },
+  { id: 'cyber', levels: ['cyber-basics', 'cyber-junior', 'cyber-pro'] },
+  { id: 'frontend', levels: ['frontend-basics', 'frontend-junior', 'frontend-pro'] },
+  { id: 'backend', levels: ['backend-basics', 'backend-junior', 'backend-pro'] },
 ]
 
 export const PUBLISHED_THEME_IDS = ['general', 'cyber', 'frontend', 'backend']

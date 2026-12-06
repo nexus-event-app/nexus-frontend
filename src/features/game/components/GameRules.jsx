@@ -44,12 +44,12 @@ export default function GameRules({ rules, onRead, headingRef, className }) {
           {t('game.rules.title')}
         </h3>
       </header>
-      <ol className="grid gap-2 px-5 py-3.5 text-sm leading-snug text-ink-soft">
+      <ol className="grid flex-1 content-evenly gap-4 px-5 py-5 text-base leading-relaxed text-ink-soft sm:px-6">
         {rules.map((rule, position) => (
-          <li key={rule} className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-start gap-3">
+          <li key={rule} className="grid grid-cols-[2rem_minmax(0,1fr)] items-start gap-3">
             <span
               aria-hidden="true"
-              className="grid h-7 w-7 place-items-center rounded-lg bg-canvas font-mono text-xs font-bold text-accent-strong shadow-[0_0.2rem_0_#a5b4fc] ring-1 ring-slate-200"
+              className="grid h-8 w-8 place-items-center rounded-lg bg-canvas font-mono text-sm font-bold text-accent-strong shadow-[0_0.2rem_0_#a5b4fc] ring-1 ring-slate-200"
             >
               {position + 1}
             </span>

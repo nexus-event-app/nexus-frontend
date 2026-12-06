@@ -1,6 +1,6 @@
 export const cyberQuestions = {
   es: {
-    'cyber-junior': [
+    'cyber-basics': [
       ['A', 'starts', 'Programa que detecta y elimina el software malicioso de tu ordenador.', ['antivirus']],
       ['B', 'starts', 'Copia de seguridad de tus archivos para recuperarlos si algo falla (en inglés).', ['backup']],
       [
@@ -62,6 +62,95 @@ export const cyberQuestions = {
         'starts',
         'Ordenador infectado que alguien controla a distancia sin que su dueño lo sepa.',
         ['zombi', 'zombie'],
+      ],
+    ],
+    'cyber-junior': [
+      [
+        'A',
+        'starts',
+        'Comprobar que eres quien dices ser, por ejemplo con tu usuario y tu contraseña.',
+        ['autenticacion'],
+      ],
+      ['B', 'starts', 'Identificarte con tu huella o con tu cara para desbloquear el móvil.', ['biometria']],
+      [
+        'C',
+        'starts',
+        'Archivo que demuestra que una web es quien dice ser y hace posible el candado de HTTPS.',
+        ['certificado'],
+      ],
+      ['D', 'starts', 'Parte oculta de internet donde se venden datos robados (en inglés, dos palabras).', ['darkweb']],
+      ['E', 'starts', '____ de privilegios: cuando alguien consigue más permisos de los que tenía.', ['escalada']],
+      [
+        'F',
+        'starts',
+        'Software interno de un aparato como el router; conviene actualizarlo para cerrar fallos (en inglés).',
+        ['firmware'],
+      ],
+      ['G', 'starts', '____ de contraseñas: aplicación que guarda todas tus claves de forma segura.', ['gestor']],
+      ['H', 'starts', 'Persona que ataca webs para defender una causa política o social.', ['hacktivista']],
+      [
+        'I',
+        'starts',
+        'Siglas del internet de las cosas: cámaras, bombillas y aparatos conectados, a menudo poco protegidos.',
+        ['iot'],
+      ],
+      ['J', 'starts', 'Robo de datos al cargar el móvil en un puerto USB público (en inglés).', ['juicejacking']],
+      [
+        'K',
+        'starts',
+        'Distribución de Linux con cientos de herramientas para hacer pruebas de seguridad.',
+        ['kali', 'kalilinux'],
+      ],
+      ['L', 'starts', 'Filtración de datos que salen de una empresa sin permiso (en inglés).', ['leak']],
+      ['M', 'starts', 'Siglas de la autenticación con varios factores, como la contraseña y la huella.', ['mfa']],
+      [
+        'N',
+        'starts',
+        'Siglas de la tecnología para pagar acercando el móvil, que también usan algunas estafas.',
+        ['nfc'],
+      ],
+      [
+        'Ñ',
+        'contains',
+        'La ingeniería social se basa en el ____: manipular a las personas para que revelen información.',
+        ['engano'],
+      ],
+      [
+        'O',
+        'starts',
+        'Siglas de la investigación con fuentes abiertas, como redes sociales, webs públicas y buscadores.',
+        ['osint'],
+      ],
+      ['P', 'starts', 'Actualización que corrige una vulnerabilidad.', ['parche']],
+      [
+        'Q',
+        'starts',
+        'Engaño que ofrece algo a cambio de información, como soporte técnico gratis (en latín, tres palabras).',
+        ['quidproquo'],
+      ],
+      [
+        'R',
+        'starts',
+        'Equipo que simula ataques reales contra su propia empresa (en inglés, dos palabras).',
+        ['redteam'],
+      ],
+      ['S', 'starts', 'Phishing que llega por SMS.', ['smishing']],
+      [
+        'T',
+        'starts',
+        'Navegador y red que esconden tu dirección IP haciendo saltar la conexión por varios servidores.',
+        ['tor'],
+      ],
+      ['U', 'starts', 'Siglas de la dirección de una web; revisarla bien ayuda a detectar páginas falsas.', ['url']],
+      ['V', 'starts', 'Fallo de un sistema que alguien podría aprovechar para atacarlo.', ['vulnerabilidad']],
+      ['W', 'starts', 'Phishing dirigido a los directivos de una empresa (en inglés).', ['whaling']],
+      ['X', 'contains', 'Servidor intermedio que oculta tu dirección IP al navegar (en inglés).', ['proxy']],
+      ['Y', 'starts', 'Herramienta que detecta malware con reglas que buscan patrones en los archivos.', ['yara']],
+      [
+        'Z',
+        'starts',
+        'Modelo de seguridad que no se fía de nada por defecto, ni siquiera dentro de la red (en inglés, dos palabras).',
+        ['zerotrust'],
       ],
     ],
     'cyber-pro': [
@@ -165,7 +254,7 @@ export const cyberQuestions = {
     ],
   },
   ca: {
-    'cyber-junior': [
+    'cyber-basics': [
       ['A', 'starts', 'Programa que detecta i elimina el programari maliciós de l’ordinador.', ['antivirus']],
       [
         'B',
@@ -241,6 +330,89 @@ export const cyberQuestions = {
         'starts',
         'Ordinador infectat que algú controla a distància sense que el seu propietari ho sàpiga.',
         ['zombi', 'zombie'],
+      ],
+    ],
+    'cyber-junior': [
+      [
+        'A',
+        'starts',
+        'Comprovar que ets qui dius que ets, per exemple amb el teu usuari i la teva contrasenya.',
+        ['autenticacio'],
+      ],
+      ['B', 'starts', 'Identificar-te amb l’empremta o amb la cara per desbloquejar el mòbil.', ['biometria']],
+      [
+        'C',
+        'starts',
+        'Fitxer que demostra que un web és qui diu que és i fa possible el cadenat de l’HTTPS.',
+        ['certificat'],
+      ],
+      ['D', 'starts', 'Part oculta d’internet on es venen dades robades (en anglès, dues paraules).', ['darkweb']],
+      ['E', 'starts', '____ de privilegis: quan algú aconsegueix més permisos dels que tenia.', ['escalada']],
+      [
+        'F',
+        'starts',
+        'Programari intern d’un aparell com el router; convé actualitzar-lo per tancar errors (en anglès).',
+        ['firmware'],
+      ],
+      [
+        'G',
+        'starts',
+        'Xarxa ____: wifi separada per a les visites perquè no vegin els teus dispositius (en anglès).',
+        ['guest'],
+      ],
+      ['H', 'starts', 'Persona que ataca webs per defensar una causa política o social.', ['hacktivista']],
+      [
+        'I',
+        'starts',
+        'Sigles de la internet de les coses: càmeres, bombetes i aparells connectats, sovint poc protegits.',
+        ['iot'],
+      ],
+      ['J', 'starts', 'Robatori de dades en carregar el mòbil en un port USB públic (en anglès).', ['juicejacking']],
+      ['K', 'starts', 'Distribució de Linux amb centenars d’eines per fer proves de seguretat.', ['kali', 'kalilinux']],
+      ['L', 'starts', 'Filtració de dades que surten d’una empresa sense permís (en anglès).', ['leak']],
+      ['M', 'starts', 'Sigles de l’autenticació amb diversos factors, com la contrasenya i l’empremta.', ['mfa']],
+      [
+        'N',
+        'starts',
+        'Sigles de la tecnologia per pagar acostant el mòbil, que també fan servir algunes estafes.',
+        ['nfc'],
+      ],
+      [
+        'O',
+        'starts',
+        'Sigles de la investigació amb fonts obertes, com xarxes socials, webs públics i cercadors.',
+        ['osint'],
+      ],
+      ['P', 'starts', 'Actualització que corregeix una vulnerabilitat.', ['pegat']],
+      [
+        'Q',
+        'starts',
+        'Engany que ofereix alguna cosa a canvi d’informació, com suport tècnic gratuït (en llatí, tres paraules).',
+        ['quidproquo'],
+      ],
+      [
+        'R',
+        'starts',
+        'Equip que simula atacs reals contra la seva pròpia empresa (en anglès, dues paraules).',
+        ['redteam'],
+      ],
+      ['S', 'starts', 'Phishing que arriba per SMS.', ['smishing']],
+      [
+        'T',
+        'starts',
+        'Navegador i xarxa que amaguen la teva adreça IP fent saltar la connexió per diversos servidors.',
+        ['tor'],
+      ],
+      ['U', 'starts', 'Sigles de l’adreça d’un web; revisar-la bé ajuda a detectar pàgines falses.', ['url']],
+      ['V', 'starts', 'Error d’un sistema que algú podria aprofitar per atacar-lo.', ['vulnerabilitat']],
+      ['W', 'starts', 'Phishing dirigit als directius d’una empresa (en anglès).', ['whaling']],
+      ['X', 'contains', 'Servidor intermedi que amaga la teva adreça IP quan navegues (en anglès).', ['proxy']],
+      ['Y', 'starts', 'Eina que detecta programari maliciós amb regles que busquen patrons als fitxers.', ['yara']],
+      [
+        'Z',
+        'starts',
+        'Model de seguretat que no es refia de res per defecte, ni tan sols dins de la xarxa (en anglès, dues paraules).',
+        ['zerotrust'],
       ],
     ],
     'cyber-pro': [
@@ -333,7 +505,7 @@ export const cyberQuestions = {
     ],
   },
   en: {
-    'cyber-junior': [
+    'cyber-basics': [
       ['A', 'starts', 'Program that detects and removes malicious software from your computer.', ['antivirus']],
       ['B', 'starts', 'Copy of your files so you can recover them if something goes wrong.', ['backup']],
       ['C', 'starts', 'Science of protecting information by turning it into a secret code.', ['cryptography']],
@@ -374,6 +546,94 @@ export const cyberQuestions = {
         'starts',
         'Infected computer that someone controls remotely without its owner knowing.',
         ['zombie', 'zombi'],
+      ],
+    ],
+    'cyber-junior': [
+      [
+        'A',
+        'starts',
+        'Checking that you are who you say you are, for example with your username and password.',
+        ['authentication'],
+      ],
+      ['B', 'starts', 'Identifying yourself with your fingerprint or face to unlock your phone.', ['biometrics']],
+      [
+        'C',
+        'starts',
+        'File that proves a website is who it claims to be and makes the HTTPS padlock possible.',
+        ['certificate'],
+      ],
+      ['D', 'starts', 'Hidden part of the internet where stolen data is sold (two words).', ['darkweb']],
+      ['E', 'starts', 'Privilege ____: when someone gains more permissions than they had.', ['escalation']],
+      [
+        'F',
+        'starts',
+        'Software built into a device such as a router; keep it updated to close security holes.',
+        ['firmware'],
+      ],
+      [
+        'G',
+        'starts',
+        '____ hat: hacker who sometimes breaks the rules but without bad intentions.',
+        ['greyhat', 'grayhat', 'grey', 'gray'],
+      ],
+      ['H', 'starts', 'Person who attacks websites to defend a political or social cause.', ['hacktivist']],
+      [
+        'I',
+        'starts',
+        'Acronym for the internet of things: cameras, light bulbs and connected devices, often poorly protected.',
+        ['iot'],
+      ],
+      ['J', 'starts', 'Data theft when you charge your phone at a public USB port.', ['juicejacking']],
+      ['K', 'starts', 'Linux distribution with hundreds of tools for security testing.', ['kali', 'kalilinux']],
+      ['L', 'starts', 'Data that escapes from a company without permission.', ['leak']],
+      [
+        'M',
+        'starts',
+        'Acronym for authentication with several factors, such as a password and a fingerprint.',
+        ['mfa'],
+      ],
+      [
+        'N',
+        'starts',
+        'Acronym for the technology for paying by holding your phone near a reader, also used in some scams.',
+        ['nfc'],
+      ],
+      [
+        'O',
+        'starts',
+        'Acronym for research using open sources, such as social networks, public websites and search engines.',
+        ['osint'],
+      ],
+      ['P', 'starts', 'Update that fixes a vulnerability.', ['patch']],
+      [
+        'Q',
+        'starts',
+        'Trick that offers something in exchange for information, such as free tech support (Latin, three words).',
+        ['quidproquo'],
+      ],
+      ['R', 'starts', 'Team that simulates real attacks against its own company (two words).', ['redteam']],
+      ['S', 'starts', 'Phishing that arrives by text message.', ['smishing']],
+      [
+        'T',
+        'starts',
+        'Browser and network that hide your IP address by bouncing the connection through several servers.',
+        ['tor'],
+      ],
+      [
+        'U',
+        'starts',
+        'Acronym for the address of a website; checking it carefully helps you spot fake pages.',
+        ['url'],
+      ],
+      ['V', 'starts', 'Flaw in a system that someone could take advantage of to attack it.', ['vulnerability']],
+      ['W', 'starts', 'Phishing aimed at the executives of a company.', ['whaling']],
+      ['X', 'contains', 'Intermediate server that hides your IP address while you browse.', ['proxy']],
+      ['Y', 'starts', 'Tool that detects malware using rules that look for patterns in files.', ['yara']],
+      [
+        'Z',
+        'starts',
+        'Security model that trusts nothing by default, not even inside the network (two words).',
+        ['zerotrust'],
       ],
     ],
     'cyber-pro': [
@@ -464,6 +724,18 @@ export const cyberQuestions = {
 
 export const cyberSolutions = {
   all: {
+    darkweb: 'dark web',
+    iot: 'IoT',
+    kali: 'Kali',
+    mfa: 'MFA',
+    nfc: 'NFC',
+    osint: 'OSINT',
+    quidproquo: 'quid pro quo',
+    redteam: 'red team',
+    tor: 'Tor',
+    url: 'URL',
+    yara: 'YARA',
+    zerotrust: 'zero trust',
     ddos: 'DDoS',
     https: 'HTTPS',
     otp: 'OTP',
@@ -490,6 +762,9 @@ export const cyberSolutions = {
     zeroday: 'zero-day',
   },
   es: {
+    autenticacion: 'autenticación',
+    biometria: 'biometría',
+    engano: 'engaño',
     contrasena: 'contraseña',
     etico: 'ético',
     incognito: 'incógnito',
@@ -498,6 +773,7 @@ export const cyberSolutions = {
     senuelo: 'señuelo',
   },
   ca: {
+    autenticacio: 'autenticació',
     etic: 'ètic',
     incognit: 'incògnit',
     nuvol: 'núvol',
@@ -505,5 +781,7 @@ export const cyberSolutions = {
     extorsio: 'extorsió',
     forcabruta: 'força bruta',
   },
-  en: {},
+  en: {
+    greyhat: 'grey hat',
+  },
 }

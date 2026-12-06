@@ -203,8 +203,9 @@ describe('La C de commit', () => {
     expect(firstOpenLevel([])).toBe('basics')
     expect(firstOpenLevel(['basics'])).toBe('junior')
     expect(firstOpenLevel(['basics', 'junior', 'pro'])).toBeUndefined()
-    expect(firstOpenLevel(['basics'], 'cyber')).toBe('cyber-junior')
-    expect(firstOpenLevel(['cyber-junior'], 'cyber')).toBe('cyber-pro')
+    expect(firstOpenLevel(['basics'], 'cyber')).toBe('cyber-basics')
+    expect(firstOpenLevel(['cyber-basics'], 'cyber')).toBe('cyber-junior')
+    expect(firstOpenLevel(['cyber-basics', 'cyber-junior'], 'cyber')).toBe('cyber-pro')
   })
 
   describe('estado de cada tecla del teclado', () => {

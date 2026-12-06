@@ -1,6 +1,6 @@
 export const backendQuestions = {
   es: {
-    'backend-junior': [
+    'backend-basics': [
       [
         'A',
         'starts',
@@ -48,6 +48,90 @@ export const backendQuestions = {
       ['X', 'contains', 'Error que se lanza en el código y se puede capturar con try y catch.', ['excepcion']],
       ['Y', 'contains', 'Subir una versión nueva de la aplicación al servidor (en inglés).', ['deploy']],
       ['Z', 'contains', 'Comprobar qué puede hacer una persona después de identificarse.', ['autorizacion']],
+    ],
+    'backend-junior': [
+      ['A', 'starts', 'Comprobar quién eres al iniciar sesión, antes de decidir qué puedes hacer.', ['autenticacion']],
+      ['B', 'starts', 'Palabra que va delante del token en la cabecera Authorization (en inglés).', ['bearer']],
+      [
+        'C',
+        'starts',
+        'Siglas del mecanismo del navegador que bloquea peticiones a otro dominio si el servidor no las permite.',
+        ['cors'],
+      ],
+      ['D', 'starts', 'Herramienta que empaqueta la aplicación con todo lo que necesita en contenedores.', ['docker']],
+      [
+        'E',
+        'starts',
+        'Variable de ____: guarda la configuración, como la contraseña de la base de datos, fuera del código.',
+        ['entorno'],
+      ],
+      [
+        'F',
+        'starts',
+        'Herramienta que aplica en orden las migraciones de la base de datos; la usa Primer Commit.',
+        ['flyway'],
+      ],
+      ['G', 'starts', 'Herramienta para compilar proyectos de Java y Kotlin, alternativa a Maven.', ['gradle']],
+      [
+        'H',
+        'starts',
+        'Cabecera de una petición HTTP, como Authorization o Content-Type (en inglés).',
+        ['header', 'headers'],
+      ],
+      ['I', 'starts', 'Sentencia SQL para añadir filas nuevas a una tabla.', ['insert']],
+      ['J', 'starts', 'Lenguaje con el que se escribe Spring Boot.', ['java']],
+      ['K', 'starts', 'Plataforma que gestiona y escala contenedores en muchos servidores.', ['kubernetes', 'k8s']],
+      ['L', 'starts', 'Mensajes que escribe la aplicación para saber qué está pasando (en inglés).', ['logs', 'log']],
+      [
+        'M',
+        'starts',
+        'Script que cambia el esquema de la base de datos, por ejemplo para añadir una columna.',
+        ['migracion'],
+      ],
+      ['N', 'starts', 'Bases de datos que no usan tablas, como MongoDB.', ['nosql']],
+      [
+        'Ñ',
+        'contains',
+        'Limitar el ____ de los archivos subidos evita que se llene el disco del servidor.',
+        ['tamano'],
+      ],
+      [
+        'O',
+        'starts',
+        'Protocolo que permite iniciar sesión con Google o GitHub sin dar tu contraseña.',
+        ['oauth', 'oauth2'],
+      ],
+      ['P', 'starts', 'Método HTTP para reemplazar un recurso entero.', ['put']],
+      [
+        'Q',
+        'starts',
+        'Parte de la dirección que va después de ?, como ?page=2 (en inglés, dos palabras).',
+        ['querystring'],
+      ],
+      ['R', 'starts', 'Capa que lee y guarda en la base de datos, como los JpaRepository de Spring.', ['repositorio']],
+      ['S', 'starts', 'Sentencia SQL para leer datos de una tabla.', ['select']],
+      [
+        'T',
+        'starts',
+        'Cadena que demuestra que has iniciado sesión y que se envía en cada petición (en inglés).',
+        ['token'],
+      ],
+      [
+        'U',
+        'starts',
+        'Restricción SQL que impide que dos filas tengan el mismo valor, como el email (en inglés).',
+        ['unique'],
+      ],
+      ['V', 'starts', 'Siglas del servidor privado virtual que se alquila para desplegar una aplicación.', ['vps']],
+      [
+        'W',
+        'starts',
+        'Conexión que se queda abierta para enviar mensajes en tiempo real entre el cliente y el servidor.',
+        ['websocket', 'websockets'],
+      ],
+      ['X', 'starts', 'Formato de datos con etiquetas, como el pom de Maven.', ['xml']],
+      ['Y', 'contains', 'Cuerpo de la petición HTTP, donde viaja el JSON (en inglés).', ['body']],
+      ['Z', 'contains', 'Organizar las tablas de la base de datos para no repetir datos.', ['normalizacion']],
     ],
     'backend-pro': [
       [
@@ -145,7 +229,7 @@ export const backendQuestions = {
     ],
   },
   ca: {
-    'backend-junior': [
+    'backend-basics': [
       [
         'A',
         'starts',
@@ -192,6 +276,79 @@ export const backendQuestions = {
       ['X', 'contains', 'Error que es llança al codi i que es pot capturar amb try i catch.', ['excepcio']],
       ['Y', 'contains', 'Pujar una versió nova de l’aplicació al servidor (en anglès).', ['deploy']],
       ['Z', 'contains', 'Comprovar què pot fer una persona després d’identificar-se.', ['autoritzacio']],
+    ],
+    'backend-junior': [
+      ['A', 'starts', 'Comprovar qui ets en iniciar sessió, abans de decidir què pots fer.', ['autenticacio']],
+      ['B', 'starts', 'Paraula que va davant del token a la capçalera Authorization (en anglès).', ['bearer']],
+      [
+        'C',
+        'starts',
+        'Sigles del mecanisme del navegador que bloqueja peticions a un altre domini si el servidor no les permet.',
+        ['cors'],
+      ],
+      ['D', 'starts', 'Eina que empaqueta l’aplicació amb tot el que necessita en contenidors.', ['docker']],
+      [
+        'E',
+        'starts',
+        'Variable d’____: desa la configuració, com la contrasenya de la base de dades, fora del codi.',
+        ['entorn'],
+      ],
+      [
+        'F',
+        'starts',
+        'Eina que aplica en ordre les migracions de la base de dades; la fa servir Primer Commit.',
+        ['flyway'],
+      ],
+      ['G', 'starts', 'Eina per compilar projectes de Java i Kotlin, alternativa a Maven.', ['gradle']],
+      [
+        'H',
+        'starts',
+        'Capçalera d’una petició HTTP, com Authorization o Content-Type (en anglès).',
+        ['header', 'headers'],
+      ],
+      ['I', 'starts', 'Sentència SQL per afegir files noves a una taula.', ['insert']],
+      ['J', 'starts', 'Llenguatge amb què s’escriu Spring Boot.', ['java']],
+      ['K', 'starts', 'Plataforma que gestiona i escala contenidors en molts servidors.', ['kubernetes', 'k8s']],
+      ['L', 'starts', 'Missatges que escriu l’aplicació per saber què està passant (en anglès).', ['logs', 'log']],
+      [
+        'M',
+        'starts',
+        'Script que canvia l’esquema de la base de dades, per exemple per afegir una columna.',
+        ['migracio'],
+      ],
+      ['N', 'starts', 'Bases de dades que no fan servir taules, com MongoDB.', ['nosql']],
+      [
+        'O',
+        'starts',
+        'Protocol que permet iniciar sessió amb Google o GitHub sense donar la teva contrasenya.',
+        ['oauth', 'oauth2'],
+      ],
+      ['P', 'starts', 'Mètode HTTP per substituir un recurs sencer.', ['put']],
+      ['Q', 'starts', 'Part de l’adreça que va després de ?, com ?page=2 (en anglès, dues paraules).', ['querystring']],
+      ['R', 'starts', 'Capa que llegeix i desa a la base de dades, com els JpaRepository de Spring.', ['repositori']],
+      ['S', 'starts', 'Sentència SQL per llegir dades d’una taula.', ['select']],
+      [
+        'T',
+        'starts',
+        'Cadena que demostra que has iniciat sessió i que s’envia a cada petició (en anglès).',
+        ['token'],
+      ],
+      [
+        'U',
+        'starts',
+        'Restricció SQL que impedeix que dues files tinguin el mateix valor, com el correu (en anglès).',
+        ['unique'],
+      ],
+      ['V', 'starts', 'Sigles del servidor privat virtual que es lloga per desplegar una aplicació.', ['vps']],
+      [
+        'W',
+        'starts',
+        'Connexió que es queda oberta per enviar missatges en temps real entre el client i el servidor.',
+        ['websocket', 'websockets'],
+      ],
+      ['X', 'starts', 'Format de dades amb etiquetes, com el pom de Maven.', ['xml']],
+      ['Y', 'contains', 'Cos de la petició HTTP, on viatja el JSON (en anglès).', ['body']],
+      ['Z', 'contains', 'Organitzar les taules de la base de dades per no repetir dades.', ['normalitzacio']],
     ],
     'backend-pro': [
       [
@@ -273,7 +430,7 @@ export const backendQuestions = {
     ],
   },
   en: {
-    'backend-junior': [
+    'backend-basics': [
       [
         'A',
         'starts',
@@ -315,6 +472,59 @@ export const backendQuestions = {
         'Checking what a person is allowed to do after signing in.',
         ['authorization', 'authorisation'],
       ],
+    ],
+    'backend-junior': [
+      ['A', 'starts', 'Checking who you are when you sign in, before deciding what you can do.', ['authentication']],
+      ['B', 'starts', 'Word that goes before the token in the Authorization header.', ['bearer']],
+      [
+        'C',
+        'starts',
+        'Acronym for the browser mechanism that blocks requests to another domain unless the server allows them.',
+        ['cors'],
+      ],
+      ['D', 'starts', 'Tool that packages the application with everything it needs into containers.', ['docker']],
+      [
+        'E',
+        'starts',
+        '____ variable: keeps configuration, such as the database password, outside the code.',
+        ['environment'],
+      ],
+      ['F', 'starts', 'Tool that applies database migrations in order; Primer Commit uses it.', ['flyway']],
+      ['G', 'starts', 'Build tool for Java and Kotlin projects, an alternative to Maven.', ['gradle']],
+      ['H', 'starts', 'Part of an HTTP request such as Authorization or Content-Type.', ['header', 'headers']],
+      ['I', 'starts', 'SQL statement for adding new rows to a table.', ['insert']],
+      ['J', 'starts', 'Language Spring Boot is written in.', ['java']],
+      ['K', 'starts', 'Platform that manages and scales containers across many servers.', ['kubernetes', 'k8s']],
+      ['L', 'starts', 'Messages the application writes so you know what is going on.', ['logs', 'log']],
+      ['M', 'starts', 'Script that changes the database schema, for example to add a column.', ['migration']],
+      ['N', 'starts', 'Databases that do not use tables, such as MongoDB.', ['nosql']],
+      [
+        'O',
+        'starts',
+        'Protocol that lets you sign in with Google or GitHub without giving away your password.',
+        ['oauth', 'oauth2'],
+      ],
+      ['P', 'starts', 'HTTP method for replacing a whole resource.', ['put']],
+      ['Q', 'starts', 'Part of the address after the ?, such as ?page=2 (two words).', ['querystring']],
+      [
+        'R',
+        'starts',
+        'Layer that reads from and writes to the database, such as Spring’s JpaRepository.',
+        ['repository'],
+      ],
+      ['S', 'starts', 'SQL statement for reading data from a table.', ['select']],
+      ['T', 'starts', 'String that proves you are signed in and is sent with every request.', ['token']],
+      ['U', 'starts', 'SQL constraint that stops two rows having the same value, such as the email.', ['unique']],
+      ['V', 'starts', 'Acronym for the virtual private server you rent to deploy an application.', ['vps']],
+      [
+        'W',
+        'starts',
+        'Connection that stays open to send real-time messages between the client and the server.',
+        ['websocket', 'websockets'],
+      ],
+      ['X', 'starts', 'Tag-based data format, like the Maven pom file.', ['xml']],
+      ['Y', 'contains', 'Part of the HTTP request that carries the JSON.', ['body']],
+      ['Z', 'contains', 'Organising database tables so that data is not repeated.', ['normalization', 'normalisation']],
     ],
     'backend-pro': [
       ['A', 'starts', 'Acronym for the four properties that make database transactions reliable.', ['acid']],
@@ -384,6 +594,22 @@ export const backendQuestions = {
 
 export const backendSolutions = {
   all: {
+    cors: 'CORS',
+    docker: 'Docker',
+    flyway: 'Flyway',
+    gradle: 'Gradle',
+    insert: 'INSERT',
+    java: 'Java',
+    kubernetes: 'Kubernetes',
+    nosql: 'NoSQL',
+    oauth: 'OAuth',
+    put: 'PUT',
+    querystring: 'query string',
+    select: 'SELECT',
+    unique: 'UNIQUE',
+    vps: 'VPS',
+    websocket: 'WebSocket',
+    xml: 'XML',
     api: 'API',
     bbdd: 'BBDD',
     delete: 'DELETE',
@@ -414,6 +640,10 @@ export const backendSolutions = {
     order: 'ORDER',
   },
   es: {
+    autenticacion: 'autenticación',
+    migracion: 'migración',
+    tamano: 'tamaño',
+    normalizacion: 'normalización',
     basededatos: 'base de datos',
     contrasena: 'contraseña',
     validacion: 'validación',
@@ -428,6 +658,9 @@ export const backendSolutions = {
     serializacion: 'serialización',
   },
   ca: {
+    autenticacio: 'autenticació',
+    migracio: 'migració',
+    normalitzacio: 'normalització',
     basededades: 'base de dades',
     validacio: 'validació',
     excepcio: 'excepció',
