@@ -8,6 +8,8 @@ import {
   playAnswerSound,
   playCorrectSound,
   playCountdownSound,
+  playLevelFailedSound,
+  playLevelPassedSound,
   playSkipSound,
   playTimeoutSound,
   playWrongSound,
@@ -19,6 +21,8 @@ vi.mock('../utils/sounds', () => ({
   playCorrectSound: vi.fn(),
   playAnswerSound: vi.fn(),
   playCountdownSound: vi.fn(),
+  playLevelFailedSound: vi.fn(),
+  playLevelPassedSound: vi.fn(),
   playSkipSound: vi.fn(),
   playTimeoutSound: vi.fn(),
   playWrongSound: vi.fn(),
@@ -134,6 +138,9 @@ describe('LetterGame', () => {
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('1 fallo')).toBeInTheDocument()
     expect(screen.getByText('25 en blanco')).toBeInTheDocument()
+    expect(within(keyboard()).getByText('¡Vuelve a intentarlo!')).toBeInTheDocument()
+    expect(playLevelFailedSound).toHaveBeenCalledTimes(1)
+    expect(playLevelPassedSound).not.toHaveBeenCalled()
     const stopwatch = screen.getByRole('figure', { name: 'Tu tiempo' })
     expect(within(stopwatch).getByText(/^\d{2}:\d{2}\.\d$/)).toBeInTheDocument()
     expect(within(keyboard()).getByText('A: acertada')).toBeInTheDocument()
@@ -233,6 +240,7 @@ describe('LetterGame', () => {
     expect(playSkipSound).not.toHaveBeenCalled()
     expect(playCorrectSound).not.toHaveBeenCalled()
     expect(playWrongSound).not.toHaveBeenCalled()
+    expect(playLevelFailedSound).not.toHaveBeenCalled()
   })
 
   it('antes de la primera pregunta cuenta 3, 2, 1 con su sonido y el tiempo no corre', async () => {

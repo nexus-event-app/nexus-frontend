@@ -5,6 +5,8 @@ import {
   WRONG_SOUND,
   playAnswerSound,
   playCountdownSound,
+  playLevelFailedSound,
+  playLevelPassedSound,
   playSkipSound,
   playTimeoutSound,
 } from './sounds'
@@ -20,5 +22,7 @@ describe('sonidos de La C de commit', () => {
     expect(() => playTimeoutSound()).not.toThrow()
     expect(() => playCountdownSound(3)).not.toThrow()
     expect(() => playCountdownSound(0)).not.toThrow()
+    expect(() => playLevelPassedSound()).not.toThrow()
+    expect(() => playLevelFailedSound()).not.toThrow()
   })
 })

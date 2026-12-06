@@ -28,6 +28,10 @@ const texts = {
         locked: 'Bloqueado',
         available: 'Por jugar',
       },
+      banner: {
+        passed: '¡Superado!',
+        failed: '¡Vuelve a intentarlo!',
+      },
       rules: {
         title: 'Normas del juego',
         level: 'Juegas el {level}',
@@ -155,6 +159,10 @@ const texts = {
         locked: 'Bloquejat',
         available: 'Per jugar',
       },
+      banner: {
+        passed: 'Superat!',
+        failed: 'Torna-ho a provar!',
+      },
       rules: {
         title: 'Normes del joc',
         level: 'Jugues el {level}',
@@ -281,6 +289,10 @@ const texts = {
         passed: 'Passed',
         locked: 'Locked',
         available: 'Ready to play',
+      },
+      banner: {
+        passed: 'Level passed!',
+        failed: 'Try again!',
       },
       rules: {
         title: 'Game rules',

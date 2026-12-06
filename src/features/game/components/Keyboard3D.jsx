@@ -73,7 +73,7 @@ function KeyFace({ look, answer, landing, revealing }) {
   )
 }
 
-export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, className }) {
+export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, overlay, className }) {
   const { t } = useI18n()
   const byLetter = new Map(keys.map((item) => [item.letter, item]))
 
@@ -161,6 +161,7 @@ export default function Keyboard3D({ keys, reviewing, onReview, onPick, keyRef, 
       <figcaption id="game-keyboard" className="sr-only">
         {t('game.keyboard')}
       </figcaption>
+      {overlay}
       <ul className="grid gap-[calc(var(--gap)*1.6)] rounded-[1.75rem] bg-gradient-to-br from-brand-950 to-brand-900 p-[calc(var(--key)*0.4)] shadow-[0_1.1rem_0_#17153b,0_2.5rem_3rem_-0.5rem_rgba(30,27,75,0.45)] [transform:rotateX(24deg)] lg:[transform:rotateX(36deg)]">
         {KEY_ROWS.map((row, index) => (
           <li key={row[0]}>

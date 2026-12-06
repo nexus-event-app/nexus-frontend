@@ -30,6 +30,8 @@ import {
   playAnswerSound,
   playCorrectSound,
   playCountdownSound,
+  playLevelFailedSound,
+  playLevelPassedSound,
   playSkipSound,
   playTimeoutSound,
   playWrongSound,
@@ -37,6 +39,7 @@ import {
 import Countdown from './Countdown'
 import Hourglass from './Hourglass'
 import GameRules from './GameRules'
+import LevelBanner from './LevelBanner'
 import LevelPath from './LevelPath'
 import Stopwatch from './Stopwatch'
 import Keyboard3D from './Keyboard3D'
@@ -295,9 +298,13 @@ export default function LetterGame() {
   useEffect(() => {
     if (!revealDone || countedRef.current) return
     countedRef.current = true
+    if (sounds) {
+      if (passedLevel) playLevelPassedSound()
+      else playLevelFailedSound()
+    }
     if (passedLevel) markPassed(levelId)
     countEvent(`c-de-commit-${passedLevel ? 'supera' : 'no-supera'}-${levelId}-${mode}`)
-  }, [revealDone, passedLevel, levelId, mode, markPassed])
+  }, [revealDone, passedLevel, levelId, mode, markPassed, sounds])
 
   const start = (nextLevelId = levelId) => {
     const nextQuestions = questionsFor(lang, nextLevelId)
@@ -680,6 +687,13 @@ export default function LetterGame() {
         onReview={setReviewing}
         onPick={pickKey}
         keyRef={keyRef}
+        overlay={
+          revealDone && (
+            <LevelBanner passed={passedLevel}>
+              {t(passedLevel ? 'game.banner.passed' : 'game.banner.failed')}
+            </LevelBanner>
+          )
+        }
         className="col-span-full w-full"
       />
 

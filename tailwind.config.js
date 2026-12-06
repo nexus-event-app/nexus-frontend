@@ -144,6 +144,18 @@ export default {
           '35%': { transform: 'translateY(0.35rem) scale(0.94)' },
           '70%': { transform: 'translateY(-0.25rem) scale(1.04)' },
         },
+        'level-banner': {
+          '0%': { opacity: '0', transform: 'scale(0.4) rotate(-8deg)' },
+          '10%': { opacity: '1', transform: 'scale(1.12) rotate(-3deg)' },
+          '16%': { opacity: '1', transform: 'scale(0.96) rotate(-3deg)' },
+          '22%, 85%': { opacity: '1', transform: 'scale(1) rotate(-3deg)' },
+          '100%': { opacity: '0', transform: 'scale(1.1) rotate(-3deg)' },
+        },
+        'level-spark': {
+          '0%': { opacity: '0', transform: 'translate(0, 0) scale(0)' },
+          '20%': { opacity: '1', transform: 'translate(0, 0) scale(1.2)' },
+          '100%': { opacity: '0', transform: 'translate(var(--spark-x), var(--spark-y)) scale(0.4)' },
+        },
         'countdown-pop': {
           '0%': { opacity: '0', transform: 'scale(1.8)' },
           '25%': { opacity: '1', transform: 'scale(1)' },
@@ -203,6 +215,8 @@ export default {
         'sway-3d': 'sway-3d 6s ease-in-out infinite',
         'key-land': 'key-land 0.35s cubic-bezier(0.22, 1, 0.36, 1) both',
         'key-press': 'key-press 0.45s cubic-bezier(0.3, 0, 0.3, 1) both',
+        'level-banner': 'level-banner 3.2s cubic-bezier(0.22, 1, 0.36, 1) forwards',
+        'level-spark': 'level-spark 1.1s ease-out 0.35s forwards',
         'countdown-pop': 'countdown-pop 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
         'countdown-ring': 'countdown-ring 0.8s linear both',
         'card-in': 'card-in 0.45s cubic-bezier(0.22, 1, 0.36, 1) both',

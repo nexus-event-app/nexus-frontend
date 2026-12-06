@@ -125,3 +125,34 @@ export function playCountdownSound(step) {
     })
   })
 }
+
+export function playLevelPassedSound() {
+  withAudio((audio, now) => {
+    ;[392, 523, 659, 784, 1047, 1319].forEach((note, step) =>
+      tone(audio, { from: note, to: note, start: now + step * 0.06, duration: 0.12, type: 'square', peak: 0.03 }),
+    )
+    tone(audio, { from: 1568, to: 1568, start: now + 0.38, duration: 0.4, type: 'square', peak: 0.03 })
+  })
+}
+
+export function playLevelFailedSound() {
+  withAudio((audio, now) => {
+    const oscillator = audio.createOscillator()
+    const wobble = audio.createOscillator()
+    const wobbleDepth = audio.createGain()
+    const volume = audio.createGain()
+    oscillator.frequency.setValueAtTime(520, now)
+    oscillator.frequency.exponentialRampToValueAtTime(120, now + 0.8)
+    wobble.frequency.value = 14
+    wobbleDepth.gain.value = 18
+    wobble.connect(wobbleDepth).connect(oscillator.frequency)
+    volume.gain.setValueAtTime(0.0001, now)
+    volume.gain.exponentialRampToValueAtTime(0.07, now + 0.03)
+    volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.8)
+    oscillator.connect(volume).connect(audio.destination)
+    oscillator.start(now)
+    wobble.start(now)
+    oscillator.stop(now + 0.82)
+    wobble.stop(now + 0.82)
+  })
+}
