@@ -16,13 +16,11 @@ export const THEMES = THEME_CATALOG.filter((theme) => PUBLISHED_THEME_IDS.includ
 
 export const ALL_LEVEL_IDS = THEME_CATALOG.flatMap((theme) => theme.levels)
 
-export const LEVEL_IDS = THEME_CATALOG[0].levels
-
 export function levelsOf(themeId) {
   return (THEME_CATALOG.find((theme) => theme.id === themeId) ?? THEME_CATALOG[0]).levels
 }
 
-export function themeOf(levelId) {
+function themeOf(levelId) {
   return (THEME_CATALOG.find((theme) => theme.levels.includes(levelId)) ?? THEME_CATALOG[0]).id
 }
 

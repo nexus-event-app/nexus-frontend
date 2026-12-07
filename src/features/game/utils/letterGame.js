@@ -1,4 +1,4 @@
-export const PASS_RATIO = 0.9
+const PASS_RATIO = 0.9
 export const SECONDS_PER_LETTER = 11
 export const HOURGLASS_SECONDS = 8
 export const LETTER_TIME = SECONDS_PER_LETTER * 1000
@@ -41,7 +41,7 @@ export function startGame(questions, mode) {
   }
 }
 
-export function isOpen(entry) {
+function isOpen(entry) {
   return (entry.status === 'pending' || entry.status === 'skipped') && entry.remaining > 0
 }
 

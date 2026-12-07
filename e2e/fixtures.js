@@ -26,7 +26,7 @@ function gradeGame({ levelId, language, answers }) {
       const solution = GAME_SOLUTIONS[letter] ?? 'algo'
       const answer = answers[letter]
       const verdict = !answer ? 'blank' : answer.toLowerCase() === solution.toLowerCase() ? 'correct' : 'wrong'
-      return { letter, verdict, solution }
+      return verdict === 'correct' ? { letter, verdict } : { letter, verdict, solution }
     })
   const correct = letters.filter((item) => item.verdict === 'correct').length
   const needed = Math.ceil(letters.length * 0.9)

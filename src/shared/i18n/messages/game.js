@@ -118,7 +118,6 @@ const texts = {
         score: `He acertado {correct} de {total} en ${GAME_NAME.es} en {time}. ¿Te atreves?`,
       },
       result: {
-        title: 'Tu resultado',
         back: 'Atrás',
         passed: '¡Nivel superado!',
         almost: '¡Casi lo tienes!',
@@ -279,7 +278,6 @@ const texts = {
         score: `He encertat {correct} de {total} a ${GAME_NAME.ca} en {time}. T’hi atreveixes?`,
       },
       result: {
-        title: 'El teu resultat',
         back: 'Enrere',
         passed: 'Nivell superat!',
         almost: 'Gairebé ho tens!',
@@ -441,7 +439,6 @@ const texts = {
       },
       result: {
         back: 'Back',
-        title: 'Your result',
         passed: 'Level passed!',
         almost: 'Almost there!',
         unlocked: 'You have unlocked {level}.',

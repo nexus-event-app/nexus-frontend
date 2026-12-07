@@ -17,7 +17,7 @@ function glyphWidth(glyph) {
   return 0.57
 }
 
-export function estimateWidth(text) {
+function estimateWidth(text) {
   return [...text].reduce((total, glyph) => total + glyphWidth(glyph), 0)
 }
 
