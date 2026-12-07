@@ -1,7 +1,8 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import { Route, Routes } from 'react-router-dom'
 import { describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
+import { guidesService } from '../services/guidesService'
 import GuideDetailPage from './GuideDetailPage'
 
 vi.mock('../services/guidesService', () => ({
@@ -39,6 +40,25 @@ describe('GuideDetailPage', () => {
     expect(screen.getByRole('link', { name: 'eventos' })).toHaveAttribute('href', '/eventos')
     expect(screen.getByRole('link', { name: /Únete a la comunidad/ })).toHaveAttribute('href', '/registro')
     expect(screen.getAllByRole('button', { name: 'Compartir' })).toHaveLength(2)
+    expect(screen.queryByText('Creada por')).not.toBeInTheDocument()
+  })
+
+  it('debajo de una píldora de la comunidad dice quién la ha creado y lleva a su perfil', async () => {
+    const guide = await guidesService.get()
+    guidesService.get.mockResolvedValueOnce({ ...guide, author: { id: 12, name: 'Marta Ruiz' } })
+    renderWithProviders(page, { route: '/guias/que-hacer-despues-de-un-bootcamp' })
+    const article = await screen.findByRole('article', { name: 'Qué hacer después de un bootcamp' })
+    const author = within(article).getByRole('link', { name: /Creada por\s*Marta Ruiz/ })
+    expect(author).toHaveAttribute('href', '/perfil/12-marta-ruiz')
+    expect(author).toHaveAttribute('rel', 'author')
+    const data = [...document.querySelectorAll('script[type="application/ld+json"]')].map((script) =>
+      JSON.parse(script.textContent),
+    )
+    expect(data.find((item) => item['@type'] === 'Article').author).toEqual({
+      '@type': 'Person',
+      name: 'Marta Ruiz',
+      url: expect.stringMatching(/\/perfil\/12-marta-ruiz$/),
+    })
   })
 
   it('con cuenta, invita a seguir en el foro', async () => {

@@ -3,6 +3,7 @@ import { createPortal } from 'react-dom'
 import { useParams } from 'react-router-dom'
 import { useAuth } from '@/features/auth/hooks/useAuth'
 import ArticleSkeleton from '@/shared/components/ArticleSkeleton'
+import Avatar from '@/shared/components/Avatar'
 import Breadcrumbs from '@/shared/components/Breadcrumbs'
 import ButtonLink from '@/shared/components/ButtonLink'
 import ErrorState from '@/shared/components/ErrorState'
@@ -134,6 +135,27 @@ function TableOfContents({ headings }) {
         })}
       </ol>
     </nav>
+  )
+}
+
+function GuideAuthor({ author }) {
+  const { t } = useI18n()
+  return (
+    <footer className="mt-10 border-t border-slate-200 pt-6">
+      <Link
+        to={paths.profile(author)}
+        rel="author"
+        className="group inline-flex min-h-[2.75rem] items-center gap-4 rounded-2xl pr-3 text-base leading-snug"
+      >
+        <Avatar name={author.name} src={author.avatarUrl} size="lg" />
+        <span className="grid">
+          <span className="text-sm font-medium text-ink-muted">{t('guides.createdBy')}</span>
+          <span className="text-lg font-bold text-ink group-hover:text-accent group-hover:underline">
+            {author.name}
+          </span>
+        </span>
+      </Link>
+    </footer>
   )
 }
 
@@ -276,6 +298,7 @@ export default function GuideDetailPage() {
         className="relative mt-3 min-w-0 rounded-3xl border border-slate-200 bg-surface py-8 pl-16 pr-6 text-lg leading-8 text-ink-soft shadow-card before:absolute before:bottom-12 before:left-[1.9rem] before:top-12 before:w-0.5 before:rounded-full before:bg-gradient-to-b before:from-brand-400 before:via-violet-400 before:to-accent-tint sm:py-10 sm:pl-24 sm:pr-10 sm:before:left-[2.9rem] lg:col-start-1 lg:row-start-4"
       >
         <GuideContent blocks={blocks} />
+        {guide.author && <GuideAuthor author={guide.author} />}
       </article>
 
       <aside

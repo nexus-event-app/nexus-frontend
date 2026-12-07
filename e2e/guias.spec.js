@@ -22,6 +22,24 @@ test.describe('Guías', () => {
     await expect(page.getByRole('link', { name: /Únete a la comunidad/ })).toHaveAttribute('href', '/registro')
   })
 
+  test('una píldora de la comunidad dice al final quién la ha creado y lleva a su perfil', async ({
+    page,
+    signedIn,
+  }) => {
+    expect(signedIn.id).toBe(7)
+    await page.goto('/guias/como-preparar-tu-primera-entrevista-tecnica')
+    const article = page.getByRole('article', { name: /Cómo preparar tu primera entrevista técnica/ })
+    const author = article.getByRole('link', { name: /Creada por\s*Lucía Prueba/ })
+    await expect(author).toBeVisible()
+    await author.click()
+    await expect(page).toHaveURL(/\/perfil\/7-lucia-prueba$/)
+    await expect(page.getByRole('heading', { level: 1, name: 'Lucía Prueba' })).toBeVisible()
+
+    await page.goto('/guias/que-hacer-despues-de-un-bootcamp')
+    await expect(page.getByRole('heading', { level: 1 })).toBeVisible()
+    await expect(page.getByText('Creada por')).toHaveCount(0)
+  })
+
   test('los filtros por tema dejan ver solo las guías de ese tema y cada tarjeta dice el suyo', async ({ page }) => {
     await page.goto('/guias')
     const list = page.getByRole('list', { name: 'Todas las píldoras' })

@@ -4,6 +4,9 @@ import CheckboxField from '@/shared/components/CheckboxField'
 import FormField from '@/shared/components/FormField'
 import { useForm } from '@/shared/hooks/useForm'
 import { GUIDE_CATEGORIES } from '@/features/guides/config/categories'
+import { absoluteUrl } from '@/shared/config/site'
+import { paths } from '@/shared/config/paths'
+import { authorIdFrom } from '../utils/guideAuthor'
 import { validateGuide } from '../utils/validators'
 
 const TRANSLATIONS = [
@@ -28,6 +31,7 @@ function toValues(guide) {
     descriptionEn: guide?.descriptionEn ?? '',
     contentEn: guide?.contentEn ?? '',
     published: guide?.published ?? false,
+    authorProfile: guide?.author ? absoluteUrl(paths.profile(guide.author)) : '',
   }
 }
 
@@ -54,6 +58,7 @@ export default function GuideForm({ guide, onSubmit, onCancel }) {
         descriptionEn: values.descriptionEn.trim() || null,
         contentEn: values.contentEn.trim() || null,
         published: values.published,
+        authorId: authorIdFrom(values.authorProfile),
       }),
   })
 
@@ -130,6 +135,17 @@ export default function GuideForm({ guide, onSubmit, onCancel }) {
         hint="Separadas por comas, hasta 10. Salen como etiquetas al lado del título de la píldora; la primera, más grande. Si lo dejas vacío, sale la ilustración."
         maxLength={300}
         placeholder="Síndrome del impostor, Autoestima, Logros"
+      />
+      <FormField
+        {...form.getFieldProps('authorProfile')}
+        label="Creada por"
+        hint={
+          guide?.author
+            ? `Ahora sale «Creada por ${guide.author.name}» al final de la píldora. Déjalo vacío si la ha escrito Primer Commit.`
+            : 'Si la ha escrito una persona de la comunidad, pega el enlace de su perfil: al final saldrá «Creada por» con su nombre y un enlace a su perfil. Déjalo vacío si la ha escrito Primer Commit.'
+        }
+        inputMode="url"
+        placeholder="https://primercommit.es/perfil/12-marta"
       />
       <CheckboxField
         name="published"

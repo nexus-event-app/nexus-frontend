@@ -364,6 +364,7 @@ export const guides = [
     title: 'Cómo preparar tu primera entrevista técnica: guía paso a paso',
     description: 'Qué fases tiene, qué suelen preguntar a perfiles junior y cómo prepararla.',
     content: 'Te han llamado.\n\n## 1. Entiende el proceso\n\nTexto.',
+    author: { id: 7, name: 'Lucía Prueba', avatarUrl: null },
     published: true,
     publishedAt: '2026-11-24T11:00:00',
     updatedAt: '2026-11-24T11:00:00',

@@ -16,6 +16,7 @@ const PAGES = [
   '/glosario',
   '/guias',
   '/guias/que-hacer-despues-de-un-bootcamp',
+  '/guias/como-preparar-tu-primera-entrevista-tecnica',
   '/en/guides',
   '/en/glossary',
   '/eventos',

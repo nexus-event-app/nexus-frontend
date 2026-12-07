@@ -13,7 +13,9 @@ export function buildGuideData(guide) {
     datePublished: guide.publishedAt,
     dateModified: guide.updatedAt || guide.publishedAt,
     image: [absoluteUrl(siteConfig.defaultImage)],
-    author: { '@type': 'Organization', name: siteConfig.name, url: absoluteUrl('/') },
+    author: guide.author
+      ? { '@type': 'Person', name: guide.author.name, url: absoluteUrl(paths.profile(guide.author)) }
+      : { '@type': 'Organization', name: siteConfig.name, url: absoluteUrl('/') },
     publisher: {
       '@type': 'Organization',
       name: siteConfig.name,

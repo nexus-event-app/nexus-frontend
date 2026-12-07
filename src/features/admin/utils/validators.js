@@ -1,4 +1,5 @@
 import { isHttpUrl } from '@/shared/utils/url'
+import { authorIdFrom } from './guideAuthor'
 
 const MAX_TAGS = 10
 const MAX_TAG_LENGTH = 30
@@ -68,7 +69,7 @@ export function validateImportSource({ name, url, keywords, excludeKeywords }) {
   return errors
 }
 
-export function validateGuide({ title, slug, description, content }) {
+export function validateGuide({ title, slug, description, content, authorProfile = '' }) {
   const errors = {}
   const trimmedTitle = title.trim()
   if (!trimmedTitle) errors.title = 'El título es obligatorio.'
@@ -81,5 +82,8 @@ export function validateGuide({ title, slug, description, content }) {
   const trimmedContent = content.trim()
   if (!trimmedContent) errors.content = 'El contenido es obligatorio.'
   else if (trimmedContent.length > 50000) errors.content = 'El contenido no puede superar los 50.000 caracteres.'
+  if (authorIdFrom(authorProfile) === undefined)
+    errors.authorProfile =
+      'Pega el enlace de su perfil (p. ej. https://primercommit.es/perfil/12-marta) o solo su número.'
   return errors
 }
