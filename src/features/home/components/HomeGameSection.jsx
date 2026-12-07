@@ -17,7 +17,7 @@ const LEVEL_STEPS = [
   {
     id: 'junior',
     icon: 'star',
-    tile: 'bg-gradient-to-br from-slate-50 via-slate-300 to-slate-500 text-slate-800 shadow-[0_0.2rem_0_#64748b]',
+    tile: 'bg-gradient-to-br from-[#f8fafc] via-[#cbd5e1] to-[#64748b] text-[#1e293b] shadow-[0_0.2rem_0_#64748b]',
   },
   {
     id: 'pro',
@@ -48,7 +48,7 @@ export default function HomeGameSection() {
 
       <article
         aria-labelledby="home-game-name"
-        className="relative isolate grid items-center gap-8 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-br from-brand-700 via-brand-900 to-[#0b0a24] p-5 text-white shadow-[0_1.5rem_3rem_-1.25rem_rgba(30,27,75,0.75)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:gap-10"
+        className="relative isolate grid gap-8 overflow-hidden rounded-3xl border border-brand-700 bg-gradient-to-br from-brand-700 via-brand-900 to-[#0b0a24] p-5 text-white shadow-[0_1.5rem_3rem_-1.25rem_rgba(30,27,75,0.75)] sm:p-8 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.15fr)] lg:grid-rows-[auto_1fr_auto] lg:gap-x-10"
       >
         <span
           aria-hidden="true"
@@ -58,39 +58,70 @@ export default function HomeGameSection() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl"
         />
-        <header className="grid gap-2">
+        <header className="grid content-start gap-2 lg:col-start-1 lg:row-start-1">
           <h3 id="home-game-name" className="text-3xl font-bold tracking-tight sm:text-4xl">
             {t('game.title')}
           </h3>
           <p className="max-w-xl text-lg leading-relaxed text-brand-100">{t('game.teaser.text')}</p>
         </header>
-        <nav aria-labelledby="home-game-themes" className="grid gap-3">
-          <h4 id="home-game-themes" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
+        <section aria-labelledby="home-game-levels" className="grid content-end gap-4 lg:col-start-1 lg:row-start-2">
+          <h4 id="home-game-levels" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
+            {t('home.game.levelsLabel')}
+          </h4>
+          <ol className="grid max-w-xl grid-cols-3 gap-2">
+            {LEVEL_STEPS.map((step, index) => (
+              <li
+                key={step.id}
+                className="relative grid justify-items-center gap-1.5 text-center after:absolute after:left-[calc(50%+2rem)] after:top-6 after:h-0.5 after:w-[calc(100%-3.5rem)] after:rounded-full after:bg-white/25 last:after:hidden"
+              >
+                <span
+                  aria-hidden="true"
+                  className={`relative grid h-12 w-12 place-items-center rounded-full ${step.tile}`}
+                >
+                  <Icon name={step.icon} className="h-6 w-6" />
+                  <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-amber-400 text-[0.7rem] font-bold text-brand-950 ring-2 ring-brand-900">
+                    {index + 1}
+                  </span>
+                </span>
+                <strong className="text-sm font-bold">{t(`game.levelNames.${step.id}`)}</strong>
+                <span className="text-xs leading-tight text-brand-100">{t(`home.game.levelHints.${step.id}`)}</span>
+              </li>
+            ))}
+          </ol>
+        </section>
+        <nav
+          aria-labelledby="home-game-themes"
+          className="grid grid-rows-[auto_1fr] gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+        >
+          <h4
+            id="home-game-themes"
+            className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200 lg:flex lg:h-10 lg:items-center"
+          >
             {t('game.themes.label')}
           </h4>
-          <ul className="grid gap-3 sm:grid-cols-2">
+          <ul className="grid grid-cols-2 gap-3">
             {THEMES.map((theme) => {
               const look = THEME_LOOKS[theme.id]
               return (
                 <li key={theme.id}>
                   <Link
                     to={themePath(theme.id)}
-                    className="group flex h-full min-h-[4.5rem] items-center gap-4 rounded-2xl border-2 border-white/15 bg-white/10 p-4 transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15 hover:shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70"
+                    className="group flex aspect-square h-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-white/15 bg-white/10 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15 hover:shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 sm:aspect-[5/4] sm:gap-3 sm:p-5 lg:aspect-auto lg:min-h-[13rem]"
                   >
                     <span
                       aria-hidden="true"
-                      className={`grid h-12 w-12 shrink-0 place-items-center rounded-xl text-white shadow-lg ${look.tile}`}
+                      className={`grid h-12 w-12 place-items-center rounded-2xl text-white shadow-lg sm:h-16 sm:w-16 ${look.tile}`}
                     >
-                      <Icon name={look.icon} className="h-6 w-6" />
+                      <Icon name={look.icon} className="h-6 w-6 sm:h-8 sm:w-8" />
                     </span>
-                    <span className="grid gap-0.5">
-                      <span className="text-lg font-bold">{t(`game.themes.${theme.id}`)}</span>
-                      <span className="text-sm text-brand-100">{t(`home.game.examples.${theme.levels[0]}`)}</span>
+                    <span className="text-[0.9rem] font-bold sm:text-xl">{t(`game.themes.${theme.id}`)}</span>
+                    <span className="text-xs text-brand-100 sm:text-sm">
+                      {t(`home.game.examples.${theme.levels[0]}`)}
                     </span>
                     <Icon
                       name="play"
                       aria-hidden="true"
-                      className="pointer-events-none ml-auto h-5 w-5 shrink-0 text-amber-300 transition-transform group-hover:translate-x-1"
+                      className="pointer-events-none h-5 w-5 text-amber-300 transition-transform group-hover:scale-125"
                     />
                   </Link>
                 </li>
@@ -99,31 +130,6 @@ export default function HomeGameSection() {
           </ul>
         </nav>
         <footer className="flex flex-wrap items-center justify-between gap-5 lg:col-span-2">
-          <section aria-labelledby="home-game-levels" className="grid basis-full gap-4">
-            <h4 id="home-game-levels" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
-              {t('home.game.levelsLabel')}
-            </h4>
-            <ol className="grid max-w-xl grid-cols-3 gap-2">
-              {LEVEL_STEPS.map((step, index) => (
-                <li
-                  key={step.id}
-                  className="relative grid justify-items-center gap-1.5 text-center after:absolute after:left-[calc(50%+2rem)] after:top-6 after:h-0.5 after:w-[calc(100%-3.5rem)] after:rounded-full after:bg-white/25 last:after:hidden"
-                >
-                  <span
-                    aria-hidden="true"
-                    className={`relative grid h-12 w-12 place-items-center rounded-full ${step.tile}`}
-                  >
-                    <Icon name={step.icon} className="h-6 w-6" />
-                    <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-amber-400 text-[0.7rem] font-bold text-brand-950 ring-2 ring-brand-900">
-                      {index + 1}
-                    </span>
-                  </span>
-                  <strong className="text-sm font-bold">{t(`game.levelNames.${step.id}`)}</strong>
-                  <span className="text-xs leading-tight text-brand-100">{t(`home.game.levelHints.${step.id}`)}</span>
-                </li>
-              ))}
-            </ol>
-          </section>
           <ul className="flex flex-wrap gap-x-5 gap-y-2 text-sm font-medium text-brand-100">
             {FEATURES.map((feature) => (
               <li key={feature.key} className="inline-flex items-center gap-2">

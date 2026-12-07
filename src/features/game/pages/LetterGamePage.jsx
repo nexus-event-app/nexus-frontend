@@ -36,7 +36,7 @@ export default function LetterGamePage() {
         className="relative z-10 lg:col-start-1 lg:row-start-1 lg:mb-0 lg:self-start lg:justify-self-start"
       />
       <header className="text-center lg:col-start-1 lg:row-start-1 lg:pt-1.5">
-        <hgroup className="mx-auto max-w-2xl">
+        <hgroup className="mx-auto max-w-3xl">
           <Eyebrow>{t('game.eyebrow')}</Eyebrow>
           <h1 className="mt-2 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[2.75rem]">
             {t('game.title')}

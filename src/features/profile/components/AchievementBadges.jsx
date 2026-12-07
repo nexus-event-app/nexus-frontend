@@ -6,7 +6,7 @@ import { cx } from '@/shared/utils/classNames'
 
 const MEDALS = {
   silver:
-    'bg-gradient-to-br from-slate-50 via-slate-300 to-slate-500 text-slate-800 ring-slate-400 shadow-[0_0.2rem_0_#64748b]',
+    'bg-gradient-to-br from-[#f8fafc] via-[#cbd5e1] to-[#64748b] text-[#1e293b] ring-[#94a3b8] shadow-[0_0.2rem_0_#64748b]',
   gold: 'bg-gradient-to-br from-amber-100 via-amber-300 to-amber-600 text-amber-950 ring-amber-500 shadow-[0_0.2rem_0_#b45309]',
 }
 
@@ -20,7 +20,7 @@ export default function AchievementBadges({ achievements, className }) {
       {badges.map((badge) => {
         const theme = t(`game.themes.${badge.themeId}`)
         return (
-          <li key={badge.themeId} className="grid w-20 justify-items-center gap-1.5 text-center">
+          <li key={badge.themeId} className="grid w-24 justify-items-center gap-1.5 text-center">
             <span
               aria-hidden="true"
               className={cx(

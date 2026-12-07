@@ -8,7 +8,7 @@ const texts = {
         'Juego gratis para repasar programación y ciberseguridad de la A a la Z: rellena un teclado 3D con términos de Git, HTML, APIs, phishing, VPN y más, en tres niveles de primeros pasos a pro. Ideal si estudias en un bootcamp o buscas tu primer empleo tech.',
       eyebrow: 'Aprende jugando',
       title: GAME_NAME.es,
-      intro: 'Elige tu temática, general o ciberseguridad, y rellena el teclado con una pregunta por letra.',
+      intro: 'Elige tu temática y rellena el teclado con una pregunta por letra.',
       about: 'Programación, desarrollo web y ciberseguridad',
       levels: {
         basics: 'Nivel 1 · Primeros pasos',
@@ -155,7 +155,7 @@ const texts = {
       teaser: {
         eyebrow: 'Aprende jugando',
         title: GAME_NAME.es,
-        text: 'Rellena un teclado 3D con una pregunta por letra.',
+        text: 'Rellena el teclado letra a letra y demuestra lo que sabes.',
         cta: `Jugar a ${GAME_NAME.es}`,
       },
       footerLink: GAME_NAME.es,
@@ -168,7 +168,7 @@ const texts = {
         'Joc gratuït per repassar programació i ciberseguretat de la A a la Z: omple un teclat 3D amb termes de Git, HTML, APIs, phishing, VPN i més, en tres nivells de primers passos a pro. Ideal si estudies en un bootcamp o busques la teva primera feina tech.',
       eyebrow: 'Aprèn jugant',
       title: GAME_NAME.ca,
-      intro: 'Tria la teva temàtica, general o ciberseguretat, i omple el teclat amb una pregunta per lletra.',
+      intro: 'Tria la teva temàtica i omple el teclat amb una pregunta per lletra.',
       about: 'Programació, desenvolupament web i ciberseguretat',
       levels: {
         basics: 'Nivell 1 · Primers passos',
@@ -315,7 +315,7 @@ const texts = {
       teaser: {
         eyebrow: 'Aprèn jugant',
         title: GAME_NAME.ca,
-        text: 'Omple un teclat 3D amb una pregunta per lletra.',
+        text: 'Omple el teclat lletra a lletra i demostra el que saps.',
         cta: `Juga a ${GAME_NAME.ca}`,
       },
       footerLink: GAME_NAME.ca,
@@ -328,7 +328,7 @@ const texts = {
         'Free game to review coding and cybersecurity from A to Z: fill a 3D keyboard with Git, HTML, API, phishing, VPN terms and more, across three levels from first steps to pro. Ideal if you are at a bootcamp or looking for your first tech job.',
       eyebrow: 'Learn by playing',
       title: GAME_NAME.en,
-      intro: 'Choose your topic, general or cybersecurity, and fill the keyboard with one question per letter.',
+      intro: 'Choose your topic and fill the keyboard with one question per letter.',
       about: 'Coding, web development and cybersecurity',
       levels: {
         basics: 'Level 1 · First steps',
@@ -475,7 +475,7 @@ const texts = {
       teaser: {
         eyebrow: 'Learn by playing',
         title: GAME_NAME.en,
-        text: 'Fill a 3D keyboard with one question per letter.',
+        text: 'Fill the keyboard letter by letter and show what you know.',
         cta: `Play ${GAME_NAME.en}`,
       },
       footerLink: GAME_NAME.en,
