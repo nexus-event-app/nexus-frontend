@@ -32,3 +32,36 @@ for (const theme of ['light', 'dark']) {
     })
   })
 }
+
+const COUNTDOWN_WORDS = [
+  { path: `/${GAME_SLUG.es}`, start: 'Empezar a jugar', go: '¡Ya!' },
+  { path: `/ca/${GAME_SLUG.ca}`, start: 'Comença a jugar', go: 'Som-hi!' },
+  { path: `/en/${GAME_SLUG.en}`, start: 'Start playing', go: 'Go!' },
+]
+
+for (const { path, start, go } of COUNTDOWN_WORDS) {
+  test(`«${go}» de la cuenta atrás cabe dentro de su círculo`, async ({ page }) => {
+    await page.goto(path)
+    await page.getByRole('button', { name: start }).click()
+    const word = page.getByRole('timer').getByText(go, { exact: true })
+    await expect(word).toBeVisible({ timeout: 10_000 })
+    const wordWidth = await word.evaluate((element) => element.offsetWidth)
+    const ringBox = await page.getByRole('timer').locator('svg').boundingBox()
+    expect(wordWidth).toBeLessThanOrEqual(ringBox.width * 0.8)
+  })
+}
+
+test('en el móvil «Responder» queda a la derecha de «Siguiente» y en el ordenador a la izquierda', async ({
+  page,
+  isMobile,
+}) => {
+  await page.goto(`/${GAME_SLUG.es}`)
+  await page.getByRole('button', { name: 'Empezar a jugar' }).click()
+  await expect(page.getByText('Con la A')).toBeVisible({ timeout: 10_000 })
+  const [answer, next] = await Promise.all([
+    page.getByRole('button', { name: 'Responder', exact: true }).boundingBox(),
+    page.getByRole('button', { name: 'Siguiente' }).boundingBox(),
+  ])
+  if (isMobile) expect(answer.x).toBeGreaterThan(next.x)
+  else expect(answer.x).toBeLessThan(next.x)
+})

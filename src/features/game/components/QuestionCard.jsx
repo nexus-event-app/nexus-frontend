@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
+import { cx } from '@/shared/utils/classNames'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './buttons'
 
 export default function QuestionCard({ question, hint, speech, onAnswer, onSkip }) {
@@ -15,7 +16,14 @@ export default function QuestionCard({ question, hint, speech, onAnswer, onSkip 
 
   const handleSubmit = (event) => {
     event.preventDefault()
-    if (answer.trim()) onAnswer(answer)
+    if (!answer.trim()) return
+    stop()
+    onAnswer(answer)
+  }
+
+  const skip = () => {
+    stop()
+    onSkip()
   }
 
   return (
@@ -66,10 +74,10 @@ export default function QuestionCard({ question, hint, speech, onAnswer, onSkip 
           autoCapitalize="off"
           className="col-span-2 min-h-[2.75rem] w-full rounded-xl border-2 border-accent-line bg-surface px-4 text-base font-medium text-ink outline-none transition-colors placeholder:text-ink-muted focus:border-brand-600 focus-visible:ring-4 focus-visible:ring-brand-600/25 sm:col-span-1"
         />
-        <button type="submit" className={PRIMARY_BUTTON}>
+        <button type="submit" className={cx(PRIMARY_BUTTON, 'order-last sm:order-none')}>
           {t('game.answer')}
         </button>
-        <button type="button" onClick={onSkip} className={SECONDARY_BUTTON}>
+        <button type="button" onClick={skip} className={SECONDARY_BUTTON}>
           {t('game.next')}
           <Icon name="arrow-right" className="h-4 w-4" />
         </button>

@@ -1,35 +1,77 @@
 export const CORRECT_SOUND = '/audio/c-de-commit/efectos/acierto.mp3'
 export const WRONG_SOUND = '/audio/c-de-commit/efectos/fallo.mp3'
 
-const players = new Map()
-
-function play(src) {
-  if (typeof window === 'undefined' || typeof window.Audio !== 'function') return
-  let audio = players.get(src)
-  if (!audio) {
-    audio = new window.Audio(src)
-    audio.volume = 0.7
-    players.set(src, audio)
-  }
-  audio.currentTime = 0
-  audio.play()?.catch(() => {})
-}
-
-export function playCorrectSound() {
-  play(CORRECT_SOUND)
-}
-
-export function playWrongSound() {
-  play(WRONG_SOUND)
-}
+const FILE_VOLUME = 0.7
 
 let context = null
+const decodedFiles = new Map()
 
 function audioContext() {
   const AudioContextClass = typeof window === 'undefined' ? null : (window.AudioContext ?? window.webkitAudioContext)
   if (!AudioContextClass) return null
   context ??= new AudioContextClass()
   return context
+}
+
+function decodeFile(audio, src) {
+  if (!decodedFiles.has(src)) {
+    const decoding = fetch(src)
+      .then((response) => response.arrayBuffer())
+      .then((data) => audio.decodeAudioData(data))
+      .catch(() => {
+        decodedFiles.delete(src)
+        return null
+      })
+    decodedFiles.set(src, decoding)
+  }
+  return decodedFiles.get(src)
+}
+
+function withAudio(compose) {
+  try {
+    const audio = audioContext()
+    if (!audio) return
+    if (audio.state === 'suspended') audio.resume().catch(() => {})
+    compose(audio, audio.currentTime)
+  } catch {}
+}
+
+function playFile(src) {
+  withAudio((audio) => {
+    decodeFile(audio, src).then((buffer) => {
+      if (!buffer) return
+      try {
+        const source = audio.createBufferSource()
+        source.buffer = buffer
+        const volume = audio.createGain()
+        volume.gain.value = FILE_VOLUME
+        source.connect(volume).connect(audio.destination)
+        source.start(audio.currentTime)
+      } catch {}
+    })
+  })
+}
+
+export function unlockSounds() {
+  try {
+    if (typeof navigator !== 'undefined' && navigator.audioSession) navigator.audioSession.type = 'playback'
+  } catch {}
+  withAudio((audio, now) => {
+    const silence = audio.createBufferSource()
+    silence.buffer = audio.createBuffer(1, 1, audio.sampleRate)
+    silence.connect(audio.destination)
+    silence.start(now)
+    decodeFile(audio, CORRECT_SOUND)
+    decodeFile(audio, WRONG_SOUND)
+  })
+}
+
+export function playCorrectSound() {
+  playFile(CORRECT_SOUND)
+}
+
+export function playWrongSound() {
+  playFile(WRONG_SOUND)
 }
 
 function tone(audio, { from, to, start, duration, type, peak }) {
@@ -86,15 +128,6 @@ function deflate(audio, { start, from, to, duration, wobbleRate, wobbleDepth, at
   wobble.start(start)
   oscillator.stop(start + duration + 0.02)
   wobble.stop(start + duration + 0.02)
-}
-
-function withAudio(compose) {
-  try {
-    const audio = audioContext()
-    if (!audio) return
-    if (audio.state === 'suspended') audio.resume().catch(() => {})
-    compose(audio, audio.currentTime)
-  } catch {}
 }
 
 export function playAnswerSound() {

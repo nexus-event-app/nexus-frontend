@@ -16,6 +16,7 @@ import {
   playSkipSound,
   playTimeoutSound,
   playWrongSound,
+  unlockSounds,
 } from '../utils/sounds'
 import LetterGame from './LetterGame'
 
@@ -29,6 +30,7 @@ vi.mock('../utils/sounds', () => ({
   playSkipSound: vi.fn(),
   playTimeoutSound: vi.fn(),
   playWrongSound: vi.fn(),
+  unlockSounds: vi.fn(),
 }))
 
 const SOLUTIONS = { A: 'API', B: 'bug', C: 'CSS' }
@@ -298,6 +300,7 @@ describe('LetterGame', () => {
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
     expect(playAnswerSound).toHaveBeenCalledTimes(1)
     expect(playSkipSound).toHaveBeenCalledTimes(1)
+    expect(unlockSounds).toHaveBeenCalledTimes(3)
     unmount()
 
     vi.clearAllMocks()
@@ -317,6 +320,7 @@ describe('LetterGame', () => {
     expect(playCorrectSound).not.toHaveBeenCalled()
     expect(playWrongSound).not.toHaveBeenCalled()
     expect(playLevelFailedSound).not.toHaveBeenCalled()
+    expect(unlockSounds).not.toHaveBeenCalled()
   })
 
   it('antes de la primera pregunta cuenta 3, 2, 1 con su sonido y el tiempo no corre', async () => {

@@ -1,8 +1,10 @@
 import { useI18n } from '@/shared/i18n/useI18n'
+import { cx } from '@/shared/utils/classNames'
 
 export default function Countdown({ step }) {
   const { t } = useI18n()
-  const label = step > 0 ? String(step) : t('game.countdown.go')
+  const go = step === 0
+  const label = go ? t('game.countdown.go') : String(step)
 
   return (
     <p
@@ -34,7 +36,10 @@ export default function Countdown({ step }) {
         </svg>
         <span
           key={step}
-          className="relative font-mono text-6xl font-bold tabular-nums text-white [text-shadow:0_0_18px_rgba(251,191,36,0.6)] motion-safe:animate-countdown-pop sm:text-7xl"
+          className={cx(
+            'relative whitespace-nowrap font-bold text-white [text-shadow:0_0_18px_rgba(251,191,36,0.6)] motion-safe:animate-countdown-pop',
+            go ? 'text-3xl sm:text-4xl' : 'font-mono text-6xl tabular-nums sm:text-7xl',
+          )}
         >
           {label}
         </span>

@@ -37,6 +37,7 @@ import {
   playSkipSound,
   playTimeoutSound,
   playWrongSound,
+  unlockSounds,
 } from '../utils/sounds'
 import Countdown from './Countdown'
 import FlyingAnswer from './FlyingAnswer'
@@ -247,6 +248,10 @@ export default function LetterGame({ initialTheme }) {
     else playLevelFailedSound()
   }, [celebrating, sounds, passedLevel])
 
+  const wakeSounds = () => {
+    if (sounds) unlockSounds()
+  }
+
   const scrollToBoard = () => requestAnimationFrame(() => scrollIntoViewGently(boardRef.current))
 
   const start = (nextLevelId = levelId) => {
@@ -254,6 +259,7 @@ export default function LetterGame({ initialTheme }) {
     shownRef.current = null
     countEvent(`${GAME_SLUG.es}-empieza-${nextLevelId}-${mode}`)
     speech.unlock()
+    wakeSounds()
     setLevelId(nextLevelId)
     setLanded({})
     setFlight(null)
@@ -269,6 +275,7 @@ export default function LetterGame({ initialTheme }) {
   }
 
   const pickKey = (letter) => {
+    wakeSounds()
     if (flipped !== letter) {
       setFlipped(letter)
       return
@@ -397,8 +404,14 @@ export default function LetterGame({ initialTheme }) {
             question={question}
             hint={hint}
             speech={speech}
-            onAnswer={(text) => dispatch({ type: 'answer', text })}
-            onSkip={() => dispatch({ type: 'skip' })}
+            onAnswer={(text) => {
+              wakeSounds()
+              dispatch({ type: 'answer', text })
+            }}
+            onSkip={() => {
+              wakeSounds()
+              dispatch({ type: 'skip' })
+            }}
           />
           <Hourglass
             remaining={game.entries[index].remaining}
