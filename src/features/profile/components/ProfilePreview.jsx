@@ -2,7 +2,7 @@ import Eyebrow from '@/shared/components/Eyebrow'
 import { useI18n } from '@/shared/i18n/useI18n'
 import ProfileCard from './ProfileCard'
 
-export default function ProfilePreview({ values, fallbackName, avatarUrl, memberSince, className }) {
+export default function ProfilePreview({ values, fallbackName, avatarUrl, memberSince, achievements, className }) {
   const { t } = useI18n()
   const profile = {
     name: values.name.trim() || fallbackName,
@@ -13,6 +13,7 @@ export default function ProfilePreview({ values, fallbackName, avatarUrl, member
     linkedinUrl: values.linkedinUrl.trim(),
     avatarUrl,
     memberSince,
+    achievements: values.showAchievements ? achievements : [],
   }
 
   return (

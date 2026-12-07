@@ -30,4 +30,17 @@ describe('ProfilePreview', () => {
     renderWithProviders(<ProfilePreview values={{ ...values, name: 'Lucía P.' }} fallbackName="Lucía Prueba" />)
     expect(screen.getByRole('heading', { name: 'Lucía P.' })).toBeInTheDocument()
   })
+
+  it('enseña las insignias solo si se ha marcado mostrarlas', () => {
+    const { unmount } = renderWithProviders(
+      <ProfilePreview values={{ ...values, showAchievements: false }} fallbackName="Lucía" achievements={['pro']} />,
+    )
+    expect(screen.queryByRole('list', { name: /Insignias/ })).not.toBeInTheDocument()
+    expect(screen.queryByText(/Solo tú ves tus insignias/)).not.toBeInTheDocument()
+    unmount()
+    renderWithProviders(
+      <ProfilePreview values={{ ...values, showAchievements: true }} fallbackName="Lucía" achievements={['pro']} />,
+    )
+    expect(screen.getByRole('list', { name: 'Insignias de La C de commit' })).toBeInTheDocument()
+  })
 })

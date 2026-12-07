@@ -1,4 +1,4 @@
-import { screen } from '@testing-library/react'
+import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import ProfileCard from './ProfileCard'
@@ -43,5 +43,40 @@ describe('ProfileCard', () => {
     unmount()
     renderWithProviders(<ProfileCard profile={empty} />)
     expect(screen.getByText(/Todavía no ha contado nada/)).toBeInTheDocument()
+  })
+
+  it('enseña abajo una insignia por temática, la mejor que tenga: oro por el Pro y plata por el Junior', () => {
+    renderWithProviders(
+      <ProfileCard
+        profile={{ ...profile, achievements: ['junior', 'pro', 'cyber-junior', 'basics'] }}
+        headingId="nombre"
+      />,
+    )
+    const badges = screen.getByRole('list', { name: 'Insignias de La C de commit' })
+    expect(within(badges).getAllByRole('listitem')).toHaveLength(2)
+    expect(
+      within(badges).getByText('Insignia de oro en La C de commit: nivel Pro de General superado'),
+    ).toBeInTheDocument()
+    expect(
+      within(badges).getByText('Insignia de plata en La C de commit: nivel Junior de Ciberseguridad superado'),
+    ).toBeInTheDocument()
+    expect(screen.queryByText(/Solo tú ves tus insignias/)).not.toBeInTheDocument()
+  })
+
+  it('sin insignias de plata u oro no enseña la lista', () => {
+    renderWithProviders(<ProfileCard profile={{ ...profile, achievements: ['basics'] }} headingId="nombre" />)
+    expect(screen.queryByRole('list', { name: /Insignias/ })).not.toBeInTheDocument()
+  })
+
+  it('en tu perfil avisa de que solo tú ves las insignias si no las muestras', () => {
+    renderWithProviders(
+      <ProfileCard
+        profile={{ ...profile, achievements: ['cyber-pro'], showAchievements: false }}
+        headingId="nombre"
+        isOwn
+      />,
+    )
+    expect(screen.getByRole('list', { name: 'Insignias de La C de commit' })).toBeInTheDocument()
+    expect(screen.getByText(/Solo tú ves tus insignias/)).toBeInTheDocument()
   })
 })

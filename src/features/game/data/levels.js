@@ -1,7 +1,7 @@
-import { backendQuestions, backendSolutions } from './themes/backend'
-import { cyberQuestions, cyberSolutions } from './themes/cyber'
-import { frontendQuestions, frontendSolutions } from './themes/frontend'
-import { generalQuestions, generalSolutions } from './themes/general'
+import { backendQuestions } from './themes/backend'
+import { cyberQuestions } from './themes/cyber'
+import { frontendQuestions } from './themes/frontend'
+import { generalQuestions } from './themes/general'
 
 export const THEME_CATALOG = [
   { id: 'general', levels: ['basics', 'junior', 'pro'] },
@@ -31,21 +31,9 @@ export function firstOpenLevel(passed, themeId = 'general') {
 }
 
 const QUESTION_SETS = [generalQuestions, cyberQuestions, frontendQuestions, backendQuestions]
-const SOLUTION_SETS = [generalSolutions, cyberSolutions, frontendSolutions, backendSolutions]
-
 const BY_LANGUAGE = Object.fromEntries(
   ['es', 'ca', 'en'].map((lang) => [lang, Object.assign({}, ...QUESTION_SETS.map((set) => set[lang]))]),
 )
-
-const SOLUTIONS = Object.assign({}, ...SOLUTION_SETS.map((set) => set.all))
-
-const SOLUTIONS_BY_LANGUAGE = Object.fromEntries(
-  ['es', 'ca', 'en'].map((lang) => [lang, Object.assign({}, ...SOLUTION_SETS.map((set) => set[lang]))]),
-)
-
-export function solutionFor(lang, answer) {
-  return SOLUTIONS_BY_LANGUAGE[lang]?.[answer] ?? SOLUTIONS[answer] ?? answer
-}
 
 const LETTER_FILE_NAMES = { Ñ: 'enye' }
 
@@ -53,14 +41,30 @@ export function audioPath(lang, levelId, letter) {
   return `/audio/c-de-commit/${lang}/${levelId}-${LETTER_FILE_NAMES[letter] ?? letter.toLowerCase()}.mp3`
 }
 
+export function questionLanguage(lang) {
+  return BY_LANGUAGE[lang] ? lang : 'es'
+}
+
 export function questionsFor(lang, levelId) {
-  const language = BY_LANGUAGE[lang] ? lang : 'es'
-  return BY_LANGUAGE[language][levelId].map(([letter, hint, text, answers]) => ({
+  const language = questionLanguage(lang)
+  return BY_LANGUAGE[language][levelId].map(([letter, hint, text]) => ({
     letter,
     hint,
     text,
-    answers,
-    solution: solutionFor(language, answers[0]),
     audio: audioPath(language, levelId, letter),
   }))
+}
+
+export function badgeTier(levelId) {
+  const [, junior, pro] = levelsOf(themeOf(levelId))
+  if (levelId === pro) return 'gold'
+  if (levelId === junior) return 'silver'
+  return null
+}
+
+export function achievementBadges(achievements = []) {
+  return THEMES.flatMap((theme) => {
+    const best = [...theme.levels].reverse().find((levelId) => badgeTier(levelId) && achievements.includes(levelId))
+    return best ? [{ themeId: theme.id, levelId: best, tier: badgeTier(best) }] : []
+  })
 }

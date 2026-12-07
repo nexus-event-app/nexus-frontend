@@ -3,7 +3,9 @@ import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { countEvent } from '@/shared/analytics/pageViews'
-import { COUNTDOWN_FROM, COUNTDOWN_STEP } from '../utils/letterGame'
+import { questionsFor } from '../data/levels'
+import { gameService } from '../services/gameService'
+import { COUNTDOWN_FROM, COUNTDOWN_STEP, neededToPass } from '../utils/letterGame'
 import {
   playAnswerSound,
   playCorrectSound,
@@ -27,6 +29,27 @@ vi.mock('../utils/sounds', () => ({
   playTimeoutSound: vi.fn(),
   playWrongSound: vi.fn(),
 }))
+
+const SOLUTIONS = { A: 'API', B: 'bug', C: 'CSS' }
+
+function gradeLikeServer(levelId, language, answers) {
+  const letters = questionsFor(language, levelId).map(({ letter }) => {
+    const solution = SOLUTIONS[letter] ?? 'algo'
+    const answer = answers[letter]
+    const verdict = !answer ? 'blank' : answer.toLowerCase() === solution.toLowerCase() ? 'correct' : 'wrong'
+    return { letter, verdict, solution }
+  })
+  const correct = letters.filter((item) => item.verdict === 'correct').length
+  const needed = neededToPass(letters.length)
+  return Promise.resolve({
+    correct,
+    total: letters.length,
+    needed,
+    passed: correct >= needed,
+    achievementSaved: false,
+    letters,
+  })
+}
 
 const keyboard = () => screen.getByRole('figure', { name: 'Teclado de respuestas' })
 
@@ -59,6 +82,7 @@ describe('LetterGame', () => {
     vi.clearAllMocks()
     restoreMotion = reduceMotion()
     vi.useFakeTimers({ shouldAdvanceTime: true })
+    vi.spyOn(gameService, 'grade').mockImplementation(gradeLikeServer)
   })
 
   afterEach(() => {
@@ -170,7 +194,8 @@ describe('LetterGame', () => {
     await user.type(screen.getByLabelText('Tu respuesta para la letra B'), 'error{Enter}')
     await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
 
-    expect(screen.getByRole('heading', { name: '¡Casi lo tienes!' })).toBeInTheDocument()
+    expect(await screen.findByRole('heading', { name: '¡Casi lo tienes!' })).toBeInTheDocument()
+    expect(gameService.grade).toHaveBeenCalledWith('basics', 'es', { A: 'api', B: 'error' })
     expect(screen.getByText('1 acierto')).toBeInTheDocument()
     expect(screen.getByText('1 fallo')).toBeInTheDocument()
     expect(screen.getByText('25 en blanco')).toBeInTheDocument()
@@ -353,5 +378,71 @@ describe('LetterGame', () => {
       .click(within(levels[0]).getByRole('button', { name: /Nivel 1 · Primeros pasos/ }))
     expect(within(levels[0]).getByRole('button')).toHaveAttribute('aria-pressed', 'true')
     expect(levels[0]).toHaveTextContent('Superado')
+  })
+
+  it('mientras el servidor corrige lo avisa y, si falla, deja volver a intentarlo sin perder la partida', async () => {
+    let failGrading
+    gameService.grade.mockImplementationOnce(
+      () =>
+        new Promise((_, reject) => {
+          failGrading = () => reject(new Error('sin conexión'))
+        }),
+    )
+    const user = setup()
+    renderWithProviders(<LetterGame />)
+    await startPlaying(user)
+    await user.type(screen.getByLabelText('Tu respuesta para la letra A'), 'api{Enter}')
+    await user.click(screen.getByRole('button', { name: 'Terminar la partida' }))
+
+    expect(screen.getByRole('status')).toHaveTextContent('Corrigiendo tus respuestas…')
+    await act(async () => failGrading())
+    expect(await screen.findByRole('alert')).toHaveTextContent('No hemos podido corregir la partida')
+    expect(screen.queryByRole('heading', { name: '¡Casi lo tienes!' })).not.toBeInTheDocument()
+
+    await user.click(screen.getByRole('button', { name: 'Corregir otra vez' }))
+    expect(await screen.findByRole('heading', { name: '¡Casi lo tienes!' })).toBeInTheDocument()
+    expect(gameService.grade).toHaveBeenCalledTimes(2)
+    expect(gameService.grade).toHaveBeenLastCalledWith('basics', 'es', { A: 'api' })
+    expect(screen.getByText('1 acierto')).toBeInTheDocument()
+  })
+
+  async function passJunior(auth) {
+    window.localStorage.setItem('primercommit.c-de-commit', JSON.stringify(['basics']))
+    const user = setup()
+    renderWithProviders(<LetterGame />, { auth })
+    await startPlaying(user)
+    for (const question of questionsFor('es', 'junior')) {
+      await user.type(
+        screen.getByLabelText(`Tu respuesta para la letra ${question.letter}`),
+        `${SOLUTIONS[question.letter] ?? 'algo'}{Enter}`,
+      )
+    }
+    expect(await screen.findByRole('heading', { name: '¡Nivel superado!' })).toBeInTheDocument()
+  }
+
+  it('al superar el Junior sin sesión invita a entrar para guardar la insignia de plata', async () => {
+    await passJunior()
+    expect(screen.getByText(/Has ganado la insignia de plata\. Inicia sesión/)).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Crear cuenta' })).toBeInTheDocument()
+  })
+
+  it('al superar el Junior con sesión dice que la insignia ya está en el perfil', async () => {
+    await passJunior({ user: { id: 7, name: 'Ada Lovelace' } })
+    expect(screen.getByText('Has ganado la insignia de plata y ya está guardada en tu perfil.')).toBeInTheDocument()
+    expect(screen.getByRole('link', { name: 'Ver mi perfil' })).toHaveAttribute('href', '/perfil/7-ada-lovelace')
+  })
+
+  it('el nivel de primeros pasos no da insignia', async () => {
+    const user = setup()
+    renderWithProviders(<LetterGame />, { auth: { user: { id: 7, name: 'Ada' } } })
+    await startPlaying(user)
+    for (const question of questionsFor('es', 'basics')) {
+      await user.type(
+        screen.getByLabelText(`Tu respuesta para la letra ${question.letter}`),
+        `${SOLUTIONS[question.letter] ?? 'algo'}{Enter}`,
+      )
+    }
+    expect(await screen.findByRole('heading', { name: '¡Nivel superado!' })).toBeInTheDocument()
+    expect(screen.queryByText(/insignia/)).not.toBeInTheDocument()
   })
 })

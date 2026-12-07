@@ -4,7 +4,7 @@ for (const theme of ['light', 'dark']) {
   test.describe(`La C de commit en tema ${theme === 'light' ? 'claro' : 'oscuro'}`, () => {
     test.use({ colorScheme: theme })
 
-    test('las respuestas caen en el teclado, se destapan al final y cumple WCAG 2.2 AA', async ({ page }) => {
+    test('las respuestas caen en el teclado, se destapan al final y cumple WCAG 2.2 AA', async ({ page, api }) => {
       await page.goto('/la-c-de-commit')
       await expect(page.getByRole('heading', { level: 1, name: 'La C de commit' })).toBeVisible()
       await expectAccessible(page)
@@ -23,6 +23,8 @@ for (const theme of ['light', 'dark']) {
 
       await page.getByRole('button', { name: 'Terminar la partida' }).click()
       await expect(page.getByRole('heading', { name: '¡Casi lo tienes!' })).toBeVisible({ timeout: 20_000 })
+      const graded = JSON.parse(api.calls.find((call) => call.path === '/api/game/results').body)
+      expect(graded).toEqual({ levelId: 'basics', language: 'es', answers: { A: 'API', B: 'error' } })
       await keyboard.getByRole('button', { name: /B: fallada/ }).click()
       await expect(page.getByRole('complementary', { name: 'Ver la pregunta de la B' })).toContainText('bug')
       await expectAccessible(page)

@@ -3,16 +3,18 @@ import Icon from '@/shared/components/Icon'
 import { countEvent } from '@/shared/analytics/pageViews'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
-import { THEMES, firstOpenLevel, levelsOf, questionsFor } from '../data/levels'
+import { THEMES, badgeTier, firstOpenLevel, levelsOf, questionLanguage, questionsFor } from '../data/levels'
 import { useGameProgress } from '../hooks/useGameProgress'
 import { useRulesRead } from '../hooks/useRulesRead'
 import { useSpeech } from '../hooks/useSpeech'
+import { gameService } from '../services/gameService'
 import {
   COUNTDOWN_FROM,
   COUNTDOWN_STEP,
   HOURGLASS_SECONDS,
   MODES,
   SECONDS_PER_LETTER,
+  answersToGrade,
   boardKeys,
   currentIndex,
   gameReducer,
@@ -22,7 +24,7 @@ import {
   startGame,
   summarize,
   timeLeft,
-  verdictOf,
+  verdictsFrom,
 } from '../utils/letterGame'
 import { prefersReducedMotion, scrollIntoViewGently } from '../utils/motion'
 import {
@@ -44,12 +46,14 @@ import Hourglass from './Hourglass'
 import Keyboard3D from './Keyboard3D'
 import LevelBanner from './LevelBanner'
 import LevelPath from './LevelPath'
+import GradingStatus from './GradingStatus'
 import QuestionCard from './QuestionCard'
 
 const TICK = 100
 const REVEAL_STEP = 420
 const LAST_MINUTE = 60_000
 const CELEBRATE_DELAY = 1200
+const WAITING_GRADE = { status: 'waiting', result: null }
 
 function spokenQuestion(hint, question) {
   return `${hint}. ${question.text}`
@@ -77,6 +81,7 @@ export default function LetterGame({ initialTheme }) {
   const [reviewing, setReviewing] = useState(null)
   const [flipped, setFlipped] = useState(null)
   const [reducedMotion] = useState(prefersReducedMotion)
+  const [grading, setGrading] = useState(WAITING_GRADE)
   const questions = useMemo(() => questionsFor(lang, levelId), [lang, levelId])
   const [game, dispatch] = useReducer(gameReducer, undefined, () => startGame([], MODES[0]))
   const boardRef = useRef(null)
@@ -95,17 +100,21 @@ export default function LetterGame({ initialTheme }) {
   const choosing = playing && !finished && game.choosing
   const question = playing && !finished && !counting && !game.choosing ? questions[index] : null
   const hint = question ? t(`game.hint.${question.hint}`, { letter: question.letter }) : ''
-  const totals = summarize(questions, game.entries)
+  const result = finished && grading.status === 'done' ? grading.result : null
+  const graded = result !== null
+  const verdicts = useMemo(() => verdictsFrom(questions, result?.letters), [questions, result])
+  const solutions = useMemo(
+    () => new Map((result?.letters ?? []).map((item) => [item.letter, item.solution])),
+    [result],
+  )
+  const totals = summarize(verdicts)
   const needed = neededToPass(questions.length)
   const levels = levelsOf(themeId)
   const nextLevel = levels[levels.indexOf(levelId) + 1]
-  const steps = useMemo(
-    () => (finished ? revealSteps(questions, game.entries, game.order) : []),
-    [finished, questions, game.entries, game.order],
-  )
+  const steps = useMemo(() => (graded ? revealSteps(verdicts, game.order) : []), [graded, verdicts, game.order])
   const revealCount = reducedMotion ? steps.length : revealed
-  const revealDone = finished && revealCount >= steps.length
-  const passedLevel = revealDone && totals.correct >= needed
+  const revealDone = graded && revealCount >= steps.length
+  const passedLevel = revealDone && result.passed
 
   const land = useCallback((position) => setLanded((current) => ({ ...current, [position]: Date.now() })), [])
 
@@ -184,9 +193,23 @@ export default function LetterGame({ initialTheme }) {
   }, [choosing, game, questions])
 
   useEffect(() => {
-    if (!finished) return undefined
-    stop()
-    if (reducedMotion) return undefined
+    if (finished) stop()
+  }, [finished, stop])
+
+  useEffect(() => {
+    if (!finished || grading.status !== 'waiting') return undefined
+    let current = true
+    gameService
+      .grade(levelId, questionLanguage(lang), answersToGrade(questions, game.entries))
+      .then((response) => current && setGrading({ status: 'done', result: response }))
+      .catch(() => current && setGrading({ status: 'error', result: null }))
+    return () => {
+      current = false
+    }
+  }, [finished, grading.status, levelId, lang, questions, game.entries])
+
+  useEffect(() => {
+    if (!graded || reducedMotion) return undefined
     const timer = setInterval(() => {
       setRevealed((count) => {
         if (count + 1 >= steps.length) clearInterval(timer)
@@ -194,16 +217,15 @@ export default function LetterGame({ initialTheme }) {
       })
     }, REVEAL_STEP)
     return () => clearInterval(timer)
-  }, [finished, steps.length, stop, reducedMotion])
+  }, [graded, steps.length, reducedMotion])
 
   useEffect(() => {
-    if (!finished || !sounds || reducedMotion || revealed === 0) return
+    if (!graded || !sounds || reducedMotion || revealed === 0) return
     const [position, ...others] = steps[revealed - 1] ?? []
     if (position === undefined || others.length > 0) return
-    const verdict = verdictOf(questions[position], game.entries[position])
-    if (verdict === 'correct') playCorrectSound()
-    if (verdict === 'wrong') playWrongSound()
-  }, [finished, sounds, reducedMotion, revealed, steps, questions, game.entries])
+    if (verdicts[position] === 'correct') playCorrectSound()
+    if (verdicts[position] === 'wrong') playWrongSound()
+  }, [graded, sounds, reducedMotion, revealed, steps, verdicts])
 
   useEffect(() => {
     if (!revealDone || countedRef.current) return
@@ -239,6 +261,7 @@ export default function LetterGame({ initialTheme }) {
     setFlipped(null)
     setCountdown(COUNTDOWN_FROM)
     setCelebrating(false)
+    setGrading(WAITING_GRADE)
     dispatch({ type: 'start', questions: questionsFor(lang, nextLevelId), mode })
     setPlaying(true)
     scrollToBoard()
@@ -287,6 +310,7 @@ export default function LetterGame({ initialTheme }) {
   const keys = boardKeys({
     questions,
     entries: game.entries,
+    verdicts,
     playing,
     finished,
     choosing,
@@ -385,6 +409,9 @@ export default function LetterGame({ initialTheme }) {
 
       {finished && (
         <article aria-live="polite" className="grid w-full max-w-2xl justify-items-center gap-4 text-center">
+          {finished && !graded && (
+            <GradingStatus failed={grading.status === 'error'} onRetry={() => setGrading(WAITING_GRADE)} />
+          )}
           {revealDone && (
             <GameResult
               passed={passedLevel}
@@ -393,8 +420,12 @@ export default function LetterGame({ initialTheme }) {
               totals={totals}
               total={questions.length}
               played={game.played}
+              earnedBadge={passedLevel ? badgeTier(levelId) : null}
               review={{
-                question: questions[reviewIndex],
+                question: questions[reviewIndex] && {
+                  ...questions[reviewIndex],
+                  solution: solutions.get(questions[reviewIndex].letter),
+                },
                 entry: game.entries[reviewIndex],
                 letters: reviewLetters,
                 onSelect: setReviewing,

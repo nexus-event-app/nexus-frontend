@@ -17,6 +17,23 @@ import {
   user,
 } from './data.js'
 
+const GAME_SOLUTIONS = { A: 'API', B: 'bug', C: 'CSS' }
+
+function gradeGame({ levelId, language, answers }) {
+  const letters = [...'ABCDEFGHIJKLMNÑOPQRSTUVWXYZ']
+    .filter((letter) => language === 'es' || letter !== 'Ñ')
+    .map((letter) => {
+      const solution = GAME_SOLUTIONS[letter] ?? 'algo'
+      const answer = answers[letter]
+      const verdict = !answer ? 'blank' : answer.toLowerCase() === solution.toLowerCase() ? 'correct' : 'wrong'
+      return { letter, verdict, solution }
+    })
+  const correct = letters.filter((item) => item.verdict === 'correct').length
+  const needed = Math.ceil(letters.length * 0.9)
+  const passed = correct >= needed
+  return { correct, total: letters.length, needed, passed, achievementSaved: false, levelId, letters }
+}
+
 const json = (body, status = 200) => ({ status, contentType: 'application/json', body: JSON.stringify(body) })
 
 class MockApi {
@@ -134,8 +151,9 @@ class MockApi {
       json({ users: 3, news: 2, jobs: 1, discussions: 1, comments: 2, pendingTestimonials: 0, pendingReports: 1 }),
     )
     this.on('GET', /^\/api\/users\/\d+$/, () =>
-      json({ ...profile, discussionCount: undefined, testimonialCount: undefined }),
+      json({ ...profile, discussionCount: undefined, testimonialCount: undefined, showAchievements: undefined }),
     )
+    this.on('POST', '/api/game/results', (_, __, body) => json(gradeGame(JSON.parse(body))))
     this.on('GET', '/api/profile/discussions', () => json(page(discussions)))
     this.on('GET', '/api/profile/testimonials', () => json(testimonials))
     this.on('GET', '/api/profile', () => json(profile))
@@ -150,13 +168,13 @@ class MockApi {
     this.handlers.set(`${method} ${path}`, { method, path, respond })
   }
 
-  handle(method, pathname, query) {
+  handle(method, pathname, query, body) {
     for (const { method: m, path, respond } of [...this.handlers.values()].reverse()) {
       if (m !== method) continue
-      if (typeof path === 'string' && path === pathname) return respond([pathname], query)
+      if (typeof path === 'string' && path === pathname) return respond([pathname], query, body)
       if (path instanceof RegExp) {
         const match = path.exec(pathname)
-        if (match) return respond(match, query)
+        if (match) return respond(match, query, body)
       }
     }
     return json({ error: 'NOT_FOUND', message: 'No simulado en las pruebas' }, 404)
@@ -176,7 +194,7 @@ export const test = base.extend({
           query: url.searchParams,
           body: request.postData(),
         })
-        await route.fulfill(await api.handle(request.method(), url.pathname, url.searchParams))
+        await route.fulfill(await api.handle(request.method(), url.pathname, url.searchParams, request.postData()))
       })
       await browserPage.route(/^https?:\/\/(?!localhost)/, (route) => route.abort())
       await use(api)

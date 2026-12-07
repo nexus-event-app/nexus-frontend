@@ -4,6 +4,7 @@ import ShareButton from '@/shared/components/ShareButton'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { formatPlayTime } from '../utils/letterGame'
+import BadgeNotice from './BadgeNotice'
 import { PRIMARY_BUTTON, SECONDARY_BUTTON } from './buttons'
 import ReviewCard from './ReviewCard'
 import Stopwatch from './Stopwatch'
@@ -27,6 +28,7 @@ export default function GameResult({
   totals,
   total,
   played,
+  earnedBadge,
   review,
   onBack,
   onRetry,
@@ -90,6 +92,7 @@ export default function GameResult({
             ? t('game.result.unlocked', { level: nextLevelName })
             : t('game.result.allDone')}
       </p>
+      {earnedBadge && <BadgeNotice tier={earnedBadge} />}
       {!review.question && review.letters.length > 0 && (
         <p className="flex items-center gap-2 rounded-xl border border-amber-400 bg-amber-100 px-4 py-1.5 text-sm font-bold text-amber-950 shadow-[0_0.2rem_0_#d97706] sm:whitespace-nowrap dark:border-amber-300 dark:bg-amber-300">
           <Icon name="eye" className="h-5 w-5 shrink-0" />

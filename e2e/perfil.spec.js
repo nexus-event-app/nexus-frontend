@@ -15,13 +15,18 @@ test.describe('Editar perfil', () => {
 
     await page.getByLabel('Titular').fill('Aprendiendo Java y Spring')
     await expect(preview).toContainText('Aprendiendo Java y Spring')
+    const badges = page.getByRole('checkbox', { name: /Mostrar mis insignias/ })
+    await expect(badges).toBeChecked()
+    await expect(preview.getByRole('list', { name: 'Insignias de La C de commit' })).toBeVisible()
+    await badges.uncheck()
+    await expect(preview.getByRole('list', { name: 'Insignias de La C de commit' })).toHaveCount(0)
 
     await page.getByRole('button', { name: 'Guardar perfil' }).click()
     await expect
       .poll(() => api.calls.find((call) => call.method === 'PUT' && call.path === '/api/profile'))
       .toBeTruthy()
     const sent = JSON.parse(api.calls.find((call) => call.method === 'PUT' && call.path === '/api/profile').body)
-    expect(sent).toMatchObject({ name: 'Lucía Prueba', headline: 'Aprendiendo Java y Spring' })
+    expect(sent).toMatchObject({ name: 'Lucía Prueba', headline: 'Aprendiendo Java y Spring', showAchievements: false })
     await expect(page).toHaveURL(/\/perfil\/7-lucia-prueba$/)
   })
 })
@@ -57,6 +62,10 @@ test.describe('Perfil', () => {
     await expect(card.getByRole('heading', { level: 1, name: 'Marcos Prueba' })).toBeVisible()
     await expect(card).toContainText('Estudiante de DAW')
     await expect(card.getByRole('list', { name: 'Tecnologías' })).toContainText('React')
+    const badges = card.getByRole('list', { name: 'Insignias de La C de commit' })
+    await expect(badges.getByRole('listitem')).toHaveCount(2)
+    await expect(badges).toContainText('Insignia de oro en La C de commit: nivel Pro de General superado')
+    await expect(badges).toContainText('Insignia de plata en La C de commit: nivel Junior de Ciberseguridad superado')
     await expect(page.getByRole('heading', { name: 'Tu actividad' })).toHaveCount(0)
     await expect(page.getByText('¿Por dónde empiezo con Java?')).toHaveCount(0)
     expect(api.calls.some((call) => call.path.startsWith('/api/profile'))).toBe(false)
@@ -71,6 +80,16 @@ test.describe('Perfil', () => {
     await expect(activity).toContainText('Nadie más ve tu actividad')
     await expect(activity.getByRole('link', { name: '¿Por dónde empiezo con Java?' })).toBeVisible()
     await expect(activity.getByRole('region', { name: 'Tus testimonios' }).getByRole('listitem')).not.toHaveCount(0)
+  })
+
+  test('si la otra persona no muestra sus insignias, su perfil no las enseña', async ({ page, api, signedIn }) => {
+    expect(signedIn.id).toBe(7)
+    api.on('GET', /^\/api\/users\/\d+$/, () =>
+      json({ ...profile, id: 9, name: 'Marcos Prueba', slug: 'marcos-prueba', achievements: undefined }),
+    )
+    await page.goto('/perfil/9-marcos-prueba')
+    await expect(page.getByRole('heading', { level: 1, name: 'Marcos Prueba' })).toBeVisible()
+    await expect(page.getByRole('list', { name: /Insignias/ })).toHaveCount(0)
   })
 })
 

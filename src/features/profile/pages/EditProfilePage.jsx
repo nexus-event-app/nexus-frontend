@@ -16,6 +16,7 @@ import { useRequest } from '@/shared/hooks/useRequest'
 import { useToast } from '@/shared/hooks/useToast'
 import { useNavigate } from '@/shared/i18n/useNavigate'
 import { useI18n } from '@/shared/i18n/useI18n'
+import AchievementsField from '../components/AchievementsField'
 import AvatarField from '../components/AvatarField'
 import DeleteAccountSection from '../components/DeleteAccountSection'
 import ProfileFields from '../components/ProfileFields'
@@ -28,13 +29,19 @@ function ProfileForm({ profile, onAvatarChange }) {
   const toast = useToast()
   const navigate = useNavigate()
   const { refreshUser } = useAuth()
-  const [initialValues] = useState(() => toProfileFormValues(profile))
+  const [initialValues] = useState(() => ({
+    ...toProfileFormValues(profile),
+    showAchievements: Boolean(profile.showAchievements),
+  }))
 
   const form = useForm({
     initialValues,
     validate: validateProfile,
     onSubmit: async (values) => {
-      const saved = await profileService.update(toProfilePayload(values))
+      const saved = await profileService.update({
+        ...toProfilePayload(values),
+        showAchievements: values.showAchievements,
+      })
       await refreshUser().catch(() => null)
       toast.success(t('profile.edit.saved'))
       navigate(paths.profile(saved))
@@ -62,6 +69,10 @@ function ProfileForm({ profile, onAvatarChange }) {
           legendClassName="mb-4 text-lg font-bold text-ink"
         />
         <ProfileFields form={form} firstClassName="border-t border-slate-200 pt-8" />
+        <AchievementsField
+          checked={form.values.showAchievements}
+          onChange={(event) => form.setValue('showAchievements', event.target.checked)}
+        />
         <footer className="flex flex-col-reverse gap-3 border-t border-slate-200 pt-6 sm:flex-row sm:justify-end">
           <ButtonLink to={paths.profile(profile)} variant="secondary" size="lg">
             {t('profile.edit.cancel')}
@@ -79,6 +90,7 @@ function ProfileForm({ profile, onAvatarChange }) {
         fallbackName={profile.name}
         avatarUrl={profile.avatarUrl}
         memberSince={profile.memberSince}
+        achievements={profile.achievements}
       />
     </>
   )

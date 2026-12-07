@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest'
 import { ALL_LEVEL_IDS, PUBLISHED_THEME_IDS, THEME_CATALOG, firstOpenLevel, questionsFor } from '../data/levels'
 import {
   KEYBOARD_LETTERS,
+  answersToGrade,
   GAME_TIME,
   LETTER_TIME,
   RETRY_TIME,
@@ -10,15 +11,14 @@ import {
   currentIndex,
   formatPlayTime,
   gameReducer,
-  isCorrect,
   neededToPass,
-  normalizeAnswer,
   openIndexes,
   playOrder,
   startGame,
   revealSteps,
   summarize,
   timeLeft,
+  verdictsFrom,
 } from './letterGame'
 
 const questions = questionsFor('es', 'basics')
@@ -28,14 +28,6 @@ describe('La C de commit', () => {
   it('solo publica temas que existen en el catálogo y siempre el general', () => {
     expect(PUBLISHED_THEME_IDS).toContain('general')
     for (const id of PUBLISHED_THEME_IDS) expect(THEME_CATALOG.map((theme) => theme.id)).toContain(id)
-  })
-
-  it('acepta la respuesta sin importar mayúsculas, tildes ni espacios', () => {
-    const question = { answers: ['contrasena', 'pullrequest'] }
-    expect(normalizeAnswer('  Contraseña ')).toBe('contrasena')
-    expect(isCorrect(question, 'CONTRASEÑA')).toBe(true)
-    expect(isCorrect(question, 'Pull Request')).toBe(true)
-    expect(isCorrect(question, 'clave')).toBe(false)
   })
 
   it('pide el 90 % de aciertos para pasar de nivel', () => {
@@ -48,47 +40,6 @@ describe('La C de commit', () => {
       for (const level of ALL_LEVEL_IDS) {
         const letters = questionsFor(lang, level).map((question) => question.letter)
         expect([...letters].sort()).toEqual(expected)
-      }
-    }
-  })
-
-  it('ningún juego repite respuesta entre sus niveles', () => {
-    for (const lang of ['es', 'ca', 'en']) {
-      for (const theme of THEME_CATALOG) {
-        const answers = theme.levels.flatMap((level) =>
-          questionsFor(lang, level).flatMap((question) => question.answers),
-        )
-        const repeated = answers.filter((answer, index) => answers.indexOf(answer) !== index)
-        expect(repeated, `${lang} ${theme.id}`).toEqual([])
-      }
-    }
-  })
-
-  it('las temáticas especializadas no repiten respuestas entre ellas', () => {
-    const specialized = THEME_CATALOG.filter((theme) => theme.id !== 'general')
-    for (const lang of ['es', 'ca', 'en']) {
-      const owners = new Map()
-      for (const theme of specialized) {
-        for (const level of theme.levels) {
-          for (const answer of questionsFor(lang, level).flatMap((question) => question.answers)) {
-            const owner = owners.get(answer)
-            expect(owner === undefined || owner === theme.id, `${lang} ${answer}: ${owner} y ${theme.id}`).toBe(true)
-            owners.set(answer, theme.id)
-          }
-        }
-      }
-    }
-  })
-
-  it('cada respuesta empieza por su letra o la lleva dentro, como dice la pista', () => {
-    for (const lang of ['es', 'ca', 'en']) {
-      for (const level of ALL_LEVEL_IDS) {
-        for (const question of questionsFor(lang, level)) {
-          const letter = question.letter === 'Ñ' ? 'ñ' : question.letter.toLowerCase()
-          const word = question.letter === 'Ñ' ? question.solution.toLowerCase() : question.answers[0]
-          const fits = question.hint === 'starts' ? word.startsWith(letter) : word.includes(letter)
-          expect(fits, `${lang} ${level} ${question.letter}: ${word}`).toBe(true)
-        }
       }
     }
   })
@@ -232,28 +183,41 @@ describe('La C de commit', () => {
     expect(game.finished).toBe(true)
   })
 
-  it('cuenta aciertos, fallos y letras en blanco', () => {
+  it('manda a corregir solo las letras respondidas, con su texto', () => {
     let game = startGame(questions, 'alphabet')
-    game = gameReducer(game, { type: 'answer', text: 'api' })
+    game = gameReducer(game, { type: 'answer', text: ' API ' })
+    game = gameReducer(game, { type: 'skip' })
     game = gameReducer(game, { type: 'answer', text: 'error' })
     game = gameReducer(game, { type: 'finish' })
-    expect(game.finished).toBe(true)
-    expect(summarize(questions, game.entries)).toEqual({ correct: 1, wrong: 1, blank: 25 })
+    expect(answersToGrade(questions, game.entries)).toEqual({ A: 'API', C: 'error' })
   })
+
+  it('reparte la corrección del servidor por letras y deja en blanco las que no vienen', () => {
+    const verdicts = verdictsFrom(questions, [
+      { letter: 'A', verdict: 'correct', solution: 'API' },
+      { letter: 'C', verdict: 'wrong', solution: 'Cookie' },
+    ])
+    expect(verdicts.slice(0, 3)).toEqual(['correct', 'blank', 'wrong'])
+    expect(verdicts).toHaveLength(27)
+    expect(verdictsFrom(questions)).toEqual(questions.map(() => 'blank'))
+  })
+
+  it('cuenta aciertos, fallos y letras en blanco', () => {
+    expect(summarize(['correct', 'wrong', 'blank', 'blank'])).toEqual({ correct: 1, wrong: 1, blank: 2 })
+  })
+
   it('al destapar junta todas las teclas en blanco en un paso y luego va una a una por las respondidas', () => {
-    let game = startGame(questions, 'keyboard')
-    game = gameReducer(game, { type: 'answer', text: 'algo' })
-    game = gameReducer(game, { type: 'skip' })
-    game = gameReducer(game, { type: 'answer', text: 'algo' })
-    game = gameReducer(game, { type: 'finish' })
-    const [blanks, ...answered] = revealSteps(questions, game.entries, game.order)
+    const order = playOrder(questions, 'keyboard')
+    const verdicts = questions.map((_, index) =>
+      index === order[0] ? 'correct' : index === order[2] ? 'wrong' : 'blank',
+    )
+    const [blanks, ...answered] = revealSteps(verdicts, order)
     expect(blanks).toHaveLength(25)
-    expect(answered).toEqual([[game.order[0]], [game.order[2]]])
+    expect(answered).toEqual([[order[0]], [order[2]]])
     expect(
       revealSteps(
-        questions,
-        game.entries.map(() => ({ status: 'answered', answer: 'x' })),
-        game.order,
+        questions.map(() => 'wrong'),
+        order,
       ),
     ).toHaveLength(27)
   })
@@ -290,6 +254,7 @@ describe('La C de commit', () => {
         { status: 'skipped', answer: '', remaining: 4000 },
         { status: 'answered', answer: 'mal', remaining: 0 },
       ],
+      verdicts: ['correct', 'blank', 'wrong'],
       playing: true,
       finished: false,
       choosing: false,

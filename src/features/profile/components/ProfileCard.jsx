@@ -3,6 +3,7 @@ import Icon from '@/shared/components/Icon'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { formatMonthYear } from '@/shared/utils/date'
+import AchievementBadges from './AchievementBadges'
 
 const BRAND_PATHS = {
   github:
@@ -159,6 +160,11 @@ export default function ProfileCard({
         <p className="mt-6 border-t border-slate-200 pt-6 text-sm leading-relaxed text-ink-muted">
           {isOwn ? t('profile.view.emptyAboutOwn') : t('profile.view.emptyAbout')}
         </p>
+      )}
+
+      <AchievementBadges achievements={profile.achievements} className="mt-6" />
+      {isOwn && profile.showAchievements === false && profile.achievements?.length > 0 && (
+        <p className="mt-3 text-right text-sm text-ink-muted">{t('profile.badges.onlyYou')}</p>
       )}
 
       {action && <footer className="mt-6 border-t border-slate-200 pt-6">{action}</footer>}

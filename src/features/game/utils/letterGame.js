@@ -16,18 +16,6 @@ export const KEY_ROWS = [
 
 export const KEYBOARD_LETTERS = KEY_ROWS.flat()
 
-export function normalizeAnswer(text) {
-  return text
-    .toLowerCase()
-    .normalize('NFD')
-    .replace(/[̀-ͯ]/g, '')
-    .replace(/[^a-z0-9]/g, '')
-}
-
-export function isCorrect(question, text) {
-  return question.answers.includes(normalizeAnswer(text))
-}
-
 export function neededToPass(total) {
   return Math.ceil(total * PASS_RATIO)
 }
@@ -139,20 +127,29 @@ export function gameReducer(game, action) {
   }
 }
 
-export function verdictOf(question, entry) {
-  if (entry?.status !== 'answered') return 'blank'
-  return isCorrect(question, entry.answer) ? 'correct' : 'wrong'
+export function answersToGrade(questions, entries) {
+  return Object.fromEntries(
+    questions.flatMap((question, index) =>
+      entries[index]?.status === 'answered' ? [[question.letter, entries[index].answer]] : [],
+    ),
+  )
 }
 
-export function revealSteps(questions, entries, order) {
-  const blanks = order.filter((index) => verdictOf(questions[index], entries[index]) === 'blank')
-  const answered = order.filter((index) => verdictOf(questions[index], entries[index]) !== 'blank')
+export function verdictsFrom(questions, letters = []) {
+  const byLetter = new Map(letters.map((item) => [item.letter, item.verdict]))
+  return questions.map((question) => byLetter.get(question.letter) ?? 'blank')
+}
+
+export function revealSteps(verdicts, order) {
+  const blanks = order.filter((index) => verdicts[index] === 'blank')
+  const answered = order.filter((index) => verdicts[index] !== 'blank')
   return [...(blanks.length > 0 ? [blanks] : []), ...answered.map((index) => [index])]
 }
 
 export function boardKeys({
   questions,
   entries,
+  verdicts,
   playing,
   finished,
   choosing,
@@ -165,7 +162,7 @@ export function boardKeys({
   const lastLanding = Math.max(0, ...Object.values(landed))
   return questions.map((question, position) => {
     const entry = entries[position]
-    const verdict = verdictOf(question, entry)
+    const verdict = verdicts[position] ?? 'blank'
     const isRevealed = finished && revealed.has(position)
     const hasLanded = Boolean(landed[position])
     const answered = playing && entry?.status === 'answered'
@@ -195,10 +192,10 @@ export function boardKeys({
   })
 }
 
-export function summarize(questions, entries) {
+export function summarize(verdicts) {
   const totals = { correct: 0, wrong: 0, blank: 0 }
-  questions.forEach((question, index) => {
-    totals[verdictOf(question, entries[index])] += 1
+  verdicts.forEach((verdict) => {
+    totals[verdict] += 1
   })
   return totals
 }

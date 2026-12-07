@@ -128,6 +128,23 @@ const texts = {
         playNext: 'Jugar el {level}',
         retry: 'Volver a jugar',
       },
+      grading: {
+        loading: 'Corrigiendo tus respuestas…',
+        failed: 'No hemos podido corregir la partida. Revisa tu conexión y vuelve a intentarlo.',
+        retry: 'Corregir otra vez',
+      },
+      badge: {
+        saved: {
+          silver: 'Has ganado la insignia de plata y ya está guardada en tu perfil.',
+          gold: 'Has ganado la insignia de oro y ya está guardada en tu perfil.',
+        },
+        signIn: {
+          silver:
+            'Has ganado la insignia de plata. Inicia sesión o crea tu cuenta gratis y supera este nivel con la sesión iniciada para guardarla en tu perfil.',
+          gold: 'Has ganado la insignia de oro. Inicia sesión o crea tu cuenta gratis y supera este nivel con la sesión iniciada para guardarla en tu perfil.',
+        },
+        viewProfile: 'Ver mi perfil',
+      },
       review: {
         hint: 'Pulsa una tecla naranja o con nuestro logo para ver su pregunta y la respuesta correcta.',
         letter: 'Ver la pregunta de la {letter}',
@@ -272,6 +289,23 @@ const texts = {
         playNext: 'Juga el {level}',
         retry: 'Torna a jugar',
       },
+      grading: {
+        loading: 'Estem corregint les teves respostes…',
+        failed: 'No hem pogut corregir la partida. Revisa la connexió i torna-ho a provar.',
+        retry: 'Torna a corregir',
+      },
+      badge: {
+        saved: {
+          silver: 'Has guanyat la insígnia de plata i ja està desada al teu perfil.',
+          gold: "Has guanyat la insígnia d'or i ja està desada al teu perfil.",
+        },
+        signIn: {
+          silver:
+            'Has guanyat la insígnia de plata. Inicia sessió o crea el teu compte gratis i supera aquest nivell amb la sessió iniciada per desar-la al teu perfil.',
+          gold: "Has guanyat la insígnia d'or. Inicia sessió o crea el teu compte gratis i supera aquest nivell amb la sessió iniciada per desar-la al teu perfil.",
+        },
+        viewProfile: 'Veure el meu perfil',
+      },
       review: {
         hint: 'Prem una tecla taronja o amb el nostre logo per veure’n la pregunta i la resposta correcta.',
         letter: 'Veure la pregunta de la {letter}',
@@ -415,6 +449,23 @@ const texts = {
         needed: 'You need {needed} correct answers to pass the level. Try again!',
         playNext: 'Play {level}',
         retry: 'Play again',
+      },
+      grading: {
+        loading: 'Checking your answers…',
+        failed: 'We could not check your game. Check your connection and try again.',
+        retry: 'Check again',
+      },
+      badge: {
+        saved: {
+          silver: 'You have earned the silver badge and it is now saved on your profile.',
+          gold: 'You have earned the gold badge and it is now saved on your profile.',
+        },
+        signIn: {
+          silver:
+            'You have earned the silver badge. Log in or create your free account and pass this level while logged in to save it on your profile.',
+          gold: 'You have earned the gold badge. Log in or create your free account and pass this level while logged in to save it on your profile.',
+        },
+        viewProfile: 'View my profile',
       },
       review: {
         hint: 'Press an orange key or one with our logo to see its question and the correct answer.',

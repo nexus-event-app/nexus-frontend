@@ -67,9 +67,12 @@ Normas de código del proyecto. Se aplican a todo lo que se escriba a partir de 
   («Leer noticia», la flecha...) llevan `aria-hidden` y `pointer-events-none`, para que el clic siempre llegue al enlace
   aunque se muevan al pasar el ratón. Lo comprueba `e2e/tarjetas.spec.js`.
 
-- La C de commit: las preguntas están en `src/features/game/data/levels.js` y cada una tiene su audio en
-  `public/audio/c-de-commit`. Al añadir o cambiar preguntas, genera los audios que falten con `npm run juego:audio`
-  (voces de Google Text-to-Speech, clave en `GOOGLE_TTS_API_KEY`; `--todas` los vuelve a generar todos).
+- La C de commit: las preguntas están en `src/features/game/data/themes` (una por temática) y cada una tiene su audio
+  en `public/audio/c-de-commit`. Las respuestas nunca van en la web: las guarda y corrige el backend
+  (`src/main/resources/game/respuestas.json`, `POST /api/game/results`), que también guarda las insignias del Junior
+  (plata) y del Pro (oro). Al añadir o cambiar preguntas, cambia también sus respuestas en el backend y genera los
+  audios que falten con `npm run juego:audio` (voces de Google Text-to-Speech, clave en `GOOGLE_TTS_API_KEY`; lee la
+  pregunta con `spokenQuestion`; `--todas` los vuelve a generar todos).
 
 - Formato: `.prettierrc.json` (sin punto y coma, comillas simples, 120 caracteres).
 - Textos visibles traducidos en `src/shared/i18n/messages` (castellano, catalán e inglés); `npm run check:i18n`.

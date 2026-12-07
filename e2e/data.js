@@ -25,6 +25,8 @@ export const profile = {
   memberSince: DATE,
   discussionCount: 1,
   testimonialCount: 1,
+  achievements: ['junior', 'pro', 'cyber-junior'],
+  showAchievements: true,
 }
 
 export const news = [

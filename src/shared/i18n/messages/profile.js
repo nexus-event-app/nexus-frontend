@@ -1,3 +1,5 @@
+import { GAME_NAME } from '../../config/gameName'
+
 export default {
   es: {
     view: {
@@ -32,7 +34,19 @@ export default {
       shareTestimonial: 'Compartir mi testimonio',
       completeAction: 'Completar perfil',
     },
+    badges: {
+      title: `Insignias de ${GAME_NAME.es}`,
+      tiers: { silver: 'Plata', gold: 'Oro' },
+      label: {
+        silver: `Insignia de plata en ${GAME_NAME.es}: nivel Junior de {theme} superado`,
+        gold: `Insignia de oro en ${GAME_NAME.es}: nivel Pro de {theme} superado`,
+      },
+      onlyYou: 'Solo tú ves tus insignias. Actívalas en «Editar perfil» para mostrarlas en tu perfil público.',
+    },
     edit: {
+      achievements: 'Insignias',
+      showAchievements: `Mostrar mis insignias de ${GAME_NAME.es} en mi perfil público`,
+      showAchievementsHint: 'Si lo dejas desactivado, tus insignias solo las ves tú.',
       title: 'Editar perfil',
       eyebrow: 'Tu perfil público',
       formEyebrow: 'Tus datos',
@@ -139,7 +153,19 @@ export default {
       shareTestimonial: 'Comparteix el meu testimoni',
       completeAction: 'Completa el perfil',
     },
+    badges: {
+      title: `Insígnies de ${GAME_NAME.ca}`,
+      tiers: { silver: 'Plata', gold: 'Or' },
+      label: {
+        silver: `Insígnia de plata a ${GAME_NAME.ca}: nivell Júnior de {theme} superat`,
+        gold: `Insígnia d'or a ${GAME_NAME.ca}: nivell Pro de {theme} superat`,
+      },
+      onlyYou: 'Només tu veus les teves insígnies. Activa-les a «Editar perfil» per mostrar-les al teu perfil públic.',
+    },
     edit: {
+      achievements: 'Insígnies',
+      showAchievements: `Mostrar les meves insígnies de ${GAME_NAME.ca} al meu perfil públic`,
+      showAchievementsHint: 'Si ho deixes desactivat, les teves insígnies només les veus tu.',
       title: 'Edita el perfil',
       eyebrow: 'El teu perfil públic',
       formEyebrow: 'Les teves dades',
@@ -246,7 +272,19 @@ export default {
       shareTestimonial: 'Share my testimonial',
       completeAction: 'Complete profile',
     },
+    badges: {
+      title: `${GAME_NAME.en} badges`,
+      tiers: { silver: 'Silver', gold: 'Gold' },
+      label: {
+        silver: `Silver badge in ${GAME_NAME.en}: {theme} Junior level passed`,
+        gold: `Gold badge in ${GAME_NAME.en}: {theme} Pro level passed`,
+      },
+      onlyYou: 'Only you can see your badges. Turn them on in “Edit profile” to show them on your public profile.',
+    },
     edit: {
+      achievements: 'Badges',
+      showAchievements: `Show my ${GAME_NAME.en} badges on my public profile`,
+      showAchievementsHint: 'If you leave it off, only you can see your badges.',
       title: 'Edit profile',
       eyebrow: 'Your public profile',
       formEyebrow: 'Your details',
