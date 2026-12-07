@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useReducer, useRef, useState } from 'react'
 import Icon from '@/shared/components/Icon'
 import { countEvent } from '@/shared/analytics/pageViews'
+import { GAME_SLUG } from '@/shared/config/gameName'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import { THEMES, badgeTier, firstOpenLevel, levelsOf, questionLanguage, questionsFor } from '../data/levels'
@@ -231,7 +232,7 @@ export default function LetterGame({ initialTheme }) {
     if (!revealDone || countedRef.current) return
     countedRef.current = true
     if (passedLevel) markPassed(levelId)
-    countEvent(`c-de-commit-${passedLevel ? 'supera' : 'no-supera'}-${levelId}-${mode}`)
+    countEvent(`${GAME_SLUG.es}-${passedLevel ? 'supera' : 'no-supera'}-${levelId}-${mode}`)
   }, [revealDone, passedLevel, levelId, mode, markPassed])
 
   useEffect(() => {
@@ -251,7 +252,7 @@ export default function LetterGame({ initialTheme }) {
   const start = (nextLevelId = levelId) => {
     countedRef.current = false
     shownRef.current = null
-    countEvent(`c-de-commit-empieza-${nextLevelId}-${mode}`)
+    countEvent(`${GAME_SLUG.es}-empieza-${nextLevelId}-${mode}`)
     speech.unlock()
     setLevelId(nextLevelId)
     setLanded({})

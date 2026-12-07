@@ -50,13 +50,13 @@ describe('estadísticas de visitas', () => {
   it('marca los eventos para que GoatCounter los cuente aparte de las visitas', () => {
     const url = new URL(
       pageViewUrl('https://primercommit.goatcounter.com/count', {
-        path: 'c-de-commit-empieza-basics',
-        title: 'La C de commit · empieza',
+        path: 'alfabyte-empieza-basics',
+        title: 'Alfabyte · empieza',
         screenWidth: 390,
         event: true,
       }),
     )
     expect(url.searchParams.get('e')).toBe('true')
-    expect(url.searchParams.get('p')).toBe('c-de-commit-empieza-basics')
+    expect(url.searchParams.get('p')).toBe('alfabyte-empieza-basics')
   })
 })

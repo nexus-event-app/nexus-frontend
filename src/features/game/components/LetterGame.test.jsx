@@ -1,6 +1,7 @@
 import { act, screen, waitFor, within } from '@testing-library/react'
 import userEvent from '@testing-library/user-event'
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
+import { GAME_SLUG } from '@/shared/config/gameName'
 import { renderWithProviders } from '@/test/render'
 import { countEvent } from '@/shared/analytics/pageViews'
 import { questionsFor } from '../data/levels'
@@ -134,7 +135,7 @@ describe('LetterGame', () => {
 
     await startPlaying(user)
     expect(screen.getByRole('heading', { name: /detecta y elimina el software malicioso/ })).toBeInTheDocument()
-    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-cyber-basics-alphabet')
+    expect(countEvent).toHaveBeenCalledWith(`${GAME_SLUG.es}-empieza-cyber-basics-alphabet`)
   })
 
   it('empieza con la temática que llega en el enlace si está publicada', () => {
@@ -162,7 +163,7 @@ describe('LetterGame', () => {
     await user.click(screen.getByRole('button', { name: 'Siguiente' }))
     expect(within(keyboard()).getByText('B: en blanco')).toBeInTheDocument()
     expect(screen.getByText('Con la C')).toBeInTheDocument()
-    expect(countEvent).toHaveBeenCalledWith('c-de-commit-empieza-basics-alphabet')
+    expect(countEvent).toHaveBeenCalledWith(`${GAME_SLUG.es}-empieza-basics-alphabet`)
   })
 
   it('en difícil sigue el orden del teclado', async () => {
