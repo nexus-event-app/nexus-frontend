@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import ProfilePreview from './ProfilePreview'
+import { GAME_NAME } from '@/shared/config/gameName'
 
 const values = {
   name: '',
@@ -41,6 +42,6 @@ describe('ProfilePreview', () => {
     renderWithProviders(
       <ProfilePreview values={{ ...values, showAchievements: true }} fallbackName="Lucía" achievements={['pro']} />,
     )
-    expect(screen.getByRole('list', { name: 'Insignias de La C de commit' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })).toBeInTheDocument()
   })
 })

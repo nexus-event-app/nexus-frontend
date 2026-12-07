@@ -1,3 +1,4 @@
+import { GAME_NAME } from '@/shared/config/gameName'
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import {
@@ -11,7 +12,7 @@ import {
   playTimeoutSound,
 } from './sounds'
 
-describe('sonidos de La C de commit', () => {
+describe(`sonidos de ${GAME_NAME.es}`, () => {
   it('tiene los archivos de acierto y fallo', () => {
     expect(existsSync(`public${CORRECT_SOUND}`)).toBe(true)
     expect(existsSync(`public${WRONG_SOUND}`)).toBe(true)

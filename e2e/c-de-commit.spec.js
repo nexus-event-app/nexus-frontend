@@ -1,12 +1,13 @@
 import { expect, expectAccessible, test } from './fixtures.js'
+import { GAME_NAME, GAME_SLUG } from '../src/shared/config/gameName.js'
 
 for (const theme of ['light', 'dark']) {
-  test.describe(`La C de commit en tema ${theme === 'light' ? 'claro' : 'oscuro'}`, () => {
+  test.describe(`${GAME_NAME.es} en tema ${theme === 'light' ? 'claro' : 'oscuro'}`, () => {
     test.use({ colorScheme: theme })
 
     test('las respuestas caen en el teclado, se destapan al final y cumple WCAG 2.2 AA', async ({ page, api }) => {
-      await page.goto('/la-c-de-commit')
-      await expect(page.getByRole('heading', { level: 1, name: 'La C de commit' })).toBeVisible()
+      await page.goto(`/${GAME_SLUG.es}`)
+      await expect(page.getByRole('heading', { level: 1, name: GAME_NAME.es })).toBeVisible()
       await expectAccessible(page)
       await page.getByRole('button', { name: 'Empezar a jugar' }).click()
       await expect(page.getByRole('timer')).toBeVisible()

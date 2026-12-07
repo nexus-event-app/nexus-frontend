@@ -2,6 +2,7 @@ import { screen, within } from '@testing-library/react'
 import { describe, expect, it } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import ProfileCard from './ProfileCard'
+import { GAME_NAME } from '@/shared/config/gameName'
 
 const profile = {
   name: 'Lucía Prueba',
@@ -52,13 +53,13 @@ describe('ProfileCard', () => {
         headingId="nombre"
       />,
     )
-    const badges = screen.getByRole('list', { name: 'Insignias de La C de commit' })
+    const badges = screen.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })
     expect(within(badges).getAllByRole('listitem')).toHaveLength(2)
     expect(
-      within(badges).getByText('Insignia de oro en La C de commit: nivel Pro de General superado'),
+      within(badges).getByText(`Insignia de oro en ${GAME_NAME.es}: nivel Pro de General superado`),
     ).toBeInTheDocument()
     expect(
-      within(badges).getByText('Insignia de plata en La C de commit: nivel Junior de Ciberseguridad superado'),
+      within(badges).getByText(`Insignia de plata en ${GAME_NAME.es}: nivel Junior de Ciberseguridad superado`),
     ).toBeInTheDocument()
     expect(screen.queryByText(/Solo tú ves tus insignias/)).not.toBeInTheDocument()
   })
@@ -76,7 +77,7 @@ describe('ProfileCard', () => {
         isOwn
       />,
     )
-    expect(screen.getByRole('list', { name: 'Insignias de La C de commit' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })).toBeInTheDocument()
     expect(screen.getByText(/Solo tú ves tus insignias/)).toBeInTheDocument()
   })
 })

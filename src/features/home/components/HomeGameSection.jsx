@@ -12,7 +12,19 @@ const FEATURES = [
   { key: 'voice', icon: 'speaker' },
   { key: 'free', icon: 'heart' },
 ]
-const LEVEL_NAMES = ['basics', 'junior', 'pro']
+const LEVEL_STEPS = [
+  { id: 'basics', icon: 'flag', tile: 'bg-white/15 text-white ring-1 ring-inset ring-white/30' },
+  {
+    id: 'junior',
+    icon: 'star',
+    tile: 'bg-gradient-to-br from-slate-50 via-slate-300 to-slate-500 text-slate-800 shadow-[0_0.2rem_0_#64748b]',
+  },
+  {
+    id: 'pro',
+    icon: 'rocket',
+    tile: 'bg-gradient-to-br from-amber-100 via-amber-300 to-amber-600 text-amber-950 shadow-[0_0.2rem_0_#b45309]',
+  },
+]
 
 function themePath(themeId) {
   return themeId === THEMES[0].id ? paths.game : `${paths.game}?tema=${themeId}`
@@ -87,26 +99,27 @@ export default function HomeGameSection() {
           </ul>
         </nav>
         <footer className="flex flex-wrap items-center justify-between gap-5 lg:col-span-2">
-          <section
-            aria-labelledby="home-game-levels"
-            className="flex basis-full flex-wrap items-center gap-x-3 gap-y-2"
-          >
-            <h4 id="home-game-levels" className="text-sm font-bold text-brand-100">
+          <section aria-labelledby="home-game-levels" className="grid basis-full gap-4">
+            <h4 id="home-game-levels" className="text-xs font-bold uppercase tracking-[0.16em] text-brand-200">
               {t('home.game.levelsLabel')}
             </h4>
-            <ol className="flex flex-wrap items-center gap-2">
-              {LEVEL_NAMES.map((id, index) => (
+            <ol className="grid max-w-xl grid-cols-3 gap-2">
+              {LEVEL_STEPS.map((step, index) => (
                 <li
-                  key={id}
-                  className="inline-flex items-center gap-2 rounded-full bg-white/10 py-1 pl-1 pr-3 text-sm font-bold ring-1 ring-white/20"
+                  key={step.id}
+                  className="relative grid justify-items-center gap-1.5 text-center after:absolute after:left-[calc(50%+2rem)] after:top-6 after:h-0.5 after:w-[calc(100%-3.5rem)] after:rounded-full after:bg-white/25 last:after:hidden"
                 >
                   <span
                     aria-hidden="true"
-                    className="grid h-6 w-6 place-items-center rounded-full bg-amber-400 text-xs text-brand-950"
+                    className={`relative grid h-12 w-12 place-items-center rounded-full ${step.tile}`}
                   >
-                    {index + 1}
+                    <Icon name={step.icon} className="h-6 w-6" />
+                    <span className="absolute -right-1 -top-1 grid h-5 w-5 place-items-center rounded-full bg-amber-400 text-[0.7rem] font-bold text-brand-950 ring-2 ring-brand-900">
+                      {index + 1}
+                    </span>
                   </span>
-                  {t(`game.levelNames.${id}`)}
+                  <strong className="text-sm font-bold">{t(`game.levelNames.${step.id}`)}</strong>
+                  <span className="text-xs leading-tight text-brand-100">{t(`home.game.levelHints.${step.id}`)}</span>
                 </li>
               ))}
             </ol>

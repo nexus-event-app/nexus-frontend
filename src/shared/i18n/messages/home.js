@@ -61,7 +61,7 @@ export default {
       eyebrow: 'Aprende jugando',
       title: 'Repasa conceptos jugando',
       description:
-        'Un juego gratis para repasar lo que aprendes en el bootcamp o preparar tus entrevistas para tu primer empleo tech.',
+        '¿Hasta dónde llegas de la A a la Z? Una pregunta por letra, cinco minutos y un teclado por rellenar. Supera el Junior o el Pro y llévate tu insignia.',
       examples: {
         basics: 'API, Git, HTML, Linux…',
         junior: 'JSON, REST, TypeScript…',
@@ -77,6 +77,7 @@ export default {
         'backend-pro': 'ACID, Redis, Kafka…',
       },
       levelsLabel: 'Tres niveles en cada temática',
+      levelHints: { basics: 'Para empezar', junior: 'Insignia de plata', pro: 'Insignia de oro' },
       features: { letters: 'Una pregunta por letra', voice: 'Con voz', free: 'Gratis y sin registro' },
       cta: `Jugar a ${GAME_NAME.es}`,
     },
@@ -203,7 +204,7 @@ export default {
       eyebrow: 'Aprèn jugant',
       title: 'Repassa conceptes jugant',
       description:
-        'Un joc gratuït per repassar el que aprens al bootcamp o preparar les entrevistes per a la teva primera feina tech.',
+        'Fins on arribes de la A a la Z? Una pregunta per lletra, cinc minuts i un teclat per omplir. Supera el Júnior o el Pro i emporta’t la teva insígnia.',
       examples: {
         basics: 'API, Git, HTML, Linux…',
         junior: 'JSON, REST, TypeScript…',
@@ -219,6 +220,7 @@ export default {
         'backend-pro': 'ACID, Redis, Kafka…',
       },
       levelsLabel: 'Tres nivells a cada temàtica',
+      levelHints: { basics: 'Per començar', junior: 'Insígnia de plata', pro: 'Insígnia d’or' },
       features: { letters: 'Una pregunta per lletra', voice: 'Amb veu', free: 'Gratuït i sense registre' },
       cta: `Juga a ${GAME_NAME.ca}`,
     },
@@ -344,7 +346,8 @@ export default {
     game: {
       eyebrow: 'Learn by playing',
       title: 'Review concepts by playing',
-      description: 'A free game to review what you learn at bootcamp or get ready for your first tech job interviews.',
+      description:
+        'How far can you get from A to Z? One question per letter, five minutes and a keyboard to fill. Pass Junior or Pro and earn your badge.',
       examples: {
         basics: 'API, Git, HTML, Linux…',
         junior: 'JSON, REST, TypeScript…',
@@ -360,6 +363,7 @@ export default {
         'backend-pro': 'ACID, Redis, Kafka…',
       },
       levelsLabel: 'Three levels in every topic',
+      levelHints: { basics: 'To get started', junior: 'Silver badge', pro: 'Gold badge' },
       features: { letters: 'One question per letter', voice: 'With voice', free: 'Free, no sign-up' },
       cta: `Play ${GAME_NAME.en}`,
     },

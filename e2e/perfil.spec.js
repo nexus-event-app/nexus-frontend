@@ -1,5 +1,6 @@
 import { discussions, profile } from './data.js'
 import { expect, expectAccessible, json, test } from './fixtures.js'
+import { GAME_NAME } from '../src/shared/config/gameName.js'
 
 test.describe('Editar perfil', () => {
   test('la vista previa cambia mientras escribes y «Guardar perfil» envía los datos', async ({
@@ -17,9 +18,9 @@ test.describe('Editar perfil', () => {
     await expect(preview).toContainText('Aprendiendo Java y Spring')
     const badges = page.getByRole('checkbox', { name: /Mostrar mis insignias/ })
     await expect(badges).toBeChecked()
-    await expect(preview.getByRole('list', { name: 'Insignias de La C de commit' })).toBeVisible()
+    await expect(preview.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })).toBeVisible()
     await badges.uncheck()
-    await expect(preview.getByRole('list', { name: 'Insignias de La C de commit' })).toHaveCount(0)
+    await expect(preview.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })).toHaveCount(0)
 
     await page.getByRole('button', { name: 'Guardar perfil' }).click()
     await expect
@@ -62,10 +63,10 @@ test.describe('Perfil', () => {
     await expect(card.getByRole('heading', { level: 1, name: 'Marcos Prueba' })).toBeVisible()
     await expect(card).toContainText('Estudiante de DAW')
     await expect(card.getByRole('list', { name: 'Tecnologías' })).toContainText('React')
-    const badges = card.getByRole('list', { name: 'Insignias de La C de commit' })
+    const badges = card.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })
     await expect(badges.getByRole('listitem')).toHaveCount(2)
-    await expect(badges).toContainText('Insignia de oro en La C de commit: nivel Pro de General superado')
-    await expect(badges).toContainText('Insignia de plata en La C de commit: nivel Junior de Ciberseguridad superado')
+    await expect(badges).toContainText(`Insignia de oro en ${GAME_NAME.es}: nivel Pro de General superado`)
+    await expect(badges).toContainText(`Insignia de plata en ${GAME_NAME.es}: nivel Junior de Ciberseguridad superado`)
     await expect(page.getByRole('heading', { name: 'Tu actividad' })).toHaveCount(0)
     await expect(page.getByText('¿Por dónde empiezo con Java?')).toHaveCount(0)
     expect(api.calls.some((call) => call.path.startsWith('/api/profile'))).toBe(false)

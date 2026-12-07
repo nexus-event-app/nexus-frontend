@@ -67,8 +67,9 @@ Normas de código del proyecto. Se aplican a todo lo que se escriba a partir de 
   («Leer noticia», la flecha...) llevan `aria-hidden` y `pointer-events-none`, para que el clic siempre llegue al enlace
   aunque se muevan al pasar el ratón. Lo comprueba `e2e/tarjetas.spec.js`.
 
-- La C de commit: las preguntas están en `src/features/game/data/themes` (una por temática) y cada una tiene su audio
-  en `public/audio/c-de-commit`. Las respuestas nunca van en la web: las guarda y corrige el backend
+- Alfabyte, el juego (nombre y dirección en `src/shared/config/gameName.js`; en el backend, en el mapa del sitio y
+  en `llms.txt`): las preguntas están en `src/features/game/data/themes` (una por temática) y cada una tiene su
+  audio en `public/audio/c-de-commit`. Las respuestas nunca van en la web: las guarda y corrige el backend
   (`src/main/resources/game/respuestas.json`, `POST /api/game/results`), que también guarda las insignias del Junior
   (plata) y del Pro (oro). Una temática nueva se publica en los dos lados: `PUBLISHED_THEME_IDS` en `levels.js` y
   `app.game.published-themes` en el backend. Al añadir o cambiar preguntas, cambia también sus respuestas en el

@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest'
 import { achievementBadges, badgeTier, questionLanguage, questionsFor } from './levels'
+import { GAME_NAME } from '@/shared/config/gameName'
 
-describe('niveles de La C de commit', () => {
+describe(`niveles de ${GAME_NAME.es}`, () => {
   it('solo el Junior y el Pro de cada temática dan insignia: plata y oro', () => {
     expect(badgeTier('basics')).toBeNull()
     expect(badgeTier('junior')).toBe('silver')

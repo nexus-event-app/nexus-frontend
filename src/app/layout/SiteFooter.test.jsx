@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event'
 import { describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import SiteFooter from './SiteFooter'
+import { GAME_NAME } from '@/shared/config/gameName'
 
 describe('SiteFooter', () => {
   it('enlaza a la página de contacto', () => {
@@ -34,7 +35,7 @@ describe('SiteFooter', () => {
       'Testimonios',
       'Sobre el proyecto',
       'Píldoras',
-      'La C de commit',
+      GAME_NAME.es,
       'Contacta con nosotros',
     ])
     expect(screen.getByRole('link', { name: 'Privacidad' })).toHaveAttribute('href', '/privacidad')

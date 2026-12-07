@@ -3,7 +3,7 @@ import { GAME_NAME } from '../../config/gameName'
 const texts = {
   es: {
     game: {
-      seoTitle: `${GAME_NAME.es}: juego para aprender programación en un teclado 3D`,
+      seoTitle: `${GAME_NAME.es}, el abecedario tech: juego para aprender programación en un teclado 3D`,
       seoDescription:
         'Juego gratis para repasar programación y ciberseguridad de la A a la Z: rellena un teclado 3D con términos de Git, HTML, APIs, phishing, VPN y más, en tres niveles de primeros pasos a pro. Ideal si estudias en un bootcamp o buscas tu primer empleo tech.',
       eyebrow: 'Aprende jugando',
@@ -155,7 +155,7 @@ const texts = {
       teaser: {
         eyebrow: 'Aprende jugando',
         title: GAME_NAME.es,
-        text: 'Rellena un teclado 3D con una pregunta por letra. Dos temáticas, general y ciberseguridad, con tres niveles cada una.',
+        text: 'Rellena un teclado 3D con una pregunta por letra.',
         cta: `Jugar a ${GAME_NAME.es}`,
       },
       footerLink: GAME_NAME.es,
@@ -163,7 +163,7 @@ const texts = {
   },
   ca: {
     game: {
-      seoTitle: `${GAME_NAME.ca}: joc per aprendre programació en un teclat 3D`,
+      seoTitle: `${GAME_NAME.ca}, l'abecedari tech: joc per aprendre programació en un teclat 3D`,
       seoDescription:
         'Joc gratuït per repassar programació i ciberseguretat de la A a la Z: omple un teclat 3D amb termes de Git, HTML, APIs, phishing, VPN i més, en tres nivells de primers passos a pro. Ideal si estudies en un bootcamp o busques la teva primera feina tech.',
       eyebrow: 'Aprèn jugant',
@@ -315,7 +315,7 @@ const texts = {
       teaser: {
         eyebrow: 'Aprèn jugant',
         title: GAME_NAME.ca,
-        text: 'Omple un teclat 3D amb una pregunta per lletra. Dues temàtiques, general i ciberseguretat, amb tres nivells cadascuna.',
+        text: 'Omple un teclat 3D amb una pregunta per lletra.',
         cta: `Juga a ${GAME_NAME.ca}`,
       },
       footerLink: GAME_NAME.ca,
@@ -323,7 +323,7 @@ const texts = {
   },
   en: {
     game: {
-      seoTitle: `${GAME_NAME.en}: a game to learn coding on a 3D keyboard`,
+      seoTitle: `${GAME_NAME.en}, the tech alphabet: a game to learn coding on a 3D keyboard`,
       seoDescription:
         'Free game to review coding and cybersecurity from A to Z: fill a 3D keyboard with Git, HTML, API, phishing, VPN terms and more, across three levels from first steps to pro. Ideal if you are at a bootcamp or looking for your first tech job.',
       eyebrow: 'Learn by playing',
@@ -475,7 +475,7 @@ const texts = {
       teaser: {
         eyebrow: 'Learn by playing',
         title: GAME_NAME.en,
-        text: 'Fill a 3D keyboard with one question per letter. Two topics, general and cybersecurity, with three levels each.',
+        text: 'Fill a 3D keyboard with one question per letter.',
         cta: `Play ${GAME_NAME.en}`,
       },
       footerLink: GAME_NAME.en,

@@ -1,4 +1,5 @@
 import { expect, expectAccessible, test } from './fixtures.js'
+import { GAME_SLUG } from '../src/shared/config/gameName.js'
 
 const PAGES = [
   '/',
@@ -24,8 +25,8 @@ const PAGES = [
   '/en/about',
   '/contacto',
   '/en/contact',
-  '/la-c-de-commit',
-  '/en/c-is-for-commit',
+  `/${GAME_SLUG.es}`,
+  `/en/${GAME_SLUG.en}`,
 ]
 
 const PRIVATE_PAGES = [

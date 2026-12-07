@@ -4,6 +4,7 @@ import { afterEach, describe, expect, it, vi } from 'vitest'
 import { renderWithProviders } from '@/test/render'
 import { profileService } from '../services/profileService'
 import EditProfilePage from './EditProfilePage'
+import { GAME_NAME } from '@/shared/config/gameName'
 
 const profile = {
   id: 7,
@@ -29,13 +30,13 @@ describe('EditProfilePage', () => {
     renderWithProviders(<EditProfilePage />, { auth: { user: { id: 7, name: 'Lucía Prueba', emailVerified: true } } })
 
     const toggle = await screen.findByRole('checkbox', {
-      name: /Mostrar mis insignias de La C de commit en mi perfil público/,
+      name: new RegExp(`Mostrar mis insignias de ${GAME_NAME.es} en mi perfil público`),
     })
     expect(toggle).not.toBeChecked()
     expect(screen.queryByRole('list', { name: /Insignias/ })).not.toBeInTheDocument()
 
     await user.click(toggle)
-    expect(screen.getByRole('list', { name: 'Insignias de La C de commit' })).toBeInTheDocument()
+    expect(screen.getByRole('list', { name: `Insignias de ${GAME_NAME.es}` })).toBeInTheDocument()
 
     await user.click(screen.getByRole('button', { name: 'Guardar perfil' }))
     expect(update).toHaveBeenCalledWith(expect.objectContaining({ name: 'Lucía Prueba', showAchievements: true }))

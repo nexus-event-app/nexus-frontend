@@ -1,3 +1,4 @@
+import { GAME_NAME } from '@/shared/config/gameName'
 import { existsSync } from 'node:fs'
 import { describe, expect, it } from 'vitest'
 import { ALL_LEVEL_IDS, PUBLISHED_THEME_IDS, THEME_CATALOG, firstOpenLevel, questionsFor } from '../data/levels'
@@ -24,7 +25,7 @@ import {
 const questions = questionsFor('es', 'basics')
 const letterOf = (game) => questions[currentIndex(game)].letter
 
-describe('La C de commit', () => {
+describe(`${GAME_NAME.es}`, () => {
   it('solo publica temas que existen en el catálogo y siempre el general', () => {
     expect(PUBLISHED_THEME_IDS).toContain('general')
     for (const id of PUBLISHED_THEME_IDS) expect(THEME_CATALOG.map((theme) => theme.id)).toContain(id)
