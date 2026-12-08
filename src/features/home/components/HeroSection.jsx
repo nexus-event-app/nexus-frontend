@@ -7,7 +7,7 @@ import { Link } from '@/shared/i18n/router'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
 import HeroActions from './HeroActions'
-import HeroIllustration from './HeroIllustration'
+import HeroHolidays from './HeroHolidays'
 
 const SMALL =
   'block text-xl font-semibold leading-snug tracking-[0.01em] text-brand-ink dark:text-brand-200 sm:text-2xl xl:text-[1.9rem]'
@@ -77,7 +77,7 @@ export default function HeroSection() {
         )}
       </header>
 
-      <HeroIllustration className="relative hidden h-[23rem] animate-rise-in xl:h-[26rem] [animation-delay:200ms] lg:block" />
+      <HeroHolidays className="relative isolate animate-rise-in [animation-delay:200ms]" />
     </section>
   )
 }
