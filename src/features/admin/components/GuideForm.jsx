@@ -88,7 +88,7 @@ export default function GuideForm({ guide, onSubmit, onCancel }) {
         as="textarea"
         rows={18}
         label="Contenido"
-        hint="Separa los párrafos con una línea en blanco. «## Título» para un apartado, «### Título» para un subapartado, «- » para listas, «1. » para listas numeradas, **negrita** y [texto](/eventos) para enlaces."
+        hint="Separa los párrafos con una línea en blanco. «## Título» para un apartado, «### Título» para un subapartado, «- » para listas, «1. » para listas numeradas, **negrita**, `código` entre comillas invertidas, [texto](/eventos) para enlaces y, para lo que se escribe o sale en el terminal, un bloque entre dos líneas con ``` (por ejemplo ```bash)."
         maxLength={50000}
         required
       />

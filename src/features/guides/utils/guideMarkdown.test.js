@@ -57,3 +57,33 @@ describe('preguntas frecuentes de las píldoras', () => {
     expect(extractFaq(parseGuide('## Resumen\n\nNada.'))).toEqual([])
   })
 })
+
+describe('bloques de consola de las guías', () => {
+  it('los bloques entre tres comillas invertidas se guardan tal cual, con sus líneas en blanco y su sangría', () => {
+    const blocks = parseGuide(
+      'Escribe esto:\n\n```bash\n$ pwd\n/home/ana\n\n$ ls -l\n  total 0\n```\n\nY sigue **leyendo**.',
+    )
+    expect(blocks.map((block) => block.type)).toEqual(['p', 'pre', 'p'])
+    expect(blocks[1]).toEqual({ type: 'pre', language: 'bash', text: '$ pwd\n/home/ana\n\n$ ls -l\n  total 0' })
+    expect(blocks[2].content[1]).toEqual({ type: 'strong', text: 'leyendo' })
+  })
+
+  it('dentro del bloque no se interpretan títulos, listas ni negritas', () => {
+    const [block] = parseGuide('```\n## no es un título\n- ni una lista\n**ni negrita**\n```')
+    expect(block).toEqual({ type: 'pre', language: '', text: '## no es un título\n- ni una lista\n**ni negrita**' })
+  })
+
+  it('quita la sangría común y las líneas vacías de los bordes, y un bloque sin cerrar llega hasta el final', () => {
+    expect(parseGuide('  ```\n\n    $ whoami\n      ana\n\n  ```')[0].text).toBe('$ whoami\n  ana')
+    expect(parseGuide('Antes\n\n```text\n$ date')).toEqual([
+      { type: 'p', content: [{ type: 'text', text: 'Antes' }] },
+      { type: 'pre', language: 'text', text: '$ date' },
+    ])
+    expect(parseGuide('```\n\n```')).toEqual([])
+  })
+
+  it('un bloque de consola cuenta como respuesta de las preguntas frecuentes', () => {
+    const faq = extractFaq(parseGuide('## Preguntas frecuentes\n\n### ¿Cómo sé dónde estoy?\n\n```\n$ pwd\n```'))
+    expect(faq).toEqual([{ question: '¿Cómo sé dónde estoy?', answer: '$ pwd' }])
+  })
+})

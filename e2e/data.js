@@ -350,7 +350,7 @@ export const guides = [
     description:
       'Has terminado el bootcamp, ¿y ahora qué? Pasos claros para seguir aprendiendo y conseguir tu primer empleo.',
     content:
-      'Durante semanas has tenido clases.\n\n## 1. Haz balance\n\n- ¿Qué parte disfruté más?\n- ¿Qué me cuesta?\n\n## 2. Sigue programando\n\nSigue una de nuestras [rutas de aprendizaje](/rutas).\n\n## 3. Ve a eventos\n\nMira la [agenda de eventos](/eventos).\n\n## En resumen\n\n1. Haz balance.\n2. Programa cada día.',
+      'Durante semanas has tenido clases.\n\n## 1. Haz balance\n\n- ¿Qué parte disfruté más?\n- ¿Qué me cuesta?\n\n## 2. Sigue programando\n\nSigue una de nuestras [rutas de aprendizaje](/rutas). Abre la terminal y mira dónde estás:\n\n```bash\n$ pwd\n/home/ana/proyectos\n\n$ ls -la\ntotal 16\ndrwxr-xr-x  4 ana  staff  128 dic  8 10:00 .\ndrwxr-xr-x 12 ana  staff  384 dic  8 09:58 ..\n-rw-r--r--  1 ana  staff   42 dic  8 10:00 README.md\n```\n\n## 3. Ve a eventos\n\nMira la [agenda de eventos](/eventos).\n\n## En resumen\n\n1. Haz balance.\n2. Programa cada día.',
     published: true,
     publishedAt: '2026-11-24T10:00:00',
     updatedAt: '2026-11-24T10:00:00',

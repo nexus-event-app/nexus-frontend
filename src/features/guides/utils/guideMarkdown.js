@@ -25,34 +25,77 @@ function linkToken(text, href) {
   return { type: 'text', text }
 }
 
+const FENCE = /^\s*```\s*([\w-]*)\s*$/
+
+function splitFences(markdown) {
+  const segments = []
+  let text = []
+  let fenced = null
+  for (const line of markdown.split('\n')) {
+    const fence = line.match(FENCE)
+    if (fenced) {
+      if (fence && !fence[1]) {
+        segments.push({ type: 'pre', language: fenced.language, text: dedent(fenced.lines) })
+        fenced = null
+      } else {
+        fenced.lines.push(line)
+      }
+    } else if (fence) {
+      segments.push({ type: 'markdown', text: text.join('\n') })
+      text = []
+      fenced = { language: fence[1].toLowerCase(), lines: [] }
+    } else {
+      text.push(line)
+    }
+  }
+  if (fenced) segments.push({ type: 'pre', language: fenced.language, text: dedent(fenced.lines) })
+  segments.push({ type: 'markdown', text: text.join('\n') })
+  return segments
+}
+
+function dedent(lines) {
+  const first = lines.findIndex((line) => line.trim())
+  if (first === -1) return ''
+  const last = lines.findLastIndex((line) => line.trim())
+  const kept = lines.slice(first, last + 1).map((line) => line.replace(/\s+$/, ''))
+  const indent = Math.min(...kept.filter((line) => line).map((line) => line.match(/^ */)[0].length))
+  return kept.map((line) => line.slice(indent)).join('\n')
+}
+
 export function parseGuide(markdown) {
   const blocks = []
   const used = new Map()
-  const chunks = (markdown ?? '').replace(/\r\n?/g, '\n').split(/\n\s*\n/)
+  const segments = splitFences((markdown ?? '').replace(/\r\n?/g, '\n'))
 
-  for (const chunk of chunks) {
-    const lines = chunk
-      .split('\n')
-      .map((line) => line.trim())
-      .filter(Boolean)
-    if (lines.length === 0) continue
+  for (const segment of segments) {
+    if (segment.type === 'pre') {
+      if (segment.text) blocks.push(segment)
+      continue
+    }
+    for (const chunk of segment.text.split(/\n\s*\n/)) {
+      const lines = chunk
+        .split('\n')
+        .map((line) => line.trim())
+        .filter(Boolean)
+      if (lines.length === 0) continue
 
-    const heading = lines.length === 1 && lines[0].match(HEADING)
-    if (heading) {
-      const base = slugify(heading[2], 'apartado')
-      const count = used.get(base) ?? 0
-      used.set(base, count + 1)
-      blocks.push({
-        type: heading[1].length === 2 ? 'h2' : 'h3',
-        id: count ? `${base}-${count + 1}` : base,
-        text: heading[2],
-      })
-    } else if (lines.every((line) => BULLET.test(line))) {
-      blocks.push({ type: 'ul', items: lines.map((line) => parseInline(line.match(BULLET)[1])) })
-    } else if (lines.every((line) => NUMBERED.test(line))) {
-      blocks.push({ type: 'ol', items: lines.map((line) => parseInline(line.match(NUMBERED)[1])) })
-    } else {
-      blocks.push({ type: 'p', content: parseInline(lines.join(' ')) })
+      const heading = lines.length === 1 && lines[0].match(HEADING)
+      if (heading) {
+        const base = slugify(heading[2], 'apartado')
+        const count = used.get(base) ?? 0
+        used.set(base, count + 1)
+        blocks.push({
+          type: heading[1].length === 2 ? 'h2' : 'h3',
+          id: count ? `${base}-${count + 1}` : base,
+          text: heading[2],
+        })
+      } else if (lines.every((line) => BULLET.test(line))) {
+        blocks.push({ type: 'ul', items: lines.map((line) => parseInline(line.match(BULLET)[1])) })
+      } else if (lines.every((line) => NUMBERED.test(line))) {
+        blocks.push({ type: 'ol', items: lines.map((line) => parseInline(line.match(NUMBERED)[1])) })
+      } else {
+        blocks.push({ type: 'p', content: parseInline(lines.join(' ')) })
+      }
     }
   }
   return blocks
@@ -65,6 +108,7 @@ export function plainText(markdown) {
 const FAQ_TITLE = /^(preguntas frecuentes|preguntes freqüents|frequently asked questions)$/i
 
 function blockText(block) {
+  if (block.type === 'pre') return block.text
   const tokens = block.type === 'p' ? [block.content] : (block.items ?? [])
   return tokens.map((content) => content.map((token) => token.text).join('')).join(' ')
 }

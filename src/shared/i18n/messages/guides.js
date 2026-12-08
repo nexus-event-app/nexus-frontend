@@ -43,6 +43,7 @@ export default {
     ctaForum: 'Ir al foro',
     more: 'Más píldoras',
     backToList: 'Volver a las píldoras',
+    terminal: 'Terminal',
   },
   ca: {
     breadcrumb: 'Píndoles',
@@ -89,6 +90,7 @@ export default {
     ctaForum: 'Ves al fòrum',
     more: 'Més píndoles',
     backToList: 'Torna a les píndoles',
+    terminal: 'Terminal',
   },
   en: {
     breadcrumb: 'Tech bites',
@@ -134,5 +136,6 @@ export default {
     ctaForum: 'Go to the forum',
     more: 'More tech bites',
     backToList: 'Back to tech bites',
+    terminal: 'Terminal',
   },
 }
