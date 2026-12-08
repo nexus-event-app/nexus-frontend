@@ -1,3 +1,4 @@
+import GameWordmark from '@/features/game/components/GameWordmark'
 import MiniKeyboard from '@/features/game/components/MiniKeyboard'
 import { THEMES } from '@/features/game/data/levels'
 import { THEME_LOOKS } from '@/features/game/data/themeLooks'
@@ -58,9 +59,9 @@ export default function HomeGameSection() {
           aria-hidden="true"
           className="pointer-events-none absolute -bottom-24 -left-16 -z-10 h-64 w-64 rounded-full bg-emerald-400/20 blur-3xl"
         />
-        <header className="grid content-start gap-2 lg:col-start-1 lg:row-start-1">
-          <h3 id="home-game-name" className="text-3xl font-bold tracking-tight sm:text-4xl">
-            {t('game.title')}
+        <header className="grid content-start justify-items-start gap-4 lg:col-start-1 lg:row-start-1">
+          <h3 id="home-game-name" className="pt-1">
+            <GameWordmark size="md" />
           </h3>
           <p className="max-w-xl text-lg leading-relaxed text-brand-100">{t('game.teaser.text')}</p>
         </header>

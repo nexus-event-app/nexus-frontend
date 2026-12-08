@@ -8,6 +8,7 @@ import { absoluteUrl, siteConfig } from '@/shared/config/site'
 import { paths } from '@/shared/config/paths'
 import { localizePath } from '@/shared/i18n/languages'
 import { useI18n } from '@/shared/i18n/useI18n'
+import GameWordmark from '../components/GameWordmark'
 import LetterGame from '../components/LetterGame'
 
 export default function LetterGamePage() {
@@ -38,10 +39,10 @@ export default function LetterGamePage() {
       <header className="text-center lg:col-start-1 lg:row-start-1 lg:pt-1.5">
         <hgroup className="mx-auto max-w-3xl">
           <Eyebrow>{t('game.eyebrow')}</Eyebrow>
-          <h1 className="mt-2 text-4xl font-bold tracking-tight text-ink sm:text-5xl lg:text-[2.75rem]">
-            {t('game.title')}
+          <h1 className="mt-4">
+            <GameWordmark />
           </h1>
-          <p className="mt-2 text-lg leading-relaxed text-ink-muted">{t('game.intro')}</p>
+          <p className="mt-4 text-lg leading-relaxed text-ink-muted">{t('game.intro')}</p>
         </hgroup>
       </header>
       <LetterGame initialTheme={searchParams.get('tema')} />
