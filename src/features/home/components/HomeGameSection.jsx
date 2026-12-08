@@ -107,22 +107,24 @@ export default function HomeGameSection() {
                 <li key={theme.id}>
                   <Link
                     to={themePath(theme.id)}
-                    className="group flex aspect-square h-full flex-col items-center justify-center gap-2 rounded-2xl border-2 border-white/15 bg-white/10 p-3 text-center transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15 hover:shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 sm:aspect-[5/4] sm:gap-3 sm:p-5 lg:aspect-auto lg:min-h-[13rem]"
+                    className="group flex h-full flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-white/15 bg-white/10 px-2 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15 hover:shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 sm:aspect-[5/4] sm:gap-3 sm:p-5 lg:aspect-auto lg:min-h-[13rem]"
                   >
                     <span
                       aria-hidden="true"
-                      className={`grid h-12 w-12 place-items-center rounded-2xl text-white shadow-lg sm:h-16 sm:w-16 ${look.tile}`}
+                      className={`grid h-10 w-10 place-items-center rounded-xl text-white shadow-lg sm:h-16 sm:w-16 sm:rounded-2xl ${look.tile}`}
                     >
-                      <Icon name={look.icon} className="h-6 w-6 sm:h-8 sm:w-8" />
+                      <Icon name={look.icon} className="h-5 w-5 sm:h-8 sm:w-8" />
                     </span>
-                    <span className="text-[0.9rem] font-bold sm:text-xl">{t(`game.themes.${theme.id}`)}</span>
-                    <span className="text-xs text-brand-100 sm:text-sm">
+                    <span className="text-[0.95rem] font-bold leading-tight sm:text-xl">
+                      {t(`game.themes.${theme.id}`)}
+                    </span>
+                    <span className="text-xs leading-snug text-brand-100 sm:text-sm">
                       {t(`home.game.examples.${theme.levels[0]}`)}
                     </span>
                     <Icon
                       name="play"
                       aria-hidden="true"
-                      className="pointer-events-none h-5 w-5 text-amber-300 transition-transform group-hover:scale-125"
+                      className="pointer-events-none h-4 w-4 text-amber-300 sm:h-5 sm:w-5 transition-transform group-hover:scale-125"
                     />
                   </Link>
                 </li>
