@@ -1,5 +1,7 @@
+import { aiQuestions } from './themes/ai'
 import { backendQuestions } from './themes/backend'
 import { cyberQuestions } from './themes/cyber'
+import { dataQuestions } from './themes/data'
 import { frontendQuestions } from './themes/frontend'
 import { generalQuestions } from './themes/general'
 
@@ -8,9 +10,11 @@ export const THEME_CATALOG = [
   { id: 'cyber', levels: ['cyber-basics', 'cyber-junior', 'cyber-pro'] },
   { id: 'frontend', levels: ['frontend-basics', 'frontend-junior', 'frontend-pro'] },
   { id: 'backend', levels: ['backend-basics', 'backend-junior', 'backend-pro'] },
+  { id: 'ai', levels: ['ai-basics', 'ai-junior', 'ai-pro'] },
+  { id: 'data', levels: ['data-basics', 'data-junior', 'data-pro'] },
 ]
 
-export const PUBLISHED_THEME_IDS = ['general', 'cyber']
+export const PUBLISHED_THEME_IDS = ['general', 'cyber', 'ai', 'data']
 
 export const THEMES = THEME_CATALOG.filter((theme) => PUBLISHED_THEME_IDS.includes(theme.id))
 
@@ -28,7 +32,14 @@ export function firstOpenLevel(passed, themeId = 'general') {
   return levelsOf(themeId).find((id) => !passed.includes(id))
 }
 
-const QUESTION_SETS = [generalQuestions, cyberQuestions, frontendQuestions, backendQuestions]
+const QUESTION_SETS = [
+  generalQuestions,
+  cyberQuestions,
+  frontendQuestions,
+  backendQuestions,
+  aiQuestions,
+  dataQuestions,
+]
 const BY_LANGUAGE = Object.fromEntries(
   ['es', 'ca', 'en'].map((lang) => [lang, Object.assign({}, ...QUESTION_SETS.map((set) => set[lang]))]),
 )

@@ -124,7 +124,7 @@ describe('LetterGame', () => {
       within(themes)
         .getAllByRole('radio')
         .map((radio) => radio.labels[0].textContent),
-    ).toEqual(['General', 'Ciberseguridad'])
+    ).toEqual(['General', 'Ciberseguridad', 'IA', 'Datos'])
     expect(within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')).toHaveLength(3)
 
     await user.click(within(themes).getByRole('radio', { name: 'Ciberseguridad' }))
