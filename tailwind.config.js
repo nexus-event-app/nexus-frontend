@@ -84,6 +84,11 @@ export default {
           '0%, 100%': { transform: 'translate(0, 0) scale(1)' },
           '50%': { transform: 'translate(4%, -6%) scale(1.08)' },
         },
+        jingle: {
+          '0%, 45%, 100%': { transform: 'translateY(0) rotate(0)' },
+          '15%': { transform: 'translateY(-0.3em) rotate(-8deg)' },
+          '30%': { transform: 'translateY(0) rotate(5deg)' },
+        },
         float: {
           '0%, 100%': { transform: 'translateY(0)' },
           '50%': { transform: 'translateY(-10px)' },
@@ -209,6 +214,7 @@ export default {
         'soft-pulse': 'soft-pulse 2.4s ease-in-out infinite',
         caret: 'caret 1s steps(1) infinite',
         float: 'float 7s ease-in-out infinite',
+        jingle: 'jingle 2.8s ease-in-out infinite',
         'toggle-down': 'toggle-down 5s cubic-bezier(0.65, 0, 0.35, 1) infinite',
         chevron: 'chevron 2.2s ease-in-out infinite',
         'stick-3d': 'stick-3d 0.8s cubic-bezier(0.22, 1, 0.36, 1) both',
