@@ -18,6 +18,11 @@ test.describe('Guías', () => {
       await expect(toc.getByRole('link', { name: '3. Ve a eventos' })).toHaveAttribute('aria-current', 'location')
     }
 
+    const terminal = page.getByRole('region', { name: 'Terminal' })
+    await expect(terminal).toContainText('$ pwd')
+    await expect(terminal).toContainText('README.md')
+    await terminal.focus()
+    await expect(terminal).toBeFocused()
     await expect(page.getByRole('link', { name: 'agenda de eventos' })).toHaveAttribute('href', '/eventos')
     await expect(page.getByRole('link', { name: /Únete a la comunidad/ })).toHaveAttribute('href', '/registro')
   })

@@ -44,6 +44,7 @@ export default {
     more: 'Más píldoras',
     backToList: 'Volver a las píldoras',
     createdBy: 'Creada por',
+    terminal: 'Terminal',
   },
   ca: {
     breadcrumb: 'Píndoles',
@@ -91,6 +92,7 @@ export default {
     more: 'Més píndoles',
     backToList: 'Torna a les píndoles',
     createdBy: 'Creada per',
+    terminal: 'Terminal',
   },
   en: {
     breadcrumb: 'Tech bites',
@@ -137,5 +139,6 @@ export default {
     more: 'More tech bites',
     backToList: 'Back to tech bites',
     createdBy: 'Created by',
+    terminal: 'Terminal',
   },
 }
