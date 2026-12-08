@@ -16,12 +16,21 @@ export default function HeroHolidays({ className }) {
         decoding="async"
         className="w-full max-w-[26rem] animate-float lg:max-w-none"
       />
-      <figcaption className="flex -rotate-3 items-center gap-3 py-2">
-        <Icon name="sparkles" aria-hidden="true" className="h-7 w-7 shrink-0 text-[#d97706] dark:text-[#fbbf24]" />
-        <span className="font-['Kaushan_Script',cursive] text-5xl leading-tight text-[#dc2626] [text-shadow:0_0.05em_0_#7f1d1d] dark:text-[#f87171] dark:[text-shadow:0_0.05em_0_#450a0a] sm:text-6xl">
+      <figcaption className="flex -rotate-3 items-center gap-2 py-2 sm:gap-3">
+        <Icon
+          name="sparkles"
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 sm:h-7 sm:w-7 text-[#d97706] dark:text-[#fbbf24]"
+        />
+        <span className="font-['Kaushan_Script',cursive] whitespace-nowrap text-[clamp(1.75rem,9vw,3rem)] leading-tight text-[#dc2626] [text-shadow:0_0.05em_0_#7f1d1d] dark:text-[#f87171] dark:[text-shadow:0_0.05em_0_#450a0a] sm:text-6xl">
           {t('home.hero.holidays')}
         </span>
-        <Icon name="star" aria-hidden="true" className="h-7 w-7 shrink-0 text-[#d97706] dark:text-[#fbbf24]" filled />
+        <Icon
+          name="star"
+          aria-hidden="true"
+          className="h-5 w-5 shrink-0 sm:h-7 sm:w-7 text-[#d97706] dark:text-[#fbbf24]"
+          filled
+        />
       </figcaption>
     </figure>
   )
