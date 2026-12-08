@@ -4,6 +4,7 @@ import Icon from '@/shared/components/Icon'
 import { paths } from '@/shared/config/paths'
 import { useI18n } from '@/shared/i18n/useI18n'
 import { cx } from '@/shared/utils/classNames'
+import GameWordmark from './GameWordmark'
 import MiniKeyboard from './MiniKeyboard'
 
 export default function LetterGameTeaser({ className }) {
@@ -12,8 +13,8 @@ export default function LetterGameTeaser({ className }) {
     <section aria-labelledby="game-teaser" className={cx('grid gap-6', className)}>
       <hgroup className="max-w-2xl">
         <Eyebrow>{t('game.teaser.eyebrow')}</Eyebrow>
-        <h2 id="game-teaser" className="mt-3 text-3xl font-bold tracking-tight text-ink sm:text-4xl">
-          {t('game.teaser.title')}
+        <h2 id="game-teaser" className="mt-4">
+          <GameWordmark size="md" />
         </h2>
         <p className="mt-4 text-lg leading-relaxed text-ink-muted">{t('game.teaser.text')}</p>
       </hgroup>

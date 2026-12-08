@@ -154,7 +154,6 @@ const texts = {
       },
       teaser: {
         eyebrow: 'Aprende jugando',
-        title: GAME_NAME.es,
         text: 'Rellena el teclado letra a letra y demuestra lo que sabes.',
         cta: `Jugar a ${GAME_NAME.es}`,
       },
@@ -314,7 +313,6 @@ const texts = {
       },
       teaser: {
         eyebrow: 'Aprèn jugant',
-        title: GAME_NAME.ca,
         text: 'Omple el teclat lletra a lletra i demostra el que saps.',
         cta: `Juga a ${GAME_NAME.ca}`,
       },
@@ -474,7 +472,6 @@ const texts = {
       },
       teaser: {
         eyebrow: 'Learn by playing',
-        title: GAME_NAME.en,
         text: 'Fill the keyboard letter by letter and show what you know.',
         cta: `Play ${GAME_NAME.en}`,
       },
