@@ -10,10 +10,11 @@ function Inline({ tokens }) {
     if (token.type === 'strong') {
       return (
         <strong key={index} className="font-semibold text-ink">
-          {token.text}
+          {token.content ? <Inline tokens={token.content} /> : token.text}
         </strong>
       )
     }
+    if (token.type === 'em') return <em key={index}>{token.text}</em>
     if (token.type === 'code') {
       return (
         <code
