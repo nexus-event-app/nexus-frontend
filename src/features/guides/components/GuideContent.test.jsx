@@ -20,4 +20,10 @@ describe('GuideContent', () => {
     renderWithProviders(<GuideContent blocks={parseGuide('```json\n{ "nivel": "junior" }\n```')} />)
     expect(screen.getByRole('region', { name: 'json' })).toHaveTextContent('{ "nivel": "junior" }')
   })
+
+  it('pinta la cursiva y el código dentro de una negrita', () => {
+    renderWithProviders(<GuideContent blocks={parseGuide('**`pwd`:** dónde estás, *sin tocar nada*.')} />)
+    expect(screen.getByText('pwd', { selector: 'strong code' })).toBeInTheDocument()
+    expect(screen.getByText('sin tocar nada', { selector: 'em' })).toBeInTheDocument()
+  })
 })

@@ -3,7 +3,7 @@ import { slugify } from '@/shared/utils/slug'
 const HEADING = /^(#{2,3})\s+(.+)$/
 const BULLET = /^[-*]\s+(.+)$/
 const NUMBERED = /^\d+[.)]\s+(.+)$/
-const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)\s]+\))/g
+const INLINE = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\s](?:[^*]*[^*\s])?\*|\[[^\]]+\]\([^)\s]+\))/g
 
 export function parseInline(text) {
   return text
@@ -12,11 +12,19 @@ export function parseInline(text) {
     .map((part) => {
       if (part.length > 2 && part.startsWith('`') && part.endsWith('`'))
         return { type: 'code', text: part.slice(1, -1) }
-      if (part.startsWith('**') && part.endsWith('**')) return { type: 'strong', text: part.slice(2, -2) }
+      if (part.length > 4 && part.startsWith('**') && part.endsWith('**')) return strongToken(part.slice(2, -2))
+      if (part.length > 2 && /^\*[^*\s]/.test(part) && part.endsWith('*'))
+        return { type: 'em', text: part.slice(1, -1) }
       const link = part.match(/^\[([^\]]+)\]\(([^)\s]+)\)$/)
       if (link) return linkToken(link[1], link[2])
       return { type: 'text', text: part }
     })
+}
+
+function strongToken(text) {
+  if (!text.includes('`')) return { type: 'strong', text }
+  const content = parseInline(text)
+  return { type: 'strong', text: content.map((token) => token.text).join(''), content }
 }
 
 function linkToken(text, href) {
@@ -62,6 +70,12 @@ function dedent(lines) {
   return kept.map((line) => line.slice(indent)).join('\n')
 }
 
+function pushList(blocks, type, items) {
+  const previous = blocks.at(-1)
+  if (previous?.type === type) previous.items.push(...items)
+  else blocks.push({ type, items })
+}
+
 export function parseGuide(markdown) {
   const blocks = []
   const used = new Map()
@@ -90,9 +104,17 @@ export function parseGuide(markdown) {
           text: heading[2],
         })
       } else if (lines.every((line) => BULLET.test(line))) {
-        blocks.push({ type: 'ul', items: lines.map((line) => parseInline(line.match(BULLET)[1])) })
+        pushList(
+          blocks,
+          'ul',
+          lines.map((line) => parseInline(line.match(BULLET)[1])),
+        )
       } else if (lines.every((line) => NUMBERED.test(line))) {
-        blocks.push({ type: 'ol', items: lines.map((line) => parseInline(line.match(NUMBERED)[1])) })
+        pushList(
+          blocks,
+          'ol',
+          lines.map((line) => parseInline(line.match(NUMBERED)[1])),
+        )
       } else {
         blocks.push({ type: 'p', content: parseInline(lines.join(' ')) })
       }

@@ -30,6 +30,39 @@ describe('formato de las guías', () => {
     expect(parseInline('[raro](//evil.example)')[0]).toEqual({ type: 'text', text: 'raro' })
   })
 
+  it('el código puede ir dentro de una negrita', () => {
+    expect(parseInline('**`pwd`:** te dice dónde estás')).toEqual([
+      {
+        type: 'strong',
+        text: 'pwd:',
+        content: [
+          { type: 'code', text: 'pwd' },
+          { type: 'text', text: ':' },
+        ],
+      },
+      { type: 'text', text: ' te dice dónde estás' },
+    ])
+  })
+
+  it('la cursiva va entre asteriscos sueltos, sin confundirla con negritas ni multiplicaciones', () => {
+    expect(parseInline('Piensas *«¿y si lo rompo?»* y **paras**.')).toEqual([
+      { type: 'text', text: 'Piensas ' },
+      { type: 'em', text: '«¿y si lo rompo?»' },
+      { type: 'text', text: ' y ' },
+      { type: 'strong', text: 'paras' },
+      { type: 'text', text: '.' },
+    ])
+    expect(parseInline('2 * 3 * 4')).toEqual([{ type: 'text', text: '2 * 3 * 4' }])
+  })
+
+  it('una lista con líneas en blanco entre sus puntos sigue siendo una sola lista', () => {
+    const blocks = parseGuide('* Uno\n\n* Dos\n\n* Tres\n\n1. Primero\n\n2. Segundo')
+    expect(blocks.map((block) => [block.type, block.items.length])).toEqual([
+      ['ul', 3],
+      ['ol', 2],
+    ])
+  })
+
   it('reconoce el código dentro del texto', () => {
     expect(parseInline('Escribe `git status` antes.')).toEqual([
       { type: 'text', text: 'Escribe ' },
