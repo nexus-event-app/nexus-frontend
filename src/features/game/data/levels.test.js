@@ -13,9 +13,10 @@ describe(`niveles de ${GAME_NAME.es}`, () => {
   })
 
   it('de los logros guardados saca la mejor insignia de cada temática publicada', () => {
-    expect(achievementBadges(['junior', 'pro', 'cyber-junior', 'frontend-pro'])).toEqual([
+    expect(achievementBadges(['junior', 'pro', 'cyber-junior', 'frontend-pro', 'inventado-pro'])).toEqual([
       { themeId: 'general', levelId: 'pro', tier: 'gold' },
       { themeId: 'cyber', levelId: 'cyber-junior', tier: 'silver' },
+      { themeId: 'frontend', levelId: 'frontend-pro', tier: 'gold' },
     ])
     expect(achievementBadges()).toEqual([])
   })

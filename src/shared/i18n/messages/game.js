@@ -5,7 +5,7 @@ const texts = {
     game: {
       seoTitle: `${GAME_NAME.es}, el abecedario tech: juego para aprender programación en un teclado 3D`,
       seoDescription:
-        'Juego gratis para repasar programación y ciberseguridad de la A a la Z: rellena un teclado 3D con términos de Git, HTML, APIs, phishing, VPN y más, en tres niveles de primeros pasos a pro. Ideal si estudias en un bootcamp o buscas tu primer empleo tech.',
+        'Juego gratis para repasar programación de la A a la Z: rellena un teclado 3D con términos de frontend, backend, ciberseguridad, IA y datos, en tres niveles de primeros pasos a pro. Ideal si estudias en un bootcamp o buscas tu primer empleo tech.',
       eyebrow: 'Aprende jugando',
       title: GAME_NAME.es,
       intro: 'Elige tu temática y rellena el teclado con una pregunta por letra.',
@@ -172,7 +172,7 @@ const texts = {
     game: {
       seoTitle: `${GAME_NAME.ca}, l'abecedari tech: joc per aprendre programació en un teclat 3D`,
       seoDescription:
-        'Joc gratuït per repassar programació i ciberseguretat de la A a la Z: omple un teclat 3D amb termes de Git, HTML, APIs, phishing, VPN i més, en tres nivells de primers passos a pro. Ideal si estudies en un bootcamp o busques la teva primera feina tech.',
+        'Joc gratuït per repassar programació de la A a la Z: omple un teclat 3D amb termes de frontend, backend, ciberseguretat, IA i dades, en tres nivells de primers passos a pro. Ideal si estudies en un bootcamp o busques la teva primera feina tech.',
       eyebrow: 'Aprèn jugant',
       title: GAME_NAME.ca,
       intro: 'Tria la teva temàtica i omple el teclat amb una pregunta per lletra.',
@@ -339,7 +339,7 @@ const texts = {
     game: {
       seoTitle: `${GAME_NAME.en}, the tech alphabet: a game to learn coding on a 3D keyboard`,
       seoDescription:
-        'Free game to review coding and cybersecurity from A to Z: fill a 3D keyboard with Git, HTML, API, phishing, VPN terms and more, across three levels from first steps to pro. Ideal if you are at a bootcamp or looking for your first tech job.',
+        'Free game to review coding from A to Z: fill a 3D keyboard with frontend, backend, cybersecurity, AI and data terms, across three levels from first steps to pro. Ideal if you are at a bootcamp or looking for your first tech job.',
       eyebrow: 'Learn by playing',
       title: GAME_NAME.en,
       intro: 'Choose your topic and fill the keyboard with one question per letter.',

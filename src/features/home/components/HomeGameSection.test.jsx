@@ -24,6 +24,8 @@ describe('HomeGameSection', () => {
     expect(themes.getAllByRole('link').map((link) => link.getAttribute('href'))).toEqual([
       `/${GAME_SLUG.es}`,
       `/${GAME_SLUG.es}?tema=cyber`,
+      `/${GAME_SLUG.es}?tema=frontend`,
+      `/${GAME_SLUG.es}?tema=backend`,
       `/${GAME_SLUG.es}?tema=ai`,
       `/${GAME_SLUG.es}?tema=data`,
     ])

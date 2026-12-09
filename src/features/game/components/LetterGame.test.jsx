@@ -124,7 +124,7 @@ describe('LetterGame', () => {
       within(themes)
         .getAllByRole('radio')
         .map((radio) => radio.labels[0].textContent),
-    ).toEqual(['General', 'Ciberseguridad', 'IA', 'Datos'])
+    ).toEqual(['General', 'Ciberseguridad', 'Frontend', 'Backend', 'IA', 'Datos'])
     expect(within(screen.getByRole('list', { name: 'Niveles del juego' })).getAllByRole('listitem')).toHaveLength(3)
 
     await user.click(within(themes).getByRole('radio', { name: 'Ciberseguridad' }))
@@ -147,7 +147,7 @@ describe('LetterGame', () => {
     expect(screen.getByText('Acierta 25 de 27 para pasar al Nivel 2 · Junior.')).toBeInTheDocument()
     unmount()
 
-    renderWithProviders(<LetterGame initialTheme="frontend" />)
+    renderWithProviders(<LetterGame initialTheme="inventada" />)
     expect(screen.getByRole('radio', { name: 'General' })).toBeChecked()
   })
 
