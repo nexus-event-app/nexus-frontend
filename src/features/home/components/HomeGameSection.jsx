@@ -92,7 +92,7 @@ export default function HomeGameSection() {
         </section>
         <nav
           aria-labelledby="home-game-themes"
-          className="grid grid-rows-[auto_1fr] gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1"
+          className="grid content-start gap-3 lg:col-start-2 lg:row-span-2 lg:row-start-1"
         >
           <h4
             id="home-game-themes"
@@ -100,31 +100,31 @@ export default function HomeGameSection() {
           >
             {t('game.themes.label')}
           </h4>
-          <ul className="grid grid-cols-2 gap-3">
+          <ul className="grid auto-rows-fr grid-cols-2 gap-3">
             {THEMES.map((theme) => {
               const look = THEME_LOOKS[theme.id]
               return (
                 <li key={theme.id}>
                   <Link
                     to={themePath(theme.id)}
-                    className="group flex h-full flex-col items-center justify-center gap-1.5 rounded-2xl border-2 border-white/15 bg-white/10 px-2 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15 hover:shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 sm:aspect-[5/4] sm:gap-3 sm:p-5 lg:aspect-auto lg:min-h-[13rem]"
+                    className="group grid h-full grid-cols-1 justify-items-center gap-1.5 rounded-2xl border-2 border-white/15 bg-white/10 px-2 py-4 text-center transition-all hover:-translate-y-0.5 hover:border-amber-400 hover:bg-white/15 hover:shadow-[0_0_1.5rem_-0.25rem_rgba(251,191,36,0.55)] focus-visible:outline-none focus-visible:ring-4 focus-visible:ring-amber-300/70 sm:min-h-[6.25rem] sm:grid-cols-[auto_minmax(0,1fr)_auto] sm:grid-rows-2 sm:items-center sm:justify-items-start sm:gap-x-4 sm:gap-y-0.5 sm:px-4 sm:py-3 sm:text-left"
                   >
                     <span
                       aria-hidden="true"
-                      className={`grid h-10 w-10 place-items-center rounded-xl text-white shadow-lg sm:h-16 sm:w-16 sm:rounded-2xl ${look.tile}`}
+                      className={`grid h-10 w-10 place-items-center rounded-xl text-white shadow-lg sm:row-span-2 sm:h-12 sm:w-12 ${look.tile}`}
                     >
-                      <Icon name={look.icon} className="h-5 w-5 sm:h-8 sm:w-8" />
+                      <Icon name={look.icon} className="h-5 w-5 sm:h-6 sm:w-6" />
                     </span>
-                    <span className="text-[0.95rem] font-bold leading-tight sm:text-xl">
+                    <span className="text-[0.95rem] font-bold leading-tight sm:self-end sm:text-lg">
                       {t(`game.themes.${theme.id}`)}
                     </span>
-                    <span className="text-xs leading-snug text-brand-100 sm:text-sm">
+                    <span className="text-xs leading-snug text-brand-100 sm:col-start-2 sm:self-start sm:text-sm">
                       {t(`home.game.examples.${theme.levels[0]}`)}
                     </span>
                     <Icon
                       name="play"
                       aria-hidden="true"
-                      className="pointer-events-none h-4 w-4 text-amber-300 sm:h-5 sm:w-5 transition-transform group-hover:scale-125"
+                      className="pointer-events-none h-4 w-4 text-amber-300 transition-transform group-hover:scale-125 sm:col-start-3 sm:row-span-2 sm:row-start-1 sm:h-5 sm:w-5"
                     />
                   </Link>
                 </li>
