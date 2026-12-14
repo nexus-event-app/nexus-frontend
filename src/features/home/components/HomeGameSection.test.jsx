@@ -26,10 +26,9 @@ describe('HomeGameSection', () => {
       `/${GAME_SLUG.es}?tema=cyber`,
       `/${GAME_SLUG.es}?tema=frontend`,
       `/${GAME_SLUG.es}?tema=backend`,
-      `/${GAME_SLUG.es}?tema=ai`,
-      `/${GAME_SLUG.es}?tema=data`,
     ])
     expect(themes.getByRole('link', { name: /Ciberseguridad/ })).toHaveTextContent('Phishing, VPN, HTTPS…')
-    expect(themes.getByRole('link', { name: /Datos/ })).toHaveTextContent('Excel, SQL, CSV…')
+    expect(themes.getByRole('link', { name: /Backend/ })).toHaveTextContent('JSON, GET, WHERE…')
+    expect(themes.queryByRole('link', { name: /Datos/ })).not.toBeInTheDocument()
   })
 })
