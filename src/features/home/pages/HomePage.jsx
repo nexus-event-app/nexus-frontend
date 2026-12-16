@@ -6,6 +6,7 @@ import ForumSection from '../components/ForumSection'
 import HeroSection from '../components/HeroSection'
 import HomeEventsSection from '../components/HomeEventsSection'
 import HomeFeatures from '../components/HomeFeatures'
+import HomeHighlights from '../components/HomeHighlights'
 import HomeGuidesSection from '../components/HomeGuidesSection'
 import HomeJoinBanner from '../components/HomeJoinBanner'
 import HomePathsSection from '../components/HomePathsSection'
@@ -22,6 +23,7 @@ export default function HomePage() {
       <JsonLd data={buildHomeData()} />
       <HeroSection />
       <HomeFeatures />
+      <HomeHighlights />
       <HomeEventsSection />
       <LatestJobsSection />
       <HomeJoinBanner />

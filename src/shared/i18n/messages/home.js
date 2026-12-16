@@ -36,6 +36,18 @@ export default {
       communityTitle: 'Comunidad',
       communityText: 'Tu primer paso en tecnología no tiene que darse en solitario.',
     },
+    highlights: {
+      title: 'Aprende con nosotros',
+      gameEyebrow: 'Aprende jugando',
+      gameText:
+        'Una pregunta por cada letra de la A a la Z: pon a prueba lo que sabes de frontend, backend y ciberseguridad y gana tus insignias.',
+      gameCta: 'Jugar ahora',
+      guidesEyebrow: 'Píldoras',
+      guidesTitle: 'Aprende algo nuevo cada día',
+      guidesText:
+        'Guías cortas y prácticas para tu primer empleo tech: SQL, Git, Docker, deploy, entrevistas y mucho más.',
+      guidesCta: 'Ver las píldoras',
+    },
     joinBanner: {
       title: '¿Te animas a participar? Únete gratis',
       text: 'Apúntate a eventos para conocer gente, guarda las ofertas que te interesan y pregunta en el foro. En un minuto y sin coste.',
@@ -186,6 +198,18 @@ export default {
       communityTitle: 'Comunitat',
       communityText: 'El teu primer pas en tecnologia no ha de ser en solitari.',
     },
+    highlights: {
+      title: 'Aprèn amb nosaltres',
+      gameEyebrow: 'Aprèn jugant',
+      gameText:
+        'Una pregunta per cada lletra de la A a la Z: posa a prova el que saps de frontend, backend i ciberseguretat i guanya les teves insígnies.',
+      gameCta: 'Juga ara',
+      guidesEyebrow: 'Píndoles',
+      guidesTitle: 'Aprèn alguna cosa nova cada dia',
+      guidesText:
+        'Guies curtes i pràctiques per a la teva primera feina tech: SQL, Git, Docker, deploy, entrevistes i molt més.',
+      guidesCta: 'Veure les píndoles',
+    },
     joinBanner: {
       title: 'T’animes a participar? Uneix-t’hi gratis',
       text: 'Apunta’t a esdeveniments per conèixer gent, desa les ofertes que t’interessen i pregunta al fòrum. En un minut i sense cost.',
@@ -335,6 +359,18 @@ export default {
       forumText: 'Every question is welcome and the best answer is marked.',
       communityTitle: 'Community',
       communityText: 'Your first step into tech doesn’t have to be a solo one.',
+    },
+    highlights: {
+      title: 'Learn with us',
+      gameEyebrow: 'Learn by playing',
+      gameText:
+        'One question for every letter from A to Z: test what you know about frontend, backend and cybersecurity and earn your badges.',
+      gameCta: 'Play now',
+      guidesEyebrow: 'Guides',
+      guidesTitle: 'Learn something new every day',
+      guidesText:
+        'Short, practical guides for your first tech job: SQL, Git, Docker, deployment, interviews and much more.',
+      guidesCta: 'See the guides',
     },
     joinBanner: {
       title: 'Up for joining in? Sign up for free',
