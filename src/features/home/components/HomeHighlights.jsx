@@ -1,3 +1,4 @@
+import DosisTechLogo from '@/features/guides/components/DosisTechLogo'
 import GameWordmark from '@/features/game/components/GameWordmark'
 import Icon from '@/shared/components/Icon'
 import { paths } from '@/shared/config/paths'
@@ -54,23 +55,8 @@ export default function HomeHighlights() {
                 {t('home.highlights.guidesTitle')}
               </p>
               <h3 className="text-2xl font-bold leading-tight sm:text-3xl">
-                <Link
-                  to={paths.guides}
-                  className="inline-flex items-center gap-3 after:absolute after:inset-0 after:content-['']"
-                >
-                  <span
-                    aria-hidden="true"
-                    className="inline-flex h-4 w-8 shrink-0 -rotate-[35deg] overflow-hidden rounded-full shadow-[0_2px_0_rgba(0,0,0,0.2)] transition-transform duration-300 group-hover:-rotate-[10deg]"
-                  >
-                    <span className="flex-1 bg-orange-600" />
-                    <span className="flex-1 rounded-r-full border-2 border-l-0 border-orange-600 bg-white" />
-                  </span>
-                  <span>
-                    {t('home.highlights.guidesNameFirst')}{' '}
-                    <span className="inline-block bg-[linear-gradient(transparent_55%,theme(colors.orange.300)_55%,theme(colors.orange.300)_90%,transparent_90%)] px-1 dark:bg-[linear-gradient(transparent_55%,theme(colors.orange.700)_55%,theme(colors.orange.700)_90%,transparent_90%)]">
-                      {t('home.highlights.guidesNameSecond')}
-                    </span>
-                  </span>
+                <Link to={paths.guides} className="after:absolute after:inset-0 after:content-['']">
+                  <DosisTechLogo />
                 </Link>
               </h3>
             </hgroup>

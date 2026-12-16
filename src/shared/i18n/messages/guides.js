@@ -4,7 +4,7 @@ export default {
     seoTitle: 'Píldoras tech: guías para empezar en tech',
     seoDescription:
       'Guías claras y prácticas para dar tu primer paso en el mundo tech: qué hacer después de un bootcamp, cómo preparar entrevistas, tu portfolio y más.',
-    eyebrow: 'Píldoras tech',
+    eyebrow: 'Dosis tech',
     title: 'Píldoras para tu día a día',
     intro:
       'Guías cortas y prácticas para dar tus primeros pasos en tech: lo que nos habría gustado saber al empezar, explicado paso a paso.',
@@ -51,7 +51,7 @@ export default {
     seoTitle: 'Píndoles tech: guies per començar en tech',
     seoDescription:
       'Guies clares i pràctiques per fer el primer pas al món tech: què fer després d’un bootcamp, com preparar entrevistes, el teu portfolio i més.',
-    eyebrow: 'Píndoles tech',
+    eyebrow: 'Dosi tech',
     title: 'Píndoles per al teu dia a dia',
     intro:
       'Guies curtes i pràctiques per fer els primers passos en tech: el que ens hauria agradat saber en començar, explicat pas a pas.',
@@ -99,7 +99,7 @@ export default {
     seoTitle: 'Tech bites: guides to get started in tech',
     seoDescription:
       'Clear, practical guides to take your first step into tech: what to do after a bootcamp, how to prepare interviews, your portfolio and more.',
-    eyebrow: 'Tech bites',
+    eyebrow: 'Tech dose',
     title: 'Tech bites for every day',
     intro:
       'Short, practical guides to take your first steps in tech: what we wish we had known when we started, explained step by step.',
