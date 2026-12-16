@@ -53,20 +53,21 @@ export default function HomeHighlights() {
                 <Icon name="academic" className="h-4 w-4" />
                 {t('home.highlights.guidesTitle')}
               </p>
-              <h3>
+              <h3 className="text-2xl font-bold leading-tight sm:text-3xl">
                 <Link
                   to={paths.guides}
-                  className="block rounded-full py-1 after:absolute after:inset-0 after:content-['']"
+                  className="inline-flex items-center gap-3 after:absolute after:inset-0 after:content-['']"
                 >
-                  <span className="sr-only">{t('home.highlights.guidesName')}</span>
                   <span
                     aria-hidden="true"
-                    className="inline-flex -rotate-2 animate-rise-in overflow-hidden rounded-full text-2xl font-bold leading-none shadow-[0_0.3rem_0_#9a3412,0_0.8rem_1.2rem_-0.4rem_rgba(154,52,18,0.45)] ring-2 ring-orange-700 transition-transform group-hover:rotate-0 sm:text-4xl dark:shadow-[0_0.3rem_0_rgba(0,0,0,0.5),0_0.8rem_1.2rem_-0.4rem_rgba(0,0,0,0.8)] dark:ring-orange-300"
+                    className="inline-flex h-4 w-8 shrink-0 -rotate-[35deg] overflow-hidden rounded-full shadow-[0_2px_0_rgba(0,0,0,0.2)] transition-transform duration-300 group-hover:-rotate-[10deg]"
                   >
-                    <span className="bg-gradient-to-b from-orange-500 to-orange-700 py-3 pl-6 pr-4 text-white sm:py-4 sm:pl-8 sm:pr-5">
-                      {t('home.highlights.guidesNameFirst')}
-                    </span>
-                    <span className="bg-gradient-to-b from-white to-orange-50 py-3 pl-4 pr-6 text-orange-800 sm:py-4 sm:pl-5 sm:pr-8">
+                    <span className="flex-1 bg-orange-600" />
+                    <span className="flex-1 rounded-r-full border-2 border-l-0 border-orange-600 bg-white" />
+                  </span>
+                  <span>
+                    {t('home.highlights.guidesNameFirst')}{' '}
+                    <span className="inline-block bg-[linear-gradient(transparent_55%,theme(colors.orange.300)_55%,theme(colors.orange.300)_90%,transparent_90%)] px-1 dark:bg-[linear-gradient(transparent_55%,theme(colors.orange.700)_55%,theme(colors.orange.700)_90%,transparent_90%)]">
                       {t('home.highlights.guidesNameSecond')}
                     </span>
                   </span>
