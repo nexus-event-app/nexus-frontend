@@ -9,6 +9,6 @@ describe('HomeHighlights', () => {
 
     expect(screen.getByRole('heading', { level: 2, name: 'Aprende con nosotros' })).toBeInTheDocument()
     expect(screen.getByRole('link', { name: 'Alfabyte' })).toHaveAttribute('href', '/alfabyte')
-    expect(screen.getByRole('link', { name: 'Aprende algo nuevo cada día' })).toHaveAttribute('href', '/guias')
+    expect(screen.getByRole('link', { name: 'Dosis tech' })).toHaveAttribute('href', '/guias')
   })
 })

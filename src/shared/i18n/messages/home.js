@@ -42,7 +42,9 @@ export default {
       gameText:
         'Una pregunta por cada letra de la A a la Z: pon a prueba lo que sabes de frontend, backend y ciberseguridad y gana tus insignias.',
       gameCta: 'Jugar ahora',
-      guidesEyebrow: 'Píldoras',
+      guidesName: 'Dosis tech',
+      guidesNameFirst: 'Dosis',
+      guidesNameSecond: 'tech',
       guidesTitle: 'Aprende algo nuevo cada día',
       guidesText:
         'Guías cortas y prácticas para tu primer empleo tech: SQL, Git, Docker, deploy, entrevistas y mucho más.',
@@ -204,7 +206,9 @@ export default {
       gameText:
         'Una pregunta per cada lletra de la A a la Z: posa a prova el que saps de frontend, backend i ciberseguretat i guanya les teves insígnies.',
       gameCta: 'Juga ara',
-      guidesEyebrow: 'Píndoles',
+      guidesName: 'Dosi tech',
+      guidesNameFirst: 'Dosi',
+      guidesNameSecond: 'tech',
       guidesTitle: 'Aprèn alguna cosa nova cada dia',
       guidesText:
         'Guies curtes i pràctiques per a la teva primera feina tech: SQL, Git, Docker, deploy, entrevistes i molt més.',
@@ -366,7 +370,9 @@ export default {
       gameText:
         'One question for every letter from A to Z: test what you know about frontend, backend and cybersecurity and earn your badges.',
       gameCta: 'Play now',
-      guidesEyebrow: 'Guides',
+      guidesName: 'Tech dose',
+      guidesNameFirst: 'Tech',
+      guidesNameSecond: 'dose',
       guidesTitle: 'Learn something new every day',
       guidesText:
         'Short, practical guides for your first tech job: SQL, Git, Docker, deployment, interviews and much more.',
