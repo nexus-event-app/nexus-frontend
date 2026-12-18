@@ -38,7 +38,7 @@ function FeaturedGuide({ guide }) {
 
   return (
     <article className="group relative isolate flex h-full flex-col overflow-hidden rounded-3xl border border-slate-200 bg-surface shadow-card transition-all duration-300 hover:-translate-y-0.5 hover:border-accent-line hover:shadow-pop">
-      <header className="relative flex items-center gap-2.5 bg-gradient-to-r from-brand-600 via-brand-700 to-violet-700 px-5 py-2.5 text-sm text-white">
+      <header className="flex items-center gap-2.5 bg-gradient-to-r from-brand-600 via-brand-700 to-violet-700 px-5 py-2.5 text-sm text-white">
         <span aria-hidden="true" className="hidden gap-1.5 sm:flex">
           <span className="h-2 w-2 rounded-full bg-white/40" />
           <span className="h-2 w-2 rounded-full bg-white/60" />
@@ -48,10 +48,6 @@ function FeaturedGuide({ guide }) {
           <Icon name={category.icon} className="h-4 w-4" />
           {t(`guides.categories.${category.value}`)}
         </span>
-        <DosisTechLogo
-          tone="onDark"
-          className="pointer-events-none absolute left-1/2 top-1.5 hidden -translate-x-1/2 text-lg sm:inline-flex"
-        />
         <span className="ml-auto whitespace-nowrap rounded-full bg-white/15 px-2.5 py-0.5 text-xs font-bold uppercase tracking-wider">
           {t('home.guides.featured')}
         </span>
@@ -143,7 +139,7 @@ export default function HomeGuidesSection() {
 
   return (
     <section aria-labelledby="home-guides" className="page-container py-14 sm:py-16">
-      <header className="mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+      <header className="relative mb-6 grid gap-5 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
         <hgroup>
           <Eyebrow>{t('home.guides.eyebrow')}</Eyebrow>
           <h2 id="home-guides" className="mt-2 text-2xl font-bold tracking-tight text-ink sm:text-3xl">
@@ -151,6 +147,7 @@ export default function HomeGuidesSection() {
           </h2>
           <p className="mt-2 max-w-2xl leading-relaxed text-ink-muted">{t('home.guides.description')}</p>
         </hgroup>
+        <DosisTechLogo className="pointer-events-none absolute bottom-2 left-[calc((100%-1rem)*1.25/2.25+1rem)] hidden text-2xl lg:inline-flex" />
         <AllGuidesLink />
       </header>
 
